@@ -252,13 +252,13 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
   }, [activeMap, regions, selectedRegionId, currentLang, onSelectRegion, isRussia, fallbackImg]);
 
   return (
-    <div className="relative mx-auto w-full overflow-hidden rounded-2xl border border-amber-500/20 bg-[#091120] p-4 sm:p-6 shadow-2xl">
-      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-500/20 text-amber-300">
+    <div className="relative mx-auto w-full overflow-hidden rounded-2xl border border-amber-500/20 bg-[#091120] p-3.5 sm:p-6 shadow-2xl">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3.5 sm:pb-4">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-amber-500/20 text-amber-300 shrink-0">
             <Compass className="h-4 w-4" />
           </span>
-          <div>
+          <div className="min-w-0">
             <span className="font-cinzel text-xs sm:text-sm font-bold tracking-wider text-amber-200 block">
               {isRussia
                 ? currentLang === 'ru'
@@ -282,13 +282,13 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center gap-1 rounded-xl bg-slate-900/90 border border-slate-700/80 p-1">
+        <div className="flex items-center gap-1 rounded-xl bg-slate-900/90 border border-slate-700/80 p-1 overflow-x-auto no-scrollbar max-w-full">
           <button
             onClick={() => {
               setMapMode('leaflet');
               setLayerMode('satellite');
             }}
-            className={`whitespace-nowrap shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+            className={`whitespace-nowrap shrink-0 flex items-center gap-1 px-2.5 py-2 sm:py-1 min-h-[38px] sm:min-h-0 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               mapMode === 'leaflet' && layerMode === 'satellite'
                 ? 'bg-amber-500 text-slate-950 font-bold shadow'
                 : 'text-slate-400 hover:text-white'
@@ -301,7 +301,7 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
               setMapMode('leaflet');
               setLayerMode('dark');
             }}
-            className={`whitespace-nowrap shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+            className={`whitespace-nowrap shrink-0 flex items-center gap-1 px-2.5 py-2 sm:py-1 min-h-[38px] sm:min-h-0 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               mapMode === 'leaflet' && layerMode === 'dark'
                 ? 'bg-amber-500 text-slate-950 font-bold shadow'
                 : 'text-slate-400 hover:text-white'
@@ -311,7 +311,7 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
           </button>
           <button
             onClick={() => setMapMode('schematic')}
-            className={`whitespace-nowrap shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+            className={`whitespace-nowrap shrink-0 flex items-center gap-1 px-2.5 py-2 sm:py-1 min-h-[38px] sm:min-h-0 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
               mapMode === 'schematic'
                 ? 'bg-amber-500 text-slate-950 font-bold shadow'
                 : 'text-slate-400 hover:text-white'
@@ -324,15 +324,14 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
       </div>
 
       {mapMode === 'leaflet' ? (
-        <div className="relative mt-4 aspect-[16/9] w-full rounded-xl overflow-hidden border border-slate-800 shadow-inner">
+        <div className="relative mt-3 sm:mt-4 h-[320px] sm:h-auto sm:aspect-[16/9] w-full rounded-xl overflow-hidden border border-slate-800 shadow-inner">
           <div
             ref={leafletContainerRef}
             className="h-full w-full cursor-grab active:cursor-grabbing"
-            style={{ minHeight: '420px' }}
           />
         </div>
       ) : (
-        <div className="relative mt-4 aspect-[16/9] w-full rounded-xl bg-gradient-to-b from-[#0e172a] to-[#070c18] border border-slate-800/80 shadow-inner flex items-center justify-center overflow-hidden">
+        <div className="relative mt-3 sm:mt-4 h-[320px] sm:h-auto sm:aspect-[16/9] w-full rounded-xl bg-gradient-to-b from-[#0e172a] to-[#070c18] border border-slate-800/80 shadow-inner flex items-center justify-center overflow-hidden">
           {isRussia ? (
             <svg
               viewBox="0 0 900 450"
@@ -398,10 +397,10 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
                     </p>
                     <button
                       onClick={() => onSelectRegion(target)}
-                      className="flex w-full items-center justify-center gap-1 rounded-lg bg-amber-500 px-2 py-1.5 text-xs font-bold text-slate-950 transition-colors hover:bg-amber-400 cursor-pointer"
+                      className="flex w-full items-center justify-center gap-1 rounded-lg bg-amber-500 px-3 py-2 min-h-[40px] sm:min-h-0 sm:py-1.5 text-xs font-bold text-slate-950 transition-colors hover:bg-amber-400 cursor-pointer"
                     >
                       <span>Open Region Dossier</span>
-                      <ChevronRight className="h-3 w-3" />
+                      <ChevronRight className="h-3.5 w-3.5" />
                     </button>
                   </div>
                 );
