@@ -111,7 +111,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
     currentLang === 'ru' ? video.titleRu : currentLang === 'hi' ? video.titleHi : video.title;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 sm:p-4 backdrop-blur-md animate-in fade-in duration-200">
+    <div role="dialog" aria-modal="true" aria-label="Video player" className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 sm:p-4 backdrop-blur-md animate-in fade-in duration-200">
       <div className="relative w-full max-w-4xl max-h-[95vh] overflow-y-auto rounded-2xl border border-amber-500/30 bg-[#0c1322] shadow-2xl scrollbar-thin">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800 bg-[#080d18] px-4 sm:px-6 py-4">
@@ -213,7 +213,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
                     Test Preview
                   </button>
                 </div>
-                <p className="text-[10px] text-slate-400 mt-1">
+                <p className="text-xs text-slate-400 mt-1">
                   You can paste any standard YouTube link (e.g. youtube.com/watch?v=... or youtu.be/...) — it will be auto-formatted into a player embed.
                 </p>
               </div>
@@ -314,13 +314,13 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
                 (video as SoulStoryEpisode).keyThemes.map((theme, i) => (
                   <span
                     key={i}
-                    className="rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] text-slate-300 border border-slate-700"
+                    className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs text-slate-300 border border-slate-700"
                   >
                     #{theme}
                   </span>
                 ))}
               {isVideoItem && (
-                <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[11px] text-amber-300 border border-amber-500/20">
+                <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs text-amber-300 border border-amber-500/20">
                   {(video as VideoItem).category}
                 </span>
               )}

@@ -142,6 +142,8 @@ export const LiteratureView: React.FC<LiteratureViewProps> = ({ currentLang, isA
                   }`}
                 >
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={resolveCachedMediaUrl(author.portrait)}
                     referrerPolicy="no-referrer"
                     onError={(e) => {
@@ -156,10 +158,10 @@ export const LiteratureView: React.FC<LiteratureViewProps> = ({ currentLang, isA
                   />
                 </div>
                 <div className="max-w-[100px]">
-                  <span className="font-cinzel block text-[11px] font-bold text-slate-800 truncate group-hover:text-amber-700">
+                  <span className="font-cinzel block text-xs font-bold text-slate-800 truncate group-hover:text-amber-700">
                     {author.name.split(' ').pop()}
                   </span>
-                  <span className="block text-[9px] text-amber-700 font-semibold">{author.years}</span>
+                  <span className="block text-xs text-amber-700 font-semibold">{author.years}</span>
                 </div>
               </button>
             );
@@ -191,6 +193,8 @@ export const LiteratureView: React.FC<LiteratureViewProps> = ({ currentLang, isA
           <div className="lg:col-span-8 rounded-3xl border border-amber-500/30 bg-[#0c1424] p-6 sm:p-10 shadow-2xl space-y-8">
             <div className="flex flex-col sm:flex-row items-start gap-6 border-b border-slate-800 pb-6">
               <img
+                loading="lazy"
+                decoding="async"
                 src={resolveCachedMediaUrl(selectedAuthor.portrait)}
                 referrerPolicy="no-referrer"
                 onError={(e) => {
@@ -256,7 +260,7 @@ export const LiteratureView: React.FC<LiteratureViewProps> = ({ currentLang, isA
                         {q.quoteRu}
                       </p>
                     )}
-                    <span className="text-[10px] text-slate-400 block text-right">— {q.source}</span>
+                    <span className="text-xs text-slate-400 block text-right">— {q.source}</span>
                   </div>
                 ))}
               </div>
@@ -275,19 +279,19 @@ export const LiteratureView: React.FC<LiteratureViewProps> = ({ currentLang, isA
                     className="rounded-xl border border-slate-800 bg-slate-900/60 p-3 space-y-1.5 flex flex-col justify-between"
                   >
                     <div>
-                      <span className="text-[10px] font-bold text-amber-400 block mb-0.5">{work.year}</span>
+                      <span className="text-xs font-bold text-amber-400 block mb-0.5">{work.year}</span>
                       <h4 className="font-cinzel text-xs font-bold text-white line-clamp-1">{work.title}</h4>
                       {work.titleHi && (
                         <p className="text-xs font-semibold text-amber-300 font-devanagari mt-0.5">
                           {work.titleHi}
                         </p>
                       )}
-                      <p className="text-[11px] text-slate-300 line-clamp-3 leading-relaxed mt-1 font-serif-culture">
+                      <p className="text-xs text-slate-300 line-clamp-3 leading-relaxed mt-1 font-serif-culture">
                         {currentLang === 'hi' && work.descriptionHi ? work.descriptionHi : work.description}
                       </p>
                     </div>
                     {currentLang !== 'hi' && work.descriptionHi && (
-                      <p className="text-[10px] text-amber-200/70 border-t border-slate-800/80 pt-1 font-devanagari line-clamp-2 mt-1">
+                      <p className="text-xs text-amber-200/70 border-t border-slate-800/80 pt-1 font-devanagari line-clamp-2 mt-1">
                         {work.descriptionHi}
                       </p>
                     )}
@@ -334,6 +338,8 @@ export const LiteratureView: React.FC<LiteratureViewProps> = ({ currentLang, isA
                   }`}
                 >
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={resolveCachedMediaUrl(author.portrait)}
                     referrerPolicy="no-referrer"
                     onError={(e) => {
@@ -352,16 +358,16 @@ export const LiteratureView: React.FC<LiteratureViewProps> = ({ currentLang, isA
                         {currentLang === 'ru' ? author.nameRu : currentLang === 'hi' ? author.nameHi : author.name}
                       </h4>
                       {currentLang !== 'hi' && author.nameHi && (
-                        <span className="text-[11px] text-amber-300/80 font-devanagari shrink-0">
+                        <span className="text-xs text-amber-300/80 font-devanagari shrink-0">
                           {author.nameHi}
                         </span>
                       )}
                     </div>
-                    <span className="text-[10px] text-slate-400 block mt-0.5">
+                    <span className="text-xs text-slate-400 block mt-0.5">
                       {author.years} • {author.era}
                     </span>
                     {/* Hindi Translation of Works */}
-                    <div className="mt-1.5 pt-1.5 border-t border-slate-800/80 text-[11px] leading-relaxed">
+                    <div className="mt-1.5 pt-1.5 border-t border-slate-800/80 text-xs leading-relaxed">
                       <span className="text-amber-400/90 font-medium font-devanagari">रचनाएँ: </span>
                       <span className="text-slate-200 font-devanagari font-normal">
                         {worksInHindi}
@@ -468,6 +474,8 @@ export const LiteratureView: React.FC<LiteratureViewProps> = ({ currentLang, isA
                   {editingAuthor.portrait && (
                     <div className="relative w-20 h-20 rounded-xl overflow-hidden border border-amber-500/40 shrink-0 shadow">
                       <img
+                        loading="lazy"
+                        decoding="async"
                         src={resolveCachedMediaUrl(editingAuthor.portrait)}
                         referrerPolicy="no-referrer"
                         onError={(e) => {
@@ -505,7 +513,7 @@ export const LiteratureView: React.FC<LiteratureViewProps> = ({ currentLang, isA
                           }}
                         />
                       </label>
-                      <span className="text-[11px] text-slate-400">JPG, PNG, WebP supported</span>
+                      <span className="text-xs text-slate-400">JPG, PNG, WebP supported</span>
                     </div>
                   </div>
                 </div>

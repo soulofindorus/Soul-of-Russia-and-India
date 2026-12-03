@@ -300,7 +300,7 @@ export const AchievementsView: React.FC<AchievementsViewProps> = ({
                 <button
                   key={lng}
                   onClick={() => setFrameLang(lng)}
-                  className={`whitespace-nowrap shrink-0 rounded-md px-2.5 py-1 text-[11px] font-bold uppercase cursor-pointer transition-colors ${
+                  className={`whitespace-nowrap shrink-0 rounded-md px-2.5 py-1 text-xs font-bold uppercase cursor-pointer transition-colors ${
                     frameLang === lng
                       ? 'bg-amber-500 text-slate-950'
                       : 'text-slate-300 hover:text-white'
@@ -335,7 +335,7 @@ export const AchievementsView: React.FC<AchievementsViewProps> = ({
           {/* Title Frame & Short Caption */}
           <div className="lg:col-span-5 space-y-4">
             <div className="rounded-2xl border border-amber-500/25 bg-slate-900/70 p-5 sm:p-6 space-y-3">
-              <div className="text-[11px] font-bold uppercase tracking-widest text-amber-400">
+              <div className="text-xs font-bold uppercase tracking-widest text-amber-400">
                 {frameLang === 'ru'
                   ? 'Заголовок и описание достижения'
                   : frameLang === 'hi'
@@ -351,7 +351,7 @@ export const AchievementsView: React.FC<AchievementsViewProps> = ({
             </div>
 
             {/* Secondary language preview strip */}
-            <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5 space-y-1.5 text-[11px] text-slate-400">
+            <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5 space-y-1.5 text-xs text-slate-400">
               <div className="truncate">
                 <strong className="text-amber-300">EN:</strong> {featured.titleEn}
               </div>
@@ -442,6 +442,8 @@ export const AchievementsView: React.FC<AchievementsViewProps> = ({
                 >
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-950">
                     <img
+                      loading="lazy"
+                      decoding="async"
                       src={previewImg}
                       referrerPolicy="no-referrer"
                       onError={(e) => {
@@ -466,7 +468,7 @@ export const AchievementsView: React.FC<AchievementsViewProps> = ({
                       </div>
                     )}
 
-                    <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-md bg-black/75 border border-amber-500/30 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-300">
+                    <span className="absolute top-3 left-3 inline-flex items-center gap-1 rounded-md bg-black/75 border border-amber-500/30 px-2 py-0.5 text-xs font-bold uppercase text-amber-300">
                       {item.type === 'certificate' ? (
                         <FileBadge2 className="h-3 w-3" />
                       ) : item.type === 'photo' ? (
@@ -479,7 +481,7 @@ export const AchievementsView: React.FC<AchievementsViewProps> = ({
                   </div>
 
                   <div className="flex flex-1 flex-col p-4 space-y-2">
-                    <div className="flex items-center justify-between text-[11px] text-amber-400/90">
+                    <div className="flex items-center justify-between text-xs text-amber-400/90">
                       <span className="truncate">{item.issuer || 'Achievement'}</span>
                       <span className="inline-flex items-center gap-1 shrink-0 text-slate-400">
                         <Calendar className="h-3 w-3" />
@@ -520,7 +522,7 @@ export const AchievementsView: React.FC<AchievementsViewProps> = ({
                                 saveItems(items.filter((x) => x.id !== item.id));
                                 setConfirmDeleteId(null);
                               }}
-                              className="rounded-lg bg-red-600 px-2 py-1 text-[10px] font-bold text-white cursor-pointer"
+                              className="rounded-lg bg-red-600 px-2 py-1 text-xs font-bold text-white cursor-pointer"
                             >
                               Confirm
                             </button>
@@ -608,7 +610,7 @@ export const AchievementsView: React.FC<AchievementsViewProps> = ({
                   </label>
                 </div>
                 {uploadError && (
-                  <p className="mt-1 text-[11px] text-red-400">{uploadError}</p>
+                  <p className="mt-1 text-xs text-red-400">{uploadError}</p>
                 )}
               </div>
 
@@ -897,7 +899,7 @@ export const AchievementsView: React.FC<AchievementsViewProps> = ({
                   </label>
                 </div>
                 {uploadError && (
-                  <p className="text-[11px] text-red-400">{uploadError}</p>
+                  <p className="text-xs text-red-400">{uploadError}</p>
                 )}
 
                 {itemForm.type === 'video' && (
@@ -966,6 +968,8 @@ export const AchievementsView: React.FC<AchievementsViewProps> = ({
               ) : (
                 <div className="w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-950 flex items-center justify-center max-h-[60vh]">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={
                       resolveCachedMediaUrl(activePreviewItem.mediaUrl) ||
                       '/cultural_images/novgorod_kremlin.jpg'

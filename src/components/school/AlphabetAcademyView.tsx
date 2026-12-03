@@ -145,7 +145,7 @@ export const AlphabetAcademyView: React.FC<AlphabetAcademyViewProps> = ({
                 </button>
               ))}
             </div>
-            <div className={`text-[11px] ${theme.muted}`}>
+            <div className={`text-xs ${theme.muted}`}>
               {speechReady
                 ? ruVoiceAvailable
                   ? 'Browser ru-RU speech active'
@@ -205,7 +205,7 @@ export const AlphabetAcademyView: React.FC<AlphabetAcademyViewProps> = ({
                     key={t}
                     type="button"
                     onClick={() => setTypeFilter(t)}
-                    className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold capitalize cursor-pointer ${
+                    className={`rounded-md border px-2.5 py-1 text-xs font-semibold capitalize cursor-pointer ${
                       typeFilter === t ? theme.accentBgSoft : theme.secondaryBtn
                     }`}
                   >
@@ -239,13 +239,13 @@ export const AlphabetAcademyView: React.FC<AlphabetAcademyViewProps> = ({
                       {item.upper} {item.lower}
                     </div>
                     <div
-                      className={`text-[10px] mt-1 font-medium truncate ${
+                      className={`text-xs mt-1 font-medium truncate ${
                         active ? 'text-amber-200' : theme.muted
                       }`}
                     >
                       {item.name}
                     </div>
-                    <div className={`text-[9px] font-bold uppercase ${active ? 'text-white/80' : badgeColor}`}>
+                    <div className={`text-xs font-bold uppercase ${active ? 'text-white/80' : badgeColor}`}>
                       {item.ipa.split(' ')[0]}
                     </div>
                   </button>
@@ -263,7 +263,7 @@ export const AlphabetAcademyView: React.FC<AlphabetAcademyViewProps> = ({
                 </div>
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className={`rounded border px-2 py-0.5 text-[10px] font-bold uppercase ${theme.accentBgSoft}`}>
+                    <span className={`rounded border px-2 py-0.5 text-xs font-bold uppercase ${theme.accentBgSoft}`}>
                       #{selectedLetter.order} · {selectedLetter.type}
                     </span>
                     <span className={`font-mono text-xs font-semibold ${theme.muted}`}>
@@ -296,7 +296,7 @@ export const AlphabetAcademyView: React.FC<AlphabetAcademyViewProps> = ({
 
             <div className="grid grid-cols-1 gap-3">
               <div className={`rounded-xl border p-3.5 space-y-1 ${theme.subCardBg}`}>
-                <div className={`text-[11px] font-bold uppercase tracking-wider ${theme.accentText}`}>
+                <div className={`text-xs font-bold uppercase tracking-wider ${theme.accentText}`}>
                   English Approximation & Articulation
                 </div>
                 <p className={`text-sm font-medium ${theme.heading}`}>{selectedLetter.englishApprox}</p>
@@ -306,7 +306,7 @@ export const AlphabetAcademyView: React.FC<AlphabetAcademyViewProps> = ({
               </div>
 
               <div className={`rounded-xl border p-3.5 space-y-1 ${theme.subCardBg}`}>
-                <div className={`text-[11px] font-bold uppercase tracking-wider ${theme.accentText}`}>
+                <div className={`text-xs font-bold uppercase tracking-wider ${theme.accentText}`}>
                   Hindi Sound Guide (हिंदी उच्चारण)
                 </div>
                 <p className={`font-devanagari text-sm leading-relaxed ${theme.text}`}>
@@ -316,7 +316,7 @@ export const AlphabetAcademyView: React.FC<AlphabetAcademyViewProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className={`rounded-xl border p-3 text-xs space-y-1 ${theme.subCardBg}`}>
-                  <div className={`font-bold uppercase tracking-wider text-[10px] ${theme.muted}`}>
+                  <div className={`font-bold uppercase tracking-wider text-xs ${theme.muted}`}>
                     Hard / Soft & Voicing
                   </div>
                   <p className={theme.text}>{selectedLetter.hardSoftInfo}</p>
@@ -326,7 +326,7 @@ export const AlphabetAcademyView: React.FC<AlphabetAcademyViewProps> = ({
                 </div>
 
                 <div className={`rounded-xl border p-3 text-xs space-y-1 ${theme.subCardBg}`}>
-                  <div className={`font-bold uppercase tracking-wider text-[10px] ${theme.muted}`}>
+                  <div className={`font-bold uppercase tracking-wider text-xs ${theme.muted}`}>
                     Handwriting & Print Notes
                   </div>
                   <p className={theme.text}>{selectedLetter.writingNotes}</p>
@@ -353,9 +353,9 @@ export const AlphabetAcademyView: React.FC<AlphabetAcademyViewProps> = ({
                       </span>
                       <Play className={`h-3.5 w-3.5 shrink-0 ${theme.accentText}`} />
                     </div>
-                    <div className={`text-[11px] font-mono ${theme.muted}`}>{ex.translit}</div>
+                    <div className={`text-xs font-mono ${theme.muted}`}>{ex.translit}</div>
                     <div className={`text-xs font-semibold mt-1 ${theme.text}`}>{ex.english}</div>
-                    <div className={`font-devanagari text-[11px] ${theme.muted}`}>{ex.hindi}</div>
+                    <div className={`font-devanagari text-xs ${theme.muted}`}>{ex.hindi}</div>
                   </button>
                 ))}
               </div>
@@ -430,7 +430,7 @@ export const AlphabetAcademyView: React.FC<AlphabetAcademyViewProps> = ({
                   selectedUnitIdx === idx ? theme.primaryBtn : theme.cardBg
                 }`}
               >
-                <div className={`text-[11px] font-bold uppercase tracking-wider ${selectedUnitIdx === idx ? 'text-amber-300' : theme.accentText}`}>
+                <div className={`text-xs font-bold uppercase tracking-wider ${selectedUnitIdx === idx ? 'text-amber-300' : theme.accentText}`}>
                   Unit {unit.unitNumber}
                 </div>
                 <div className="font-cinzel text-sm font-bold mt-0.5">{unit.title}</div>
@@ -563,7 +563,7 @@ export const AlphabetAcademyView: React.FC<AlphabetAcademyViewProps> = ({
                     className={`flex flex-col items-center justify-center rounded-lg border px-3 py-2 min-w-[42px] transition-colors cursor-pointer ${theme.secondaryBtn}`}
                   >
                     <span className="font-cyrillic text-sm font-bold">{k.label}</span>
-                    <span className={`text-[9px] uppercase ${theme.muted}`}>{k.keyEn}</span>
+                    <span className={`text-xs uppercase ${theme.muted}`}>{k.keyEn}</span>
                   </button>
                 ))}
               </div>

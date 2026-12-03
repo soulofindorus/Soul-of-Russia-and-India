@@ -25,14 +25,38 @@ export const Footer: React.FC<FooterProps> = ({
   const [newsEmail, setNewsEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [subscribeError, setSubscribeError] = useState('');
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newsEmail.trim() || !newsEmail.includes('@')) return;
+    const email = newsEmail.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      setSubscribeError(
+        currentLang === 'ru'
+          ? 'Введите корректный адрес электронной почты.'
+          : currentLang === 'hi'
+          ? 'कृपया सही ईमेल पता दर्ज करें।'
+          : 'Please enter a valid email address.'
+      );
+      return;
+    }
 
+    setSubscribeError('');
     setSubmitting(true);
-    await subscribeNewsletter(newsEmail.trim());
+    const result = await subscribeNewsletter(email);
     setSubmitting(false);
+
+    if (!result.success) {
+      setSubscribeError(
+        currentLang === 'ru'
+          ? 'Не удалось подписаться. Попробуйте ещё раз.'
+          : currentLang === 'hi'
+          ? 'सदस्यता नहीं हो सकी। कृपया फिर से प्रयास करें।'
+          : 'Subscription failed. Please try again.'
+      );
+      return;
+    }
+
     setSubscribed(true);
     setNewsEmail('');
     setTimeout(() => setSubscribed(false), 5000);
@@ -49,6 +73,8 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
               <img
+                loading="lazy"
+                decoding="async"
                 src="/emblem.jpg"
                 alt="Emblem"
                 className="h-12 w-12 rounded-full border-2 border-amber-400/50 object-cover shadow-lg"
@@ -283,8 +309,13 @@ export const Footer: React.FC<FooterProps> = ({
                 disabled={submitting}
                 className="rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400 transition-colors shrink-0 disabled:opacity-50 cursor-pointer text-center"
               >
-                {submitting ? '...' : 'Subscribe'}
+                {submitting ? '...' : subscribeError ? 'Try again' : 'Subscribe'}
               </button>
+              {subscribeError && (
+                <span role="alert" className="text-xs font-semibold text-red-300 sm:ml-1">
+                  {subscribeError}
+                </span>
+              )}
             </form>
           )}
         </div>
@@ -301,7 +332,7 @@ export const Footer: React.FC<FooterProps> = ({
             {onOpenAdmin && (
               <button
                 onClick={onOpenAdmin}
-                className={`flex items-center gap-1.5 py-1 px-2.5 rounded-lg border transition-all cursor-pointer text-[11px] ${
+                className={`flex items-center gap-1.5 py-1 px-2.5 rounded-lg border transition-all cursor-pointer text-xs ${
                   isAdmin
                     ? 'border-emerald-500/40 bg-emerald-950/40 text-emerald-300 font-semibold'
                     : 'border-slate-800 hover:border-amber-500/30 bg-slate-900/60 text-slate-500 hover:text-amber-400'

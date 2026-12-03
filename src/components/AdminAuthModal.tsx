@@ -4,12 +4,9 @@ import {
   ShieldAlert,
   X,
   Lock,
-  Mail,
   LogOut,
   CheckCircle2,
   KeyRound,
-  Eye,
-  EyeOff,
   HardDrive,
   CloudUpload,
   CloudDownload,
@@ -55,6 +52,7 @@ import {
   publishAllLocalEditsToPublicCloud,
   PUBLIC_CLOUD_STATUS_EVENT,
   PublicSyncStatus,
+  ADMIN_EMAIL,
 } from '../utils/publicCloudSync';
 
 interface AdminAuthModalProps {
@@ -62,7 +60,6 @@ interface AdminAuthModalProps {
   onClose: () => void;
   isAdmin: boolean;
   adminEmail?: string;
-  onLogin: (email: string, pass: string) => boolean;
   onLogout: () => void;
 }
 
@@ -78,14 +75,10 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
   isOpen,
   onClose,
   isAdmin,
-  onLogin,
   onLogout,
 }) => {
-  const [emailInput, setEmailInput] = useState('');
-  const [passInput, setPassInput] = useState('');
-  const [showPass, setShowPass] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const [successMsg, setSuccessMsg] = useState('');
+  const [isSigningIn, setIsSigningIn] = useState(false);
 
   // Google Drive state
   const [driveUser, setDriveUser] = useState<DriveUserInfo | null>(() => getCurrentDriveUser());
@@ -110,7 +103,6 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
   >(null);
 
   useEffect(() => {
-    preloadGoogleDriveClient();
     const unsub = initGoogleDriveAuth(
       (user) => {
         setDriveUser(user);
@@ -149,25 +141,27 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  // Admin sign-in uses Google only. Admin rights are granted by App.tsx (onAuthStateChanged)
+  // and enforced server-side by Firestore rules; no password is stored in the site code.
+  const handleAdminGoogleSignIn = () => {
     setErrorMsg('');
-    setSuccessMsg('');
-
-    const cleanEmail = emailInput.trim();
-    const cleanPass = passInput.trim();
-    const success = onLogin(cleanEmail, cleanPass);
-
-    if (success) {
-      setSuccessMsg('Admin credentials verified. You now have full editing access across the site.');
-      setTimeout(() => {
-        setSuccessMsg('');
-        setEmailInput('');
-        setPassInput('');
-      }, 900);
-    } else {
-      setErrorMsg('Invalid email or password. Please verify your administrator credentials.');
-    }
+    setIsSigningIn(true);
+    signInWithGoogleDrive()
+      .then((result) => {
+        const email = (result.user?.email || '').toLowerCase();
+        if (email !== ADMIN_EMAIL) {
+          setErrorMsg('This Google account does not have administrator access.');
+          void signOutGoogleDrive();
+          return;
+        }
+        setDriveUser(result.user);
+        setLinkedMeta(getLinkedDriveMeta());
+        setNeedsDriveAuth(false);
+      })
+      .catch((err: unknown) => {
+        setErrorMsg(err instanceof Error ? err.message : 'Google sign-in was cancelled or failed.');
+      })
+      .finally(() => setIsSigningIn(false));
   };
 
   // Trigger GIS synchronously on click without async preamble so popup is never blocked
@@ -372,7 +366,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
   const quota = linkedMeta?.storageQuota;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm animate-fade-in">
+    <div role="dialog" aria-modal="true" aria-label="Administrator access" className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm animate-fade-in">
       <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl border border-amber-500/30 bg-[#0b1220] p-6 shadow-2xl text-slate-200">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800 pb-4">
@@ -407,7 +401,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                   <CheckCircle2 className="h-4 w-4" />
                   <span>Admin Session Active</span>
                 </div>
-                <p className="text-[11px] text-slate-300 leading-relaxed">
+                <p className="text-xs text-slate-300 leading-relaxed">
                   You have full editing access across Heritage, Victory, Archaeology, Articles, Literature, and Achievements.
                 </p>
               </div>
@@ -432,7 +426,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                     </span>
                   </div>
                   <span
-                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                    className={`text-xs font-bold px-2 py-0.5 rounded-full ${
                       canPublishPublic
                         ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                         : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
@@ -445,7 +439,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                       : 'Sign in with Google to Publish'}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-300 leading-relaxed">
+                <p className="text-xs text-slate-300 leading-relaxed">
                   {canPublishPublic
                     ? 'Every photo or edit you upload is automatically published to the public cloud database so anyone searching in any browser sees your latest photos.'
                     : `Sign in with Google below so your uploaded photos and edits publish to the public cloud for all visitors${
@@ -456,7 +450,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                 </p>
                 {canPublishPublic && (
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                    <span className="text-[10px] text-slate-400">
+                    <span className="text-xs text-slate-400">
                       {publicStatus.lastPublishedAt
                         ? `Last published ${new Date(publicStatus.lastPublishedAt).toLocaleTimeString()}`
                         : 'Click below to sync any earlier uploads to everyone'}
@@ -465,7 +459,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                       type="button"
                       disabled={isDriveLoading || publicStatus.isPublishing}
                       onClick={handlePublishAllToPublic}
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 text-[11px] font-bold text-white transition-colors cursor-pointer disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 px-3 py-1.5 text-xs font-bold text-white transition-colors cursor-pointer disabled:opacity-50"
                     >
                       <Globe className="h-3.5 w-3.5" />
                       <span>Publish All Updates Live</span>
@@ -473,7 +467,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                   </div>
                 )}
                 {publicStatus.lastError && (
-                  <div className="text-[10px] text-red-300">
+                  <div className="text-xs text-red-300">
                     Publish notice: {publicStatus.lastError}
                   </div>
                 )}
@@ -489,14 +483,14 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                     </span>
                   </div>
                   {linkedMeta && (
-                    <span className="text-[11px] font-semibold text-emerald-400">
+                    <span className="text-xs font-semibold text-emerald-400">
                       {needsDriveAuth ? 'Linked (Reconnect Session)' : 'Connected & Auto-Syncing'}
                     </span>
                   )}
                 </div>
 
                 {linkedMeta && (
-                  <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-950/60 px-3 py-2 text-[11px]">
+                  <div className="space-y-2 rounded-xl border border-slate-800 bg-slate-950/60 px-3 py-2 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="text-slate-300">
                         Linked Account: <span className="font-semibold text-blue-300">{linkedMeta.email}</span>
@@ -517,7 +511,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                       </label>
                     </div>
                     {quota && (quota.usageBytes !== undefined || quota.limitBytes !== undefined) && (
-                      <div className="text-[10px] text-slate-400 flex items-center justify-between border-t border-slate-800/80 pt-1.5">
+                      <div className="text-xs text-slate-400 flex items-center justify-between border-t border-slate-800/80 pt-1.5">
                         <span>Drive Storage Used: {formatStorageBytes(quota.usageBytes)}</span>
                         <span>
                           {quota.limitBytes
@@ -529,14 +523,14 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                   </div>
                 )}
 
-                <p className="text-[11px] text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-400 leading-relaxed">
                   Connect your Google Drive so uploaded photos and videos are stored directly in your{' '}
                   <span className="text-slate-200 font-medium">Soul of Russia &amp; India Media</span>{' '}
                   Drive folder with full quality and automatic cloud sync.
                 </p>
 
                 {driveError && (
-                  <div className="rounded-xl border border-red-500/40 bg-red-950/40 p-3 text-[11px] text-red-200 space-y-2">
+                  <div className="rounded-xl border border-red-500/40 bg-red-950/40 p-3 text-xs text-red-200 space-y-2">
                     <div>{driveError}</div>
                     {(driveError.includes('origin_mismatch') ||
                       driveError.includes('unauthorized-domain') ||
@@ -554,7 +548,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                         }
                       };
                       return (
-                        <div className="rounded-lg border border-amber-500/30 bg-slate-950/70 p-2.5 text-[10px] text-slate-300 space-y-1.5">
+                        <div className="rounded-lg border border-amber-500/30 bg-slate-950/70 p-2.5 text-xs text-slate-300 space-y-1.5">
                           <div className="font-semibold text-amber-300">
                             Quick Fix — Authorize This App Origin (Project: {diag.projectId})
                           </div>
@@ -565,7 +559,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                             <button
                               type="button"
                               onClick={() => void handleCopyField('origin', diag.origin)}
-                              className="inline-flex items-center gap-1 rounded border border-slate-700 bg-slate-800 px-2 py-0.5 text-[10px] text-slate-200 hover:bg-slate-700 shrink-0 cursor-pointer"
+                              className="inline-flex items-center gap-1 rounded border border-slate-700 bg-slate-800 px-2 py-0.5 text-xs text-slate-200 hover:bg-slate-700 shrink-0 cursor-pointer"
                             >
                               {copiedOriginField === 'origin' ? (
                                 <Check className="h-3 w-3 text-emerald-400" />
@@ -583,7 +577,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => void handleCopyField('client', diag.oAuthClientId)}
-                                className="inline-flex items-center gap-1 rounded border border-slate-700 bg-slate-800 px-2 py-0.5 text-[10px] text-slate-200 hover:bg-slate-700 shrink-0 cursor-pointer"
+                                className="inline-flex items-center gap-1 rounded border border-slate-700 bg-slate-800 px-2 py-0.5 text-xs text-slate-200 hover:bg-slate-700 shrink-0 cursor-pointer"
                               >
                                 {copiedOriginField === 'client' ? (
                                   <Check className="h-3 w-3 text-emerald-400" />
@@ -607,7 +601,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                 )}
 
                 {driveStatus && (
-                  <div className="rounded-xl border border-emerald-500/40 bg-emerald-950/40 p-2.5 text-[11px] text-emerald-300">
+                  <div className="rounded-xl border border-emerald-500/40 bg-emerald-950/40 p-2.5 text-xs text-emerald-300">
                     {driveStatus}
                   </div>
                 )}
@@ -630,7 +624,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setPendingConfirm(null)}
-                        className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-[11px] font-semibold text-slate-300 hover:text-white cursor-pointer"
+                        className="rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:text-white cursor-pointer"
                       >
                         Cancel
                       </button>
@@ -646,7 +640,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                             void executeDeleteDriveFile(pendingConfirm.file);
                           }
                         }}
-                        className={`rounded-lg px-3 py-1.5 text-[11px] font-bold cursor-pointer ${
+                        className={`rounded-lg px-3 py-1.5 text-xs font-bold cursor-pointer ${
                           pendingConfirm.type === 'delete_file'
                             ? 'bg-red-600 text-white hover:bg-red-500'
                             : 'bg-amber-500 text-slate-950 hover:bg-amber-400'
@@ -706,7 +700,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                       <button
                         type="button"
                         onClick={handleGoogleDriveDisconnect}
-                        className="rounded-xl border border-slate-700 bg-slate-900 hover:border-red-400 px-3 py-2 text-[11px] font-semibold text-slate-400 hover:text-red-300 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                        className="rounded-xl border border-slate-700 bg-slate-900 hover:border-red-400 px-3 py-2 text-xs font-semibold text-slate-400 hover:text-red-300 transition-colors cursor-pointer whitespace-nowrap shrink-0"
                       >
                         Unlink Drive
                       </button>
@@ -715,7 +709,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                 ) : (
                   <div className="space-y-3">
                     {driveUser?.email && (
-                      <div className="text-[11px] text-slate-300">
+                      <div className="text-xs text-slate-300">
                         Signed in as <span className="font-semibold text-blue-300">{driveUser.email}</span>
                       </div>
                     )}
@@ -725,7 +719,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                         type="button"
                         disabled={isDriveLoading}
                         onClick={handleSmartSyncNow}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-3 py-2 text-[11px] font-bold text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-3 py-2 text-xs font-bold text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
                       >
                         <RefreshCw className={`h-3.5 w-3.5 ${isDriveLoading ? 'animate-spin' : ''}`} />
                         <span>Sync Now</span>
@@ -735,7 +729,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                         type="button"
                         disabled={isDriveLoading}
                         onClick={handleRequestBackup}
-                        className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 px-3 py-2 text-[11px] font-bold text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 px-3 py-2 text-xs font-bold text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
                       >
                         <CloudUpload className="h-3.5 w-3.5" />
                         <span>Backup Edits to Drive</span>
@@ -745,7 +739,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                         type="button"
                         disabled={isDriveLoading}
                         onClick={() => setPendingConfirm({ type: 'restore_backup' })}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 hover:border-blue-400 px-3 py-2 text-[11px] font-bold text-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 hover:border-blue-400 px-3 py-2 text-xs font-bold text-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
                       >
                         <CloudDownload className="h-3.5 w-3.5" />
                         <span>Restore from Drive</span>
@@ -755,7 +749,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                         type="button"
                         disabled={isDriveLoading}
                         onClick={handleLoadDriveFiles}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 hover:border-amber-400 px-3 py-2 text-[11px] font-bold text-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-800 hover:border-amber-400 px-3 py-2 text-xs font-bold text-slate-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50"
                       >
                         <HardDrive className="h-3.5 w-3.5" />
                         <span>Manage Drive Files</span>
@@ -764,7 +758,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                       <button
                         type="button"
                         onClick={handleGoogleDriveDisconnect}
-                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:border-red-400 px-3 py-2 text-[11px] font-semibold text-slate-400 hover:text-red-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 hover:border-red-400 px-3 py-2 text-xs font-semibold text-slate-400 hover:text-red-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         <span>Disconnect</span>
                       </button>
@@ -772,11 +766,11 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
 
                     {showDriveFiles && (
                       <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3 space-y-2 max-h-56 overflow-y-auto">
-                        <div className="text-[11px] font-bold text-slate-300">
+                        <div className="text-xs font-bold text-slate-300">
                           Uploaded Media in Drive ({driveFiles.length})
                         </div>
                         {driveFiles.length === 0 ? (
-                          <div className="text-[11px] text-slate-500">
+                          <div className="text-xs text-slate-500">
                             No media uploaded to Drive yet. Any photo or video you upload in Edit modals will appear here.
                           </div>
                         ) : (
@@ -785,7 +779,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                             return (
                               <div
                                 key={file.id}
-                                className="flex items-center justify-between gap-2.5 rounded-lg border border-slate-800/80 bg-slate-900/60 p-2 text-[11px]"
+                                className="flex items-center justify-between gap-2.5 rounded-lg border border-slate-800/80 bg-slate-900/60 p-2 text-xs"
                               >
                                 <div className="flex items-center gap-2.5 min-w-0">
                                   <div className="h-9 w-12 rounded-md overflow-hidden border border-slate-700 bg-slate-950 shrink-0 flex items-center justify-center">
@@ -793,6 +787,8 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                                       <Film className="h-4 w-4 text-amber-400" />
                                     ) : (
                                       <img
+                                        loading="lazy"
+                                        decoding="async"
                                         src={resolveCachedMediaUrl(file.url)}
                                         alt={file.name}
                                         referrerPolicy="no-referrer"
@@ -812,7 +808,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
                                       {file.name}
                                     </div>
                                     {file.size && (
-                                      <div className="text-[10px] text-slate-500">
+                                      <div className="text-xs text-slate-500">
                                         {formatStorageBytes(Number(file.size))}
                                       </div>
                                     )}
@@ -881,82 +877,35 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
               </div>
             </div>
           ) : (
-            /* Login Form */
-            <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+            /* Google sign-in (admin only) */
+            <div className="space-y-4 text-xs">
               <p className="text-slate-400 leading-relaxed">
-                Add and delete actions are restricted exclusively to the site administrator. Please authenticate with your admin credentials to unlock content editing and Google Drive cloud storage.
+                Editing is restricted to the site administrator. Sign in with the administrator&apos;s Google account to unlock content editing and Google Drive cloud storage.
               </p>
 
               {errorMsg && (
-                <div className="flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-950/40 p-3 text-red-300">
+                <div role="alert" className="flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-950/40 p-3 text-red-300">
                   <ShieldAlert className="h-4 w-4 shrink-0 text-red-400" />
                   <span>{errorMsg}</span>
                 </div>
               )}
 
-              {successMsg && (
-                <div className="flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-950/40 p-3 text-emerald-300">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-                  <span>{successMsg}</span>
-                </div>
-              )}
-
-              <div>
-                <label className="block text-slate-300 font-semibold mb-1">
-                  Administrator Email *
-                </label>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                  <input
-                    type="email"
-                    required
-                    value={emailInput}
-                    onChange={(e) => setEmailInput(e.target.value)}
-                    placeholder="Enter administrator email..."
-                    className="w-full rounded-xl border border-slate-700 bg-slate-900 pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-slate-300 font-semibold mb-1">
-                  Administrator Password *
-                </label>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                  <input
-                    type={showPass ? 'text' : 'password'}
-                    required
-                    value={passInput}
-                    onChange={(e) => setPassInput(e.target.value)}
-                    placeholder="Enter administrator password..."
-                    className="w-full rounded-xl border border-slate-700 bg-slate-900 pl-9 pr-10 py-2.5 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPass(!showPass)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 cursor-pointer"
-                    title={showPass ? 'Hide password' : 'Show password'}
-                  >
-                    {showPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </button>
-                </div>
-              </div>
-
               <div className="flex items-center justify-between pt-2">
-                <span className="text-[11px] text-slate-500 flex items-center gap-1">
+                <span className="text-xs text-slate-500 flex items-center gap-1">
                   <Lock className="h-3 w-3 text-amber-500/70" />
                   Protected Portal
                 </span>
                 <button
-                  type="submit"
-                  className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 px-5 py-2.5 text-xs font-bold text-slate-950 hover:from-amber-500 hover:to-amber-400 shadow-md transition-all cursor-pointer"
+                  type="button"
+                  onClick={handleAdminGoogleSignIn}
+                  disabled={isSigningIn}
+                  className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 px-5 py-2.5 text-xs font-bold text-slate-950 hover:from-amber-500 hover:to-amber-400 shadow-md transition-all cursor-pointer disabled:opacity-60"
                 >
                   <KeyRound className="h-3.5 w-3.5" />
-                  <span>Authenticate Admin</span>
+                  <span>{isSigningIn ? 'Signing in…' : 'Sign in with Google'}</span>
                 </button>
               </div>
-            </form>
+            </div>
           )}
         </div>
       </div>

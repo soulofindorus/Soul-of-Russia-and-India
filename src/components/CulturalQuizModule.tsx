@@ -513,7 +513,7 @@ export const CulturalQuizModule: React.FC<CulturalQuizModuleProps> = ({
                         <div className="font-cinzel text-sm font-bold text-white">
                           {track.label}
                         </div>
-                        <div className="text-[11px] text-slate-400">{track.meta}</div>
+                        <div className="text-xs text-slate-400">{track.meta}</div>
                       </div>
                     </button>
                   );
@@ -696,7 +696,7 @@ export const CulturalQuizModule: React.FC<CulturalQuizModuleProps> = ({
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div className="sm:col-span-2">
-                      <label className="block text-[11px] text-slate-400 mb-1">
+                      <label className="block text-xs text-slate-400 mb-1">
                         {copy.yourName}
                       </label>
                       <input
@@ -710,7 +710,7 @@ export const CulturalQuizModule: React.FC<CulturalQuizModuleProps> = ({
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] text-slate-400 mb-1">
+                      <label className="block text-xs text-slate-400 mb-1">
                         {copy.affiliationLabel}
                       </label>
                       <select
@@ -818,7 +818,7 @@ export const CulturalQuizModule: React.FC<CulturalQuizModuleProps> = ({
             <div className="overflow-x-auto rounded-2xl border border-slate-800 bg-slate-900/50">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400 bg-slate-950/60">
+                  <tr className="border-b border-slate-800 text-xs uppercase tracking-wider text-slate-400 bg-slate-950/60">
                     <th className="py-3 px-4">{copy.rank}</th>
                     <th className="py-3 px-4">{copy.player}</th>
                     <th className="py-3 px-4">{copy.domain}</th>
@@ -867,12 +867,12 @@ export const CulturalQuizModule: React.FC<CulturalQuizModuleProps> = ({
                             <span>{flag}</span>
                             <span>{entry.playerName}</span>
                             {entry.isUser && (
-                              <span className="text-[11px] font-bold text-amber-400">
+                              <span className="text-xs font-bold text-amber-400">
                                 ({copy.youBadge})
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] text-slate-500 mt-0.5">{entry.date}</div>
+                          <div className="text-xs text-slate-500 mt-0.5">{entry.date}</div>
                         </td>
                         <td className="py-3.5 px-4 text-xs text-slate-300">
                           {domainLabels[entry.domain]}

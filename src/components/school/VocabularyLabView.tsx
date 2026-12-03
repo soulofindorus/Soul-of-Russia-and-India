@@ -236,7 +236,7 @@ export const VocabularyLabView: React.FC<VocabularyLabViewProps> = ({
                   <div className="space-y-2">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className={`text-[10px] font-bold uppercase ${theme.accentText}`}>
+                        <span className={`text-xs font-bold uppercase ${theme.accentText}`}>
                           {v.levelId} · {v.topic}
                         </span>
                         <div className="flex items-center gap-2 mt-0.5">
@@ -252,7 +252,7 @@ export const VocabularyLabView: React.FC<VocabularyLabViewProps> = ({
                             <Volume2 className="h-3.5 w-3.5" />
                           </button>
                         </div>
-                        <div className={`text-[11px] font-mono ${theme.muted}`}>
+                        <div className={`text-xs font-mono ${theme.muted}`}>
                           {v.translit} · {v.pronunciation} · {v.partOfSpeech}
                         </div>
                       </div>
@@ -332,7 +332,7 @@ export const VocabularyLabView: React.FC<VocabularyLabViewProps> = ({
           {currentCard ? (
             <div className={`rounded-2xl border p-6 sm:p-8 text-center space-y-5 ${theme.subCardBg}`}>
               <div className="space-y-2">
-                <span className={`text-[11px] font-bold uppercase tracking-wider ${theme.accentText}`}>
+                <span className={`text-xs font-bold uppercase tracking-wider ${theme.accentText}`}>
                   {currentCard.levelId} · {currentCard.partOfSpeech}
                 </span>
                 <div className={`font-cyrillic text-3xl sm:text-4xl font-bold ${theme.heading}`}>
@@ -372,7 +372,7 @@ export const VocabularyLabView: React.FC<VocabularyLabViewProps> = ({
                   </div>
 
                   <div className="space-y-2">
-                    <div className={`text-[11px] font-semibold uppercase tracking-wider ${theme.muted}`}>
+                    <div className={`text-xs font-semibold uppercase tracking-wider ${theme.muted}`}>
                       Rate Recall Quality (Updates SM-2 Next Interval)
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">

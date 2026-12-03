@@ -209,7 +209,8 @@ export const initGoogleDriveAuth = (
   onAuthSuccess?: (user: DriveUserInfo, token: string) => void,
   onAuthFailure?: () => void
 ) => {
-  preloadGoogleDriveClient();
+  // The Google sign-in script is loaded only when the admin opens the admin panel
+  // (or is already signed in), not for every visitor.
   return onAuthStateChanged(auth, (user: User | null) => {
     if ((user || cachedDriveUser) && isTokenValid()) {
       const info: DriveUserInfo = user

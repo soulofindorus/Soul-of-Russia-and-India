@@ -373,7 +373,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({ currentLang, isAdmin
               >
                 <span>{cat}</span>
                 <span
-                  className={`rounded-full px-1.5 py-0.2 text-[10px] ${
+                  className={`rounded-full px-1.5 py-0.2 text-xs ${
                     isSelected ? 'bg-amber-800 text-amber-200' : 'bg-slate-200 text-slate-700'
                   }`}
                 >
@@ -394,6 +394,8 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({ currentLang, isAdmin
           {/* Photo */}
           <div className="relative lg:col-span-7 h-64 sm:h-80 lg:h-full overflow-hidden bg-slate-900">
             <img
+              loading="lazy"
+              decoding="async"
               src={resolveCachedMediaUrl(featuredArticle.image)}
               referrerPolicy="no-referrer"
               onError={(e) => {
@@ -488,6 +490,8 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({ currentLang, isAdmin
               {/* Cover Photo */}
               <div className="relative h-48 w-full overflow-hidden bg-slate-100">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={resolveCachedMediaUrl(article.image)}
                   referrerPolicy="no-referrer"
                   onError={(e) => {
@@ -500,7 +504,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({ currentLang, isAdmin
                   alt={article.title}
                   className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
                 />
-                <span className="absolute top-3 left-3 rounded-full bg-white/90 backdrop-blur-sm px-2.5 py-0.5 text-[11px] font-bold text-slate-800 shadow-sm border border-slate-200">
+                <span className="absolute top-3 left-3 rounded-full bg-white/90 backdrop-blur-sm px-2.5 py-0.5 text-xs font-bold text-slate-800 shadow-sm border border-slate-200">
                   {article.category}
                 </span>
                 {article.videoUrl && (
@@ -513,7 +517,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({ currentLang, isAdmin
               {/* Content Body */}
               <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-[11px] text-slate-500">
+                  <div className="flex items-center gap-2 text-xs text-slate-500">
                     <span className="flex items-center gap-1">
                       <Calendar className="h-3 w-3 text-slate-400" />
                       {article.date}
@@ -539,7 +543,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({ currentLang, isAdmin
                   {article.tags.slice(0, 3).map((tag, idx) => (
                     <span
                       key={idx}
-                      className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-medium text-slate-600"
+                      className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600"
                     >
                       #{tag}
                     </span>
@@ -569,13 +573,13 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({ currentLang, isAdmin
                           <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
                             <button
                               onClick={() => handleDeleteArticle(article.id)}
-                              className="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white cursor-pointer"
+                              className="rounded bg-red-600 px-1.5 py-0.5 text-xs font-bold text-white cursor-pointer"
                             >
                               Confirm
                             </button>
                             <button
                               onClick={() => setConfirmDeleteArticleId(null)}
-                              className="rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-semibold text-slate-700 cursor-pointer"
+                              className="rounded bg-slate-200 px-1.5 py-0.5 text-xs font-semibold text-slate-700 cursor-pointer"
                             >
                               Cancel
                             </button>
@@ -643,6 +647,8 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({ currentLang, isAdmin
             {/* Article Cover Image */}
             <div className="relative h-64 sm:h-80 w-full overflow-hidden -mt-12 bg-slate-950">
               <img
+                loading="lazy"
+                decoding="async"
                 src={resolveCachedMediaUrl(activeArticle.image)}
                 referrerPolicy="no-referrer"
                 onError={(e) => {
@@ -687,7 +693,7 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({ currentLang, isAdmin
                   </div>
                   <div>
                     <span className="font-bold text-slate-200 block">{activeArticle.author}</span>
-                    <span className="text-[11px] text-slate-400">Contributor & Cultural Specialist</span>
+                    <span className="text-xs text-slate-400">Contributor & Cultural Specialist</span>
                   </div>
                 </div>
 
@@ -878,17 +884,19 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({ currentLang, isAdmin
                   </label>
                 </div>
                 {imageUploadError && (
-                  <p className="text-[11px] text-red-400">{imageUploadError}</p>
+                  <p className="text-xs text-red-400">{imageUploadError}</p>
                 )}
                 {newImage && (
                   <div className="relative mt-2 h-32 w-full rounded-xl overflow-hidden border border-slate-700">
                     <img
+                      loading="lazy"
+                      decoding="async"
                       src={resolveCachedMediaUrl(newImage)}
                       referrerPolicy="no-referrer"
                       alt="Cover preview"
                       className="h-full w-full object-cover"
                     />
-                    <span className="absolute bottom-1 right-2 rounded bg-black/70 px-2 py-0.5 text-[10px] text-emerald-400 font-semibold">
+                    <span className="absolute bottom-1 right-2 rounded bg-black/70 px-2 py-0.5 text-xs text-emerald-400 font-semibold">
                       Photo Ready
                     </span>
                   </div>
@@ -1106,17 +1114,19 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({ currentLang, isAdmin
                   </label>
                 </div>
                 {imageUploadError && (
-                  <p className="text-[11px] text-red-400">{imageUploadError}</p>
+                  <p className="text-xs text-red-400">{imageUploadError}</p>
                 )}
                 {editImage && (
                   <div className="relative mt-2 h-36 w-full rounded-xl overflow-hidden border border-slate-700">
                     <img
+                      loading="lazy"
+                      decoding="async"
                       src={resolveCachedMediaUrl(editImage)}
                       referrerPolicy="no-referrer"
                       alt="Cover preview"
                       className="h-full w-full object-cover"
                     />
-                    <span className="absolute bottom-1 right-2 rounded bg-black/70 px-2 py-0.5 text-[10px] text-emerald-400 font-semibold">
+                    <span className="absolute bottom-1 right-2 rounded bg-black/70 px-2 py-0.5 text-xs text-emerald-400 font-semibold">
                       New Photo Preview
                     </span>
                   </div>

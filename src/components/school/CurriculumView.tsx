@@ -92,7 +92,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
             <div key={course.id} className={`rounded-xl border p-4 space-y-1 ${theme.subCardBg}`}>
               <div className="flex items-center justify-between gap-2">
                 <span className={`text-xs font-bold ${theme.accentText}`}>{course.levelRange}</span>
-                <span className={`text-[11px] ${theme.muted}`}>Lead: {course.instructor}</span>
+                <span className={`text-xs ${theme.muted}`}>Lead: {course.instructor}</span>
               </div>
               <div className={`font-cinzel text-sm font-bold ${theme.heading}`}>{course.title}</div>
               <div className={`font-cyrillic text-xs ${theme.muted}`}>{course.titleRu}</div>
@@ -122,7 +122,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                 }`}
               >
                 <div className="text-xs font-bold">{lvl.code}</div>
-                <div className={`text-[10px] ${active ? 'text-slate-200' : theme.muted}`}>
+                <div className={`text-xs ${active ? 'text-slate-200' : theme.muted}`}>
                   {lvl.moduleIds.length > 0
                     ? `${publishedInLevel} live lessons · ${lvl.moduleIds.length} modules`
                     : 'Reading Track'}
@@ -247,11 +247,11 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                       <div className="flex flex-wrap items-center gap-2">
                         <span className={`text-sm font-bold ${theme.heading}`}>{mod.title}</span>
                         {matchingLessons.length > 0 ? (
-                          <span className="rounded border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold text-emerald-600">
+                          <span className="rounded border border-emerald-500/40 bg-emerald-500/10 px-2 py-0.5 text-xs font-bold text-emerald-600">
                             {matchingLessons.length} Live Lesson{matchingLessons.length > 1 ? 's' : ''}
                           </span>
                         ) : (
-                          <span className={`rounded border px-2 py-0.5 text-[10px] font-medium ${theme.border} ${theme.muted}`}>
+                          <span className={`rounded border px-2 py-0.5 text-xs font-medium ${theme.border} ${theme.muted}`}>
                             Syllabus Outline
                           </span>
                         )}
@@ -271,7 +271,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
 
                       {mod.learningOutcomes.length > 0 && (
                         <div className="space-y-1">
-                          <div className={`text-[11px] font-bold uppercase tracking-wider ${theme.accentText}`}>
+                          <div className={`text-xs font-bold uppercase tracking-wider ${theme.accentText}`}>
                             Module Outcomes
                           </div>
                           <ul className="space-y-1">
@@ -300,7 +300,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                                   <div className={`text-xs font-bold truncate ${theme.heading}`}>
                                     {ls.title}
                                   </div>
-                                  <div className={`font-cyrillic text-[11px] truncate ${theme.muted}`}>
+                                  <div className={`font-cyrillic text-xs truncate ${theme.muted}`}>
                                     {ls.titleRu} · {ls.estimatedMinutes} min
                                   </div>
                                 </div>

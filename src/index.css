@@ -28,7 +28,7 @@
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Noto Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
     color: #1e293b;
     background-color: #eef4f9;
     overflow-x: hidden;
@@ -55,11 +55,34 @@
 }
 
 .font-cinzel {
-  font-family: 'Cinzel', 'Cormorant Garamond', serif;
+  /* Cinzel has Latin letters only: Russian falls back to Cormorant Garamond,
+     Hindi to Noto Serif Devanagari, letter by letter. */
+  font-family: 'Cinzel', 'Cormorant Garamond', 'Noto Serif Devanagari', serif;
 }
 
 .font-devanagari {
-  font-family: 'Noto Serif Devanagari', 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Noto Serif Devanagari', 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Language-specific reading comfort */
+html[lang='hi'] body {
+  font-family: 'Noto Sans Devanagari', 'Plus Jakarta Sans', system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+html[lang='ru'] body {
+  font-family: 'Noto Sans', 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* Cinzel's wide capitals and letter-spacing don't suit Cyrillic or Devanagari headings */
+html[lang='ru'] .font-cinzel {
+  font-family: 'Cormorant Garamond', 'Cinzel', serif;
+  font-weight: 700;
+}
+
+html[lang='hi'] .font-cinzel {
+  font-family: 'Noto Serif Devanagari', 'Cinzel', serif;
+  letter-spacing: normal;
 }
 
 /* Custom subtle scrollbar */
@@ -161,27 +184,16 @@
 }
 
 .leaflet-control-attribution {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  height: 0 !important;
-  width: 0 !important;
-  overflow: hidden !important;
+  background: rgba(7, 12, 24, 0.55) !important;
+  color: #94a3b8 !important;
+  font-size: 10px !important;
+  line-height: 1.4 !important;
+  padding: 1px 6px !important;
+  border-radius: 6px 0 0 0;
 }
 
 .leaflet-control-attribution a {
-  display: none !important;
-}
-
-.leaflet-attribution-flag,
-.leaflet-control-attribution .leaflet-attribution-flag,
-.leaflet-control-attribution svg {
-  display: none !important;
-  visibility: hidden !important;
-  width: 0 !important;
-  height: 0 !important;
-  opacity: 0 !important;
+  color: #cbd5e1 !important;
 }
 
 /* Ambient Cultural Background Animations */
@@ -279,6 +291,12 @@
 
 .font-cyrillic {
   font-family: 'Noto Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Visible focus for keyboard users (mouse clicks don't show it) */
+:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {

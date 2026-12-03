@@ -442,7 +442,7 @@ export const SchoolShell: React.FC<SchoolShellProps> = ({ currentLang }) => {
                 <div className={`font-cinzel text-xs xs:text-sm sm:text-base font-bold leading-snug truncate ${theme.heading}`}>
                   School of Foreign Languages – Russian
                 </div>
-                <div className={`font-cyrillic text-[10px] xs:text-[11px] leading-snug truncate ${theme.muted}`}>
+                <div className={`font-cyrillic text-xs leading-snug truncate ${theme.muted}`}>
                   Школа иностранных языков · Teacher: Sarika Kumari
                 </div>
               </div>
@@ -454,7 +454,7 @@ export const SchoolShell: React.FC<SchoolShellProps> = ({ currentLang }) => {
                   type="button"
                   onClick={() => setIsDark((d) => !d)}
                   aria-label="Toggle school light or dark reading theme"
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 py-1.5 min-h-[36px] text-[11px] sm:text-xs font-semibold whitespace-nowrap cursor-pointer ${theme.secondaryBtn}`}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 py-1.5 min-h-[36px] text-xs font-semibold whitespace-nowrap cursor-pointer ${theme.secondaryBtn}`}
                 >
                   {isDark ? <Sun className="h-3.5 w-3.5 text-amber-300 shrink-0" /> : <Moon className="h-3.5 w-3.5 shrink-0" />}
                   <span>{isDark ? 'Day' : 'Night'}<span className="hidden sm:inline"> {isDark ? 'Theme' : 'Study'}</span></span>
@@ -465,7 +465,7 @@ export const SchoolShell: React.FC<SchoolShellProps> = ({ currentLang }) => {
                     <button
                       type="button"
                       onClick={() => navigateTab('dashboard')}
-                      className={`rounded-lg border px-2.5 sm:px-3 py-1.5 min-h-[36px] text-[11px] sm:text-xs font-semibold whitespace-nowrap cursor-pointer ${theme.accentBgSoft}`}
+                      className={`rounded-lg border px-2.5 sm:px-3 py-1.5 min-h-[36px] text-xs font-semibold whitespace-nowrap cursor-pointer ${theme.accentBgSoft}`}
                     >
                       {user.displayName?.split(' ')[0] || 'Account'}
                       <span className="hidden sm:inline"> ({role})</span>
@@ -484,7 +484,7 @@ export const SchoolShell: React.FC<SchoolShellProps> = ({ currentLang }) => {
                   <button
                     type="button"
                     onClick={handleSignIn}
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 sm:px-3.5 py-1.5 min-h-[36px] text-[11px] sm:text-xs font-semibold whitespace-nowrap cursor-pointer ${theme.primaryBtn}`}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 sm:px-3.5 py-1.5 min-h-[36px] text-xs font-semibold whitespace-nowrap cursor-pointer ${theme.primaryBtn}`}
                   >
                     <LogIn className="h-3.5 w-3.5 shrink-0" />
                     <span>Sign In</span>
@@ -497,7 +497,7 @@ export const SchoolShell: React.FC<SchoolShellProps> = ({ currentLang }) => {
                 onClick={() => setMobileTabsExpanded((v) => !v)}
                 aria-expanded={mobileTabsExpanded}
                 aria-label="Toggle all school sections"
-                className={`lg:hidden inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 min-h-[36px] text-[11px] font-semibold whitespace-nowrap cursor-pointer ${
+                className={`lg:hidden inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 min-h-[36px] text-xs font-semibold whitespace-nowrap cursor-pointer ${
                   mobileTabsExpanded ? theme.accentBgSoft : theme.secondaryBtn
                 }`}
               >
@@ -534,7 +534,7 @@ export const SchoolShell: React.FC<SchoolShellProps> = ({ currentLang }) => {
                     navigateTab(item.id);
                     setMobileTabsExpanded(false);
                   }}
-                  className={`shrink-0 snap-start whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 py-1.5 sm:py-2 min-h-[36px] text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`shrink-0 snap-start whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 py-1.5 sm:py-2 min-h-[36px] text-xs font-semibold transition-colors cursor-pointer ${
                     active ? theme.primaryBtn : theme.secondaryBtn
                   }`}
                 >
@@ -559,7 +559,7 @@ export const SchoolShell: React.FC<SchoolShellProps> = ({ currentLang }) => {
                       navigateTab(item.id);
                       setMobileTabsExpanded(false);
                     }}
-                    className={`flex items-center gap-2 rounded-lg border px-2.5 py-2 min-h-[40px] text-left text-[11px] font-semibold transition-colors cursor-pointer ${
+                    className={`flex items-center gap-2 rounded-lg border px-2.5 py-2 min-h-[40px] text-left text-xs font-semibold transition-colors cursor-pointer ${
                       active ? theme.primaryBtn : theme.subCardBg
                     }`}
                   >

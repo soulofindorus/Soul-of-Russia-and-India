@@ -20,20 +20,34 @@ export const AboutView: React.FC<AboutViewProps> = ({ currentLang, onNavigate })
   const [formMessage, setFormMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formName.trim() || !formEmail.trim() || !formMessage.trim()) return;
 
+    setSubmitError('');
     setIsSubmitting(true);
-    await submitContactMessage({
+    const result = await submitContactMessage({
       name: formName.trim(),
       email: formEmail.trim(),
       subject: formSubject.trim() || 'General Inquiry',
       message: formMessage.trim(),
     });
-
     setIsSubmitting(false);
+
+    if (!result.success) {
+      // Keep what the visitor typed so they can try again.
+      setSubmitError(
+        currentLang === 'ru'
+          ? 'Не удалось отправить сообщение. Проверьте подключение и попробуйте ещё раз.'
+          : currentLang === 'hi'
+          ? 'संदेश नहीं भेजा जा सका। कृपया अपना इंटरनेट कनेक्शन जाँचें और फिर से प्रयास करें।'
+          : 'Your message could not be sent. Please check your connection and try again.'
+      );
+      return;
+    }
+
     setSubmitSuccess(true);
     setFormName('');
     setFormEmail('');
@@ -157,6 +171,8 @@ export const AboutView: React.FC<AboutViewProps> = ({ currentLang, onNavigate })
               <div className="flex items-center gap-4">
                 <div className="relative h-20 w-20 overflow-hidden rounded-2xl border-2 border-amber-400/80 shadow-lg shrink-0">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={sarikaImg}
                     alt="Sarika Kumari"
                     className="h-full w-full object-cover group-hover:scale-105 transition-transform"
@@ -164,7 +180,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ currentLang, onNavigate })
                   />
                 </div>
                 <div>
-                  <span className="rounded-full bg-amber-500/20 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-amber-300 border border-amber-500/30">
+                  <span className="rounded-full bg-amber-500/20 px-3 py-0.5 text-xs font-extrabold uppercase tracking-wider text-amber-300 border border-amber-500/30">
                     {t.about.headTitle}
                   </span>
                   <h3 className="font-cinzel mt-1 text-xl font-bold text-white group-hover:text-amber-300 transition-colors">
@@ -218,7 +234,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ currentLang, onNavigate })
                   href="https://vk.ru/sarikajnu"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-7 w-7 items-center justify-center rounded-full border border-slate-700 bg-slate-900/90 text-slate-300 transition-all hover:border-indigo-400 hover:text-indigo-400 hover:scale-110 text-[10px] font-bold font-serif"
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-slate-700 bg-slate-900/90 text-slate-300 transition-all hover:border-indigo-400 hover:text-indigo-400 hover:scale-110 text-xs font-bold font-serif"
                   title="VKontakte (@sarikajnu)"
                 >
                   VK
@@ -251,6 +267,8 @@ export const AboutView: React.FC<AboutViewProps> = ({ currentLang, onNavigate })
               <div className="flex items-center gap-4">
                 <div className="relative h-20 w-20 overflow-hidden rounded-2xl border-2 border-blue-400/80 shadow-lg shrink-0">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={ritikImg}
                     alt="Ritik Kumar Singh"
                     className="h-full w-full object-cover group-hover:scale-105 transition-transform"
@@ -258,7 +276,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ currentLang, onNavigate })
                   />
                 </div>
                 <div>
-                  <span className="rounded-full bg-blue-500/20 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-blue-300 border border-blue-500/30">
+                  <span className="rounded-full bg-blue-500/20 px-3 py-0.5 text-xs font-extrabold uppercase tracking-wider text-blue-300 border border-blue-500/30">
                     {t.about.managerTitle}
                   </span>
                   <h3 className="font-cinzel mt-1 text-xl font-bold text-white group-hover:text-blue-300 transition-colors">
@@ -376,6 +394,12 @@ export const AboutView: React.FC<AboutViewProps> = ({ currentLang, onNavigate })
               />
             </div>
 
+            {submitError && (
+              <div role="alert" className="rounded-xl border border-red-500/40 bg-red-950/40 p-3 text-xs text-red-200">
+                {submitError}
+              </div>
+            )}
+
             <div className="flex items-center justify-end pt-2">
               <button
                 type="submit"
@@ -383,7 +407,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ currentLang, onNavigate })
                 className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 px-6 py-2.5 text-xs font-bold text-slate-950 hover:from-amber-500 hover:to-amber-400 shadow-md transition-all cursor-pointer disabled:opacity-50"
               >
                 <Send className="h-3.5 w-3.5" />
-                <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
+                <span>{isSubmitting ? 'Sending...' : submitError ? 'Try again' : 'Send Message'}</span>
               </button>
             </div>
           </form>

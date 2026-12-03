@@ -46,7 +46,7 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
 
   const selectedRegion = regions.find((r) => r.id === selectedRegionId) || null;
 
-  // Initialize Leaflet Map (strictly attributionControl: false with no watermark or logos)
+  // Initialize Leaflet Map (tile providers' credits are shown small in the corner, as their terms require)
   useEffect(() => {
     const container = mapContainerRef.current;
     if (!container) return;
@@ -72,7 +72,7 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
         maxZoom: 18,
         zoomControl: false,
         scrollWheelZoom: false, // Avoid trapping page scroll
-        attributionControl: false, // Disables all watermarks, copyright overlays, and flags
+        attributionControl: true,
       });
     } catch (err) {
       console.warn('Leaflet map initialization guarded:', err);
@@ -137,7 +137,7 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
         'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
         {
           maxZoom: 19,
-          attribution: '',
+          attribution: 'Tiles &copy; Esri',
         }
       );
       // 2) Clean administrative boundaries & labels (No watermark)
@@ -145,7 +145,7 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
         'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
         {
           maxZoom: 19,
-          attribution: '',
+          attribution: 'Tiles &copy; Esri',
         }
       );
       group.addLayer(satLayer);
@@ -156,7 +156,7 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
         'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
         {
           maxZoom: 19,
-          attribution: '',
+          attribution: 'Tiles &copy; Esri',
         }
       );
       group.addLayer(pureSatLayer);
@@ -167,7 +167,7 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
         {
           subdomains: 'abcd',
           maxZoom: 19,
-          attribution: '',
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
         }
       );
       group.addLayer(darkLayer);
@@ -212,7 +212,7 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
         icon: customIcon,
         zIndexOffset: isSelected ? 1000 : 0,
       }).addTo(activeMap);
-      marker.bindTooltip(`<div class="text-[11px] font-bold text-slate-900">${displayName}</div>`, {
+      marker.bindTooltip(`<div class="text-xs font-bold text-slate-900">${displayName}</div>`, {
         direction: 'top',
         offset: [0, -8],
       });
@@ -230,16 +230,16 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
       const popupHtml = `
         <div style="width: 220px;" class="text-left font-sans">
           <div class="relative h-24 w-full overflow-hidden rounded-lg mb-2 border border-slate-700 bg-slate-900">
-            <img id="popup-img-${region.id}" src="${resolvedImg}" referrerpolicy="no-referrer" onerror="this.src='${fallbackImg}'" alt="${displayName}" class="h-full w-full object-cover" />
-            <div class="absolute top-1 left-1 rounded bg-slate-900/90 px-1.5 py-0.5 text-[9px] font-bold text-amber-300">
+            <img loading="lazy" decoding="async" id="popup-img-${region.id}" src="${resolvedImg}" referrerpolicy="no-referrer" onerror="this.src='${fallbackImg}'" alt="${displayName}" class="h-full w-full object-cover" />
+            <div class="absolute top-1 left-1 rounded bg-slate-900/90 px-1.5 py-0.5 text-xs font-bold text-amber-300">
               ${isRussia ? 'Russian Federation' : 'Republic of India'}
             </div>
           </div>
           <div class="font-bold text-xs text-amber-300 mb-0.5">${displayName}</div>
-          <div class="text-[10px] text-slate-300 line-clamp-2 leading-relaxed mb-2">${localizedDesc}</div>
+          <div class="text-xs text-slate-300 line-clamp-2 leading-relaxed mb-2">${localizedDesc}</div>
           <button
             id="popup-btn-${region.id}"
-            class="w-full rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 px-2 py-1 text-[10px] font-extrabold tracking-wide uppercase shadow transition-colors flex items-center justify-center gap-1 cursor-pointer"
+            class="w-full rounded-md bg-amber-500 hover:bg-amber-400 text-slate-950 px-2 py-1 text-xs font-extrabold tracking-wide uppercase shadow transition-colors flex items-center justify-center gap-1 cursor-pointer"
           >
             <span>Explore Region Dossier</span>
             <span>&rarr;</span>
@@ -372,7 +372,7 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
               <span className="font-semibold">Indian Regions</span>
             </div>
 
-            <div className="hidden lg:flex pointer-events-auto items-center gap-1 rounded-xl border border-amber-500/30 bg-[#080f1e]/90 px-3 py-1.5 text-[11px] text-amber-300 backdrop-blur-md">
+            <div className="hidden lg:flex pointer-events-auto items-center gap-1 rounded-xl border border-amber-500/30 bg-[#080f1e]/90 px-3 py-1.5 text-xs text-amber-300 backdrop-blur-md">
               <Sparkles className="h-3 w-3" />
               <span>{regions.length} Historical Landscapes Mapped</span>
             </div>
@@ -435,6 +435,8 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
             <div className="flex items-start justify-between gap-3">
               <div className="flex gap-3">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={
                     resolveCachedMediaUrl(selectedRegion.image) ||
                     (selectedRegion.country === 'Russia'
@@ -454,11 +456,11 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
                 />
                 <div className="space-y-1">
                   <div className="flex items-center gap-1.5">
-                    <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-[9px] font-bold text-amber-300">
+                    <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-xs font-bold text-amber-300">
                       {selectedRegion.country === 'Russia' ? '🇷🇺 Russia' : '🇮🇳 India'}
                     </span>
                     {selectedRegion.archaeologicalInfo && (
-                      <span className="rounded bg-blue-500/20 px-1.5 py-0.5 text-[9px] font-bold text-blue-300">
+                      <span className="rounded bg-blue-500/20 px-1.5 py-0.5 text-xs font-bold text-blue-300">
                         Archaeology
                       </span>
                     )}
@@ -470,7 +472,7 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
                       ? selectedRegion.nameHi
                       : selectedRegion.name}
                   </h4>
-                  <p className="text-[11px] text-slate-300 line-clamp-2 leading-relaxed font-serif-culture">
+                  <p className="text-xs text-slate-300 line-clamp-2 leading-relaxed font-serif-culture">
                     {selectedRegion.shortDescription}
                   </p>
                 </div>
@@ -485,7 +487,7 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
             </div>
 
             <div className="mt-3 pt-3 border-t border-slate-800 flex items-center justify-between gap-2">
-              <span className="text-[10px] text-amber-300/80 font-mono">
+              <span className="text-xs text-amber-300/80 font-mono">
                 {selectedRegion.lat?.toFixed(2)}°N, {selectedRegion.lng?.toFixed(2)}°E
               </span>
               <button
@@ -561,11 +563,11 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
 
                 {/* Country Badge inside the box at top-left */}
                 <div className="relative z-10 p-2 flex items-center justify-between">
-                  <span className="rounded bg-black/75 px-1.5 py-0.5 text-[8px] font-extrabold text-white border border-white/10 backdrop-blur-sm">
+                  <span className="rounded bg-black/75 px-1.5 py-0.5 text-xs font-extrabold text-white border border-white/10 backdrop-blur-sm">
                     {isRussia ? '🇷🇺 RU' : '🇮🇳 IN'}
                   </span>
                   {region.archaeologicalInfo && (
-                    <span className="rounded bg-amber-500/30 px-1 py-0.2 text-[8px] font-bold text-amber-200 backdrop-blur-sm">
+                    <span className="rounded bg-amber-500/30 px-1 py-0.2 text-xs font-bold text-amber-200 backdrop-blur-sm">
                       Site
                     </span>
                   )}
@@ -573,10 +575,10 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
 
                 {/* Text placed inside the box of image at the bottom */}
                 <div className="relative z-10 mt-auto p-2 pt-0 flex flex-col min-w-0 w-full">
-                  <span className="font-cinzel text-[11px] sm:text-xs font-bold text-white group-hover:text-amber-300 transition-colors truncate drop-shadow-md">
+                  <span className="font-cinzel text-xs font-bold text-white group-hover:text-amber-300 transition-colors truncate drop-shadow-md">
                     {name}
                   </span>
-                  <span className="text-[9px] text-amber-200/80 truncate drop-shadow-sm">
+                  <span className="text-xs text-amber-200/80 truncate drop-shadow-sm">
                     {region.subtitle || region.country}
                   </span>
                 </div>

@@ -40,7 +40,7 @@ export class ErrorBoundary extends Component<Props, State> {
               A temporary rendering issue occurred. You can easily reload this view.
             </p>
             {this.state.error?.message && (
-              <p className="mt-2 text-[11px] text-amber-300/80 font-mono bg-black/40 p-2 rounded max-h-24 overflow-y-auto">
+              <p className="mt-2 text-xs text-amber-300/80 font-mono bg-black/40 p-2 rounded max-h-24 overflow-y-auto">
                 {this.state.error.message}
               </p>
             )}

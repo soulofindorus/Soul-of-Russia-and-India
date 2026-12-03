@@ -388,7 +388,7 @@ export const ArchaeologyView: React.FC<ArchaeologyViewProps> = ({ currentLang, i
         maxZoom: 18,
         zoomControl: true,
         scrollWheelZoom: false,
-        attributionControl: false, // Absolutely NO watermarks or logos
+        attributionControl: true,
       });
     } catch (err) {
       console.warn('Leaflet map initialization guarded in ArchaeologyView:', err);
@@ -442,7 +442,10 @@ export const ArchaeologyView: React.FC<ArchaeologyViewProps> = ({ currentLang, i
 
     L.tileLayer(tileUrl, {
       maxZoom: 18,
-      attribution: '',
+      attribution:
+        mode === 'dark'
+          ? '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+          : 'Tiles &copy; Esri',
     }).addTo(tileGroup);
   };
 
@@ -481,7 +484,7 @@ export const ArchaeologyView: React.FC<ArchaeologyViewProps> = ({ currentLang, i
       const popupHtml = `
         <div style="font-family: inherit; color: #f8fafc; min-width: 240px; max-width: 280px; padding: 4px;">
           <div style="position: relative; height: 110px; border-radius: 8px; overflow: hidden; margin-bottom: 8px;">
-            <img src="${site.imageUrl}" alt="${localizedName}" style="width: 100%; height: 100%; object-fit: cover;" />
+            <img loading="lazy" decoding="async" src="${site.imageUrl}" alt="${localizedName}" style="width: 100%; height: 100%; object-fit: cover;" />
             <span style="position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,0.75); backdrop-filter: blur(4px); font-size: 11px; padding: 2px 6px; border-radius: 4px; color: #fbbf24; border: 1px solid rgba(251,191,36,0.3);">
               ${site.country === 'India' ? '🇮🇳 India' : '🇷🇺 Russia'}
             </span>
@@ -733,15 +736,15 @@ export const ArchaeologyView: React.FC<ArchaeologyViewProps> = ({ currentLang, i
             <div ref={mapContainerRef} className="h-full w-full z-10" />
 
             {/* Floating Map Legend */}
-            <div className="absolute bottom-4 left-4 z-20 flex flex-col gap-1.5 rounded-lg border border-slate-800 bg-[#070b13]/90 p-2.5 backdrop-blur-md text-[11px]">
+            <div className="absolute bottom-4 left-4 z-20 flex flex-col gap-1.5 rounded-lg border border-slate-800 bg-[#070b13]/90 p-2.5 backdrop-blur-md text-xs">
               <div className="flex items-center gap-2 text-slate-300">
-                <span className="flex h-3 w-3 items-center justify-center rounded-full border border-amber-400 bg-amber-500/20 text-[8px]">
+                <span className="flex h-3 w-3 items-center justify-center rounded-full border border-amber-400 bg-amber-500/20 text-xs">
                   🇮🇳
                 </span>
                 <span>Indian Archaeological Sites</span>
               </div>
               <div className="flex items-center gap-2 text-slate-300">
-                <span className="flex h-3 w-3 items-center justify-center rounded-full border border-sky-400 bg-sky-500/20 text-[8px]">
+                <span className="flex h-3 w-3 items-center justify-center rounded-full border border-sky-400 bg-sky-500/20 text-xs">
                   🇷🇺
                 </span>
                 <span>Russian Archaeological Sites</span>
@@ -753,13 +756,13 @@ export const ArchaeologyView: React.FC<ArchaeologyViewProps> = ({ currentLang, i
               <div className="absolute top-4 right-4 z-20 max-w-xs rounded-xl border border-amber-500/40 bg-[#0b101c]/95 p-3 shadow-2xl backdrop-blur-md">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="text-[10px] font-bold text-amber-400 uppercase tracking-wider">
+                    <span className="text-xs font-bold text-amber-400 uppercase tracking-wider">
                       Selected Site
                     </span>
                     <h4 className="text-xs font-bold text-slate-100 line-clamp-1">
                       {getLocalizedName(selectedSite)}
                     </h4>
-                    <p className="text-[11px] text-slate-400 mt-0.5">
+                    <p className="text-xs text-slate-400 mt-0.5">
                       {getLocalizedRegion(selectedSite)}
                     </p>
                   </div>
@@ -894,12 +897,12 @@ export const ArchaeologyView: React.FC<ArchaeologyViewProps> = ({ currentLang, i
 
                       <div className="flex items-center gap-1.5">
                         {site.unescoStatus && (
-                          <div className="flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-1 text-[10px] font-bold text-slate-950 shadow-md">
+                          <div className="flex items-center gap-1 rounded-full bg-amber-500 px-2.5 py-1 text-xs font-bold text-slate-950 shadow-md">
                             <Award className="h-3 w-3" />
                             <span>UNESCO</span>
                           </div>
                         )}
-                        <div className="flex items-center gap-1 rounded-full bg-emerald-600/90 backdrop-blur-md border border-emerald-400/40 px-2.5 py-1 text-[10px] font-bold text-white shadow-md">
+                        <div className="flex items-center gap-1 rounded-full bg-emerald-600/90 backdrop-blur-md border border-emerald-400/40 px-2.5 py-1 text-xs font-bold text-white shadow-md">
                           <Camera className="h-3 w-3" />
                           <span>{currentLang === 'ru' ? 'Фото раскопок' : currentLang === 'hi' ? 'वास्तविक तस्वीर' : 'Authentic Record'}</span>
                         </div>
@@ -933,7 +936,7 @@ export const ArchaeologyView: React.FC<ArchaeologyViewProps> = ({ currentLang, i
 
                     {/* Civilizational Period banner */}
                     <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between">
-                      <span className="inline-block rounded-md bg-slate-950/85 backdrop-blur-sm px-2.5 py-1 text-[11px] font-medium text-amber-300 border border-amber-500/30 shadow-md">
+                      <span className="inline-block rounded-md bg-slate-950/85 backdrop-blur-sm px-2.5 py-1 text-xs font-medium text-amber-300 border border-amber-500/30 shadow-md">
                         {localizedCivilization}
                       </span>
                     </div>
@@ -961,14 +964,14 @@ export const ArchaeologyView: React.FC<ArchaeologyViewProps> = ({ currentLang, i
 
                     {/* Key Relics Chips */}
                     <div className="mt-4 pt-3 border-t border-slate-800">
-                      <span className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
+                      <span className="text-xs uppercase font-bold tracking-wider text-slate-400">
                         {archT.keyArtifacts}:
                       </span>
                       <div className="mt-1.5 flex flex-wrap gap-1.5">
                         {site.keyArtifacts.slice(0, 2).map((artifact, i) => (
                           <span
                             key={i}
-                            className="inline-block rounded bg-slate-800/80 px-2 py-0.5 text-[10px] text-slate-300 border border-slate-700/60"
+                            className="inline-block rounded bg-slate-800/80 px-2 py-0.5 text-xs text-slate-300 border border-slate-700/60"
                           >
                             💎 {artifact.name}
                           </span>
@@ -1010,13 +1013,13 @@ export const ArchaeologyView: React.FC<ArchaeologyViewProps> = ({ currentLang, i
                         <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
                           <button
                             onClick={() => handleDeleteSite(site.id)}
-                            className="rounded-lg bg-red-600 px-2 py-1 text-[10px] font-bold text-white cursor-pointer"
+                            className="rounded-lg bg-red-600 px-2 py-1 text-xs font-bold text-white cursor-pointer"
                           >
                             Confirm
                           </button>
                           <button
                             onClick={() => setConfirmDeleteSiteId(null)}
-                            className="rounded-lg bg-slate-800 px-2 py-1 text-[10px] font-semibold text-slate-300 cursor-pointer"
+                            className="rounded-lg bg-slate-800 px-2 py-1 text-xs font-semibold text-slate-300 cursor-pointer"
                           >
                             Cancel
                           </button>
@@ -1086,6 +1089,8 @@ export const ArchaeologyView: React.FC<ArchaeologyViewProps> = ({ currentLang, i
             {/* Hero Image */}
             <div className="mt-5 relative h-64 sm:h-80 w-full rounded-xl overflow-hidden border border-slate-800">
               <img
+                loading="lazy"
+                decoding="async"
                 src={resolveCachedMediaUrl(dossierSite.imageUrl)}
                 referrerPolicy="no-referrer"
                 onError={(e) => {
@@ -1164,7 +1169,7 @@ export const ArchaeologyView: React.FC<ArchaeologyViewProps> = ({ currentLang, i
                     <h4 className="mt-1 text-xs font-bold text-amber-300">
                       {artifact.name}
                     </h4>
-                    <p className="mt-1 text-[11px] text-slate-400 leading-relaxed">
+                    <p className="mt-1 text-xs text-slate-400 leading-relaxed">
                       {artifact.desc}
                     </p>
                   </div>
@@ -1180,7 +1185,7 @@ export const ArchaeologyView: React.FC<ArchaeologyViewProps> = ({ currentLang, i
               <ul className="mt-3 space-y-2">
                 {dossierSite.excavationHighlights.map((highlight, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-xs text-slate-300">
-                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-500/20 text-amber-400 text-[10px]">
+                    <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-amber-500/20 text-amber-400 text-xs">
                       ✓
                     </span>
                     <span>{highlight}</span>
@@ -1388,6 +1393,8 @@ export const ArchaeologyView: React.FC<ArchaeologyViewProps> = ({ currentLang, i
                 {newSiteImage && (
                   <div className="mt-2 relative w-24 h-16 rounded-xl overflow-hidden border border-slate-700">
                     <img
+                      loading="lazy"
+                      decoding="async"
                       src={resolveCachedMediaUrl(newSiteImage)}
                       referrerPolicy="no-referrer"
                       alt="Preview"
@@ -1549,7 +1556,7 @@ export const ArchaeologyView: React.FC<ArchaeologyViewProps> = ({ currentLang, i
                 <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
                   {editingSite.imageUrl && (
                     <div className="relative w-24 h-20 rounded-xl overflow-hidden border border-amber-500/40 shrink-0 shadow">
-                      <img src={editingSite.imageUrl} alt="Preview" className="w-full h-full object-cover" />
+                      <img loading="lazy" decoding="async" src={editingSite.imageUrl} alt="Preview" className="w-full h-full object-cover" />
                     </div>
                   )}
                   <div className="flex-1 w-full space-y-2">
@@ -1575,7 +1582,7 @@ export const ArchaeologyView: React.FC<ArchaeologyViewProps> = ({ currentLang, i
                           }}
                         />
                       </label>
-                      <span className="text-[11px] text-slate-400">JPG, PNG, WebP supported</span>
+                      <span className="text-xs text-slate-400">JPG, PNG, WebP supported</span>
                     </div>
                   </div>
                 </div>

@@ -115,7 +115,7 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
           <div className={`font-cinzel text-2xl font-bold uppercase ${theme.heading}`}>
             {progress.currentLevel === 'pre-a1' ? 'A0' : progress.currentLevel}
           </div>
-          <div className={`text-[11px] ${theme.accentText}`}>Recommended / Active Level</div>
+          <div className={`text-xs ${theme.accentText}`}>Recommended / Active Level</div>
         </div>
 
         <div className={`rounded-2xl border p-4 space-y-1 ${theme.cardBg}`}>
@@ -123,7 +123,7 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
           <div className={`font-cinzel text-2xl font-bold tabular-nums ${theme.heading}`}>
             {progress.completedLessonIds.length} / {lessons.length}
           </div>
-          <div className={`text-[11px] ${theme.muted}`}>Verified checkpoints</div>
+          <div className={`text-xs ${theme.muted}`}>Verified checkpoints</div>
         </div>
 
         <div className={`rounded-2xl border p-4 space-y-1 ${theme.cardBg}`}>
@@ -132,7 +132,7 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
             <Flame className="h-5 w-5 text-amber-500" />
             <span>{progress.streakDays}d</span>
           </div>
-          <div className={`text-[11px] ${theme.muted}`}>
+          <div className={`text-xs ${theme.muted}`}>
             {progress.savedVocabIds.length} saved flashcards
           </div>
         </div>
@@ -142,7 +142,7 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
           <div className={`font-cinzel text-2xl font-bold tabular-nums ${theme.heading}`}>
             {attempts.length > 0 ? `${avgQuizPct}%` : '—'}
           </div>
-          <div className={`text-[11px] ${theme.muted}`}>
+          <div className={`text-xs ${theme.muted}`}>
             {attempts.length} recorded attempt{attempts.length === 1 ? '' : 's'}
           </div>
         </div>
@@ -194,7 +194,7 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <span className={`font-bold ${theme.heading}`}>{sub.lessonTitle}</span>
                     <span
-                      className={`rounded px-2 py-0.5 text-[10px] font-bold uppercase ${
+                      className={`rounded px-2 py-0.5 text-xs font-bold uppercase ${
                         sub.status === 'reviewed'
                           ? 'bg-emerald-500/15 text-emerald-600'
                           : 'bg-amber-500/15 text-amber-600'
@@ -277,7 +277,7 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
                     className={`w-full rounded-lg border p-3 flex items-center justify-between text-left text-xs cursor-pointer ${theme.subCardBg}`}
                   >
                     <span className={`font-semibold ${theme.heading}`}>{bm.title}</span>
-                    <span className={`uppercase text-[10px] font-bold ${theme.accentText}`}>
+                    <span className={`uppercase text-xs font-bold ${theme.accentText}`}>
                       {bm.itemType}
                     </span>
                   </button>
@@ -297,7 +297,7 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
               School Completion Certificates
             </h3>
           </div>
-          <span className={`text-[11px] flex items-center gap-1 ${theme.muted}`}>
+          <span className={`text-xs flex items-center gap-1 ${theme.muted}`}>
             <ShieldAlert className="h-3.5 w-3.5" />
             Issued by faculty upon course completion (Institutional Record)
           </span>
@@ -369,7 +369,7 @@ export const StudentDashboardView: React.FC<StudentDashboardViewProps> = ({
                 <div className="font-mono">{activeCert.certificateCode}</div>
               </div>
             </div>
-            <p className={`text-[10px] ${theme.muted}`}>
+            <p className={`text-xs ${theme.muted}`}>
               Institutional educational record issued by Soul of Russia and India. Not an official
               Russian Federation state TRKI/TORFL diploma.
             </p>

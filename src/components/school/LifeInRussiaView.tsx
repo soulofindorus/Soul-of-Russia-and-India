@@ -73,7 +73,7 @@ export const LifeInRussiaView: React.FC<LifeInRussiaViewProps> = ({ theme }) => 
                   sel ? theme.primaryBtn : theme.cardBg
                 }`}
               >
-                <div className={`text-[11px] font-bold uppercase ${sel ? 'text-amber-300' : theme.accentText}`}>
+                <div className={`text-xs font-bold uppercase ${sel ? 'text-amber-300' : theme.accentText}`}>
                   Module {mod.order} · {mod.category}
                 </div>
                 <div className="font-cinzel text-sm font-bold leading-snug">{mod.title}</div>
@@ -105,7 +105,7 @@ export const LifeInRussiaView: React.FC<LifeInRussiaViewProps> = ({ theme }) => 
               {active.phrases.map((ph, idx) => (
                 <div key={idx} className={`rounded-xl border p-4 flex items-start justify-between gap-3 ${theme.subCardBg}`}>
                   <div className="space-y-1">
-                    <div className={`text-[10px] font-bold uppercase tracking-wider ${theme.accentText}`}>
+                    <div className={`text-xs font-bold uppercase tracking-wider ${theme.accentText}`}>
                       {ph.context}
                     </div>
                     <div className={`font-cyrillic text-base font-bold ${theme.heading}`}>
@@ -151,12 +151,12 @@ export const LifeInRussiaView: React.FC<LifeInRussiaViewProps> = ({ theme }) => 
               {active.dialogue.lines.map((ln, idx) => (
                 <div key={idx} className={`rounded-lg border p-3.5 flex items-start justify-between gap-3 ${theme.cardBg}`}>
                   <div className="space-y-0.5">
-                    <span className={`text-[11px] font-bold uppercase ${theme.accentText}`}>
+                    <span className={`text-xs font-bold uppercase ${theme.accentText}`}>
                       {ln.speaker}
                     </span>
                     <div className={`font-cyrillic text-sm font-bold ${theme.heading}`}>{ln.stressed}</div>
                     <div className={`text-xs ${theme.text}`}>{ln.english}</div>
-                    <div className={`font-devanagari text-[11px] ${theme.muted}`}>{ln.hindi}</div>
+                    <div className={`font-devanagari text-xs ${theme.muted}`}>{ln.hindi}</div>
                   </div>
                   <button
                     type="button"

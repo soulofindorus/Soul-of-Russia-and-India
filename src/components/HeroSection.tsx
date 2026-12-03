@@ -33,6 +33,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onSelectRegion,
 }) => {
   const t = translations[currentLang];
+  const L = (en: string, ru: string, hi: string) => (currentLang === 'ru' ? ru : currentLang === 'hi' ? hi : en);
 
   return (
     <div className="relative w-full overflow-hidden flex flex-col items-center">
@@ -44,7 +45,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       {/* Main Hero Banner */}
       <div className="mx-auto w-full max-w-7xl px-3 pt-16 sm:pt-20 lg:pt-24 pb-16 sm:px-6 lg:px-8 text-center space-y-6 sm:space-y-8 flex flex-col items-center">
         {/* Visual Bridge Badge */}
-        <div className="inline-flex max-w-[95vw] flex-wrap items-center justify-center gap-2 sm:gap-3 rounded-full border border-amber-500/40 bg-white/70 px-3.5 py-1.5 sm:px-5 sm:py-2 text-[11px] sm:text-xs shadow-[0_4px_20px_rgba(212,175,55,0.18)] backdrop-blur-md">
+        <div className="inline-flex max-w-[95vw] flex-wrap items-center justify-center gap-2 sm:gap-3 rounded-full border border-amber-500/40 bg-white/70 px-3.5 py-1.5 sm:px-5 sm:py-2 text-xs shadow-[0_4px_20px_rgba(212,175,55,0.18)] backdrop-blur-md">
           <span className="flex items-center gap-1 font-bold text-blue-900">
             <span>🇷🇺</span>
             <span>Россия</span>
@@ -131,7 +132,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </p>
               </div>
               <div className="mt-4 flex items-center gap-1.5 text-xs font-bold text-blue-700">
-                <span>Open Maps & Archaeology</span>
+                <span>{L('Open maps & heritage', 'Карты и наследие', 'मानचित्र और विरासत')}</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </div>
             </button>
@@ -153,7 +154,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </p>
               </div>
               <div className="mt-4 flex items-center gap-1.5 text-xs font-bold text-amber-700">
-                <span>Master Russian & Hindi</span>
+                <span>{L('Learn Russian from zero', 'Русский язык с нуля', 'शून्य से रूसी सीखें')}</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </div>
             </button>
@@ -175,7 +176,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </p>
               </div>
               <div className="mt-4 flex items-center gap-1.5 text-xs font-bold text-emerald-700">
-                <span>View Fellowships</span>
+                <span>{L('View opportunities', 'Смотреть возможности', 'अवसर देखें')}</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </div>
             </button>
@@ -197,7 +198,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 </p>
               </div>
               <div className="mt-4 flex items-center gap-1.5 text-xs font-bold text-orange-700">
-                <span>Meet the Team & Vision</span>
+                <span>{L('Meet the team & vision', 'Команда и миссия', 'टीम और दृष्टि')}</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </div>
             </button>
@@ -218,13 +219,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="rounded-2xl border border-white/80 bg-white/60 hover:bg-white/80 p-6 space-y-3 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md transition-all">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700">
               <Quote className="h-4 w-4" />
-              <span>Quote of the Day</span>
+              <span>{L('Shared wisdom', 'Общая мудрость', 'साझा ज्ञान')}</span>
             </div>
             <p className="font-serif-culture text-sm italic text-slate-800 leading-relaxed font-medium">
-              “The highest wisdom is based on universal love and unity. Truth is one, though the sages know it by many names.”
+              “Truth is one; the wise call it by many names.”
             </p>
             <div className="text-xs text-amber-800 font-bold">
-              — Leo Tolstoy to Mahatma Gandhi (1909)
+              — Rigveda 1.164.46
             </div>
           </div>
 
@@ -236,9 +237,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-700">
                 <Flame className="h-4 w-4" />
-                <span>Bridge of the Week</span>
+                <span>{L('Cultural bridge', 'Мост культур', 'सांस्कृतिक सेतु')}</span>
               </div>
-              <span className="text-[10px] text-amber-700 font-bold">Inspect →</span>
+              <span className="text-xs text-amber-700 font-bold">{L('Explore', 'Открыть', 'देखें')} →</span>
             </div>
             <h4 className="font-cinzel text-base font-bold text-slate-900 group-hover:text-amber-700">
               Maslenitsa × Holi
@@ -256,9 +257,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700">
                 <Sparkles className="h-4 w-4" />
-                <span>Linguistic Cognate</span>
+                <span>{L('Linguistic cognate', 'Родственные слова', 'सजातीय शब्द')}</span>
               </div>
-              <span className="text-[10px] text-blue-700 font-bold">Learn →</span>
+              <span className="text-xs text-blue-700 font-bold">{L('Learn', 'Учить', 'सीखें')} →</span>
             </div>
             <div className="flex items-baseline gap-3">
               <span className="font-cinzel text-xl font-bold text-blue-900">Огонь (Ogon)</span>

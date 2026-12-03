@@ -69,6 +69,8 @@ export const ConnectionsView: React.FC<ConnectionsViewProps> = ({ currentLang })
 
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-700">
               <img
+                loading="lazy"
+                decoding="async"
                 src={activeConnection.russianSide.image}
                 alt={activeConnection.russianSide.name}
                 className="h-full w-full object-cover"
@@ -112,6 +114,8 @@ export const ConnectionsView: React.FC<ConnectionsViewProps> = ({ currentLang })
 
             <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-slate-700">
               <img
+                loading="lazy"
+                decoding="async"
                 src={activeConnection.indianSide.image}
                 alt={activeConnection.indianSide.name}
                 className="h-full w-full object-cover"
