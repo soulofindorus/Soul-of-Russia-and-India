@@ -2,34 +2,38 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://soulindorus.site/</loc>
-    <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://soulindorus.site/#language</loc>
-    <priority>0.95</priority>
+    <loc>https://soulindorus.site/heritage</loc>
   </url>
   <url>
-    <loc>https://soulindorus.site/#heritage</loc>
-    <priority>0.85</priority>
+    <loc>https://soulindorus.site/archaeology</loc>
   </url>
   <url>
-    <loc>https://soulindorus.site/#archaeology</loc>
-    <priority>0.85</priority>
+    <loc>https://soulindorus.site/victory</loc>
   </url>
   <url>
-    <loc>https://soulindorus.site/#literature</loc>
-    <priority>0.85</priority>
+    <loc>https://soulindorus.site/articles</loc>
   </url>
   <url>
-    <loc>https://soulindorus.site/#connections</loc>
-    <priority>0.85</priority>
+    <loc>https://soulindorus.site/language</loc>
   </url>
   <url>
-    <loc>https://soulindorus.site/#opportunities</loc>
-    <priority>0.85</priority>
+    <loc>https://soulindorus.site/opportunities</loc>
   </url>
   <url>
-    <loc>https://soulindorus.site/#about</loc>
-    <priority>0.75</priority>
+    <loc>https://soulindorus.site/connections</loc>
+  </url>
+  <url>
+    <loc>https://soulindorus.site/literature</loc>
+  </url>
+  <url>
+    <loc>https://soulindorus.site/games</loc>
+  </url>
+  <url>
+    <loc>https://soulindorus.site/achievements</loc>
+  </url>
+  <url>
+    <loc>https://soulindorus.site/about</loc>
   </url>
 </urlset>

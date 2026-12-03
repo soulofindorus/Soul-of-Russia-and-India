@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
 import {
-  Globe,
   Menu,
   X,
   Search,
@@ -40,116 +39,83 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenAdmin,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [moreDropdownOpen, setMoreDropdownOpen] = useState(false);
-  const moreRef = useRef<HTMLDivElement>(null);
+  const [openGroup, setOpenGroup] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement>(null);
   const t = translations[currentLang];
+  const L = (en: string, ru: string, hi: string) => (currentLang === 'ru' ? ru : currentLang === 'hi' ? hi : en);
 
-  // Close "More" dropdown when clicking outside
+  // Close menus on outside click and on Escape
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
-      if (moreRef.current && !moreRef.current.contains(e.target as Node)) {
-        setMoreDropdownOpen(false);
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenGroup(null);
+      }
+    };
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenGroup(null);
+        setMobileMenuOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
   }, []);
 
-  // Primary navigation items (always visible on desktop 1024px+)
-  const primaryNavItems = [
-    { id: 'home', label: t.nav.home, icon: Compass },
-    { id: 'heritage', label: t.nav.heritage, icon: MapPin },
-    { id: 'archaeology', label: t.nav.archaeology, icon: Landmark },
-    { id: 'victory', label: t.nav.victory || 'Память победы', icon: Flame },
-    { id: 'articles', label: t.nav.articles || 'Articles & Blogs', icon: Newspaper },
-    { id: 'language', label: t.nav.language, icon: BookOpen },
-    { id: 'opportunities', label: t.nav.opportunities, icon: GraduationCap },
-  ];
+  type NavItem = { id: string; label: string; icon: React.ComponentType<{ className?: string }>; desc: string };
+  type NavGroup = { id: string; label: string; items: NavItem[] };
 
-  // Secondary items (shown in "More" dropdown on laptops/standard desktops, and inline on 2xl+ displays)
-  const secondaryNavItems = [
+  const item = (id: string, label: string, icon: NavItem['icon'], desc: string): NavItem => ({ id, label, icon, desc });
+
+  // Four menus instead of twelve buttons: Explore, Learn, Opportunities, About
+  const navGroups: NavGroup[] = [
     {
-      id: 'connections',
-      label: t.nav.connections,
-      icon: Sparkles,
-      desc: currentLang === 'ru' ? 'Мост культур и хронология' : currentLang === 'hi' ? 'सांस्कृतिक सेतु और समयरेखा' : 'Civilizational Bridge & Shared History',
+      id: 'explore',
+      label: L('Explore', 'Исследовать', 'खोजें'),
+      items: [
+        item('heritage', t.nav.heritage, MapPin, L('Regions of Russia and India on the map', 'Регионы России и Индии на карте', 'मानचित्र पर रूस और भारत के क्षेत्र')),
+        item('archaeology', t.nav.archaeology, Landmark, L('Ancient sites, from Bhimbetka to Arkaim', 'Древние памятники от Бхимбетки до Аркаима', 'भीमबेटका से अरकाइम तक प्राचीन स्थल')),
+        item('connections', t.nav.connections, Sparkles, L('Shared traditions and history', 'Общие традиции и история', 'साझा परंपराएँ और इतिहास')),
+        item('victory', L('Memory of Victory', 'Память Победы', 'विजय की स्मृति'), Flame, L('Stories and memory of 1941–1945', 'Истории и память 1941–1945', '1941–1945 की कहानियाँ और स्मृति')),
+      ],
     },
     {
-      id: 'literature',
-      label: t.nav.literature,
-      icon: BookOpen,
-      desc: currentLang === 'ru' ? 'Толстой, Ганди, Пушкин, Тагор' : currentLang === 'hi' ? 'टॉलस्टॉय, गांधी, टैगोर, पुश्किन' : 'Tolstoy, Gandhi, Pushkin & Tagore',
+      id: 'learn',
+      label: L('Learn', 'Учиться', 'सीखें'),
+      items: [
+        item('language', L('Russian School', 'Школа русского языка', 'रूसी विद्यालय'), BookOpen, L('Lessons from the alphabet to B2', 'Уроки от алфавита до B2', 'वर्णमाला से B2 तक पाठ')),
+        item('literature', t.nav.literature, BookOpen, L('Tolstoy, Pushkin, Tagore and more', 'Толстой, Пушкин, Тагор и другие', 'टॉलस्टॉय, पुश्किन, टैगोर और अन्य')),
+        item('games', t.nav.games, Sparkles, L('Cultural quizzes and word games', 'Викторины и словесные игры', 'सांस्कृतिक प्रश्नोत्तरी और शब्द खेल')),
+        item('articles', L('Articles', 'Статьи', 'लेख'), Newspaper, L('Essays and blogs on Russia–India', 'Эссе и блоги о России и Индии', 'रूस–भारत पर लेख और ब्लॉग')),
+      ],
     },
     {
-      id: 'games',
-      label: t.nav.games,
-      icon: Sparkles,
-      desc: currentLang === 'ru' ? 'Культурные викторины и тесты' : currentLang === 'hi' ? 'सांस्कृतिक प्रश्नोत्तरी' : 'Cultural Quizzes & Word Puzzles',
-    },
-    {
-      id: 'achievements',
-      label: currentLang === 'ru' ? 'Достижения' : currentLang === 'hi' ? 'उपलब्धियाँ' : 'Achievements',
-      icon: Trophy,
-      desc: currentLang === 'ru' ? 'Награды, сертификаты и видео' : currentLang === 'hi' ? 'पुरस्कार, प्रमाणपत्र और वीडियो' : 'Awards, Certificates & Media Gallery',
+      id: 'opportunities',
+      label: L('Opportunities', 'Возможности', 'अवसर'),
+      items: [
+        item('opportunities', t.nav.opportunities, GraduationCap, L('Scholarships, contests and fellowships', 'Стипендии, конкурсы и стажировки', 'छात्रवृत्ति, प्रतियोगिताएँ और फ़ेलोशिप')),
+      ],
     },
     {
       id: 'about',
-      label: t.nav.about,
-      icon: Users,
-      desc: currentLang === 'ru' ? 'Команда и миссия проекта' : currentLang === 'hi' ? 'परियोजना नेतृत्व और विजन' : 'Project Leadership & Vision',
+      label: L('About', 'О проекте', 'परिचय'),
+      items: [
+        item('about', t.nav.about, Users, L('Our team, mission and contact', 'Команда, миссия и контакты', 'टीम, उद्देश्य और संपर्क')),
+        item('achievements', L('Achievements', 'Достижения', 'उपलब्धियाँ'), Trophy, L('Awards, including the Eurasia Prize 2026', 'Награды, включая премию «Евразия» 2026', 'यूरेशिया पुरस्कार 2026 सहित पुरस्कार')),
+      ],
     },
   ];
-
-  // Full item list for mobile menu
-  const allNavItems = [...primaryNavItems, ...secondaryNavItems];
-
-  const isSecondaryActive = secondaryNavItems.some((item) => item.id === activeSection);
 
   const handleNavClick = (id: string) => {
     onNavigate(id);
     setMobileMenuOpen(false);
-    setMoreDropdownOpen(false);
+    setOpenGroup(null);
   };
 
-  const moreLabel =
-    currentLang === 'ru'
-      ? 'Ещё'
-      : currentLang === 'hi'
-      ? 'अन्य'
-      : 'Explore More';
-
-  const getNavDisplayLabel = (id: string, defaultLabel: string): React.ReactNode => {
-    if (id === 'victory') {
-      if (currentLang === 'en') return 'Victory';
-      if (currentLang === 'hi') return 'विजय';
-      return (
-        <span>
-          <span className="hidden xl:inline">Память </span>Победы
-        </span>
-      );
-    }
-    if (id === 'articles') {
-      if (currentLang === 'en') return 'Articles';
-      if (currentLang === 'hi') return 'लेख';
-      return 'Статьи';
-    }
-    if (id === 'opportunities') {
-      if (currentLang === 'ru') {
-        return (
-          <span>
-            <span className="hidden xl:inline">Возможности</span>
-            <span className="xl:hidden">Гранты</span>
-          </span>
-        );
-      }
-    }
-    if (id === 'language') {
-      if (currentLang === 'en') return 'Russian School';
-      if (currentLang === 'hi') return 'रूसी विद्यालय';
-      return 'Школа языка';
-    }
-    return defaultLabel;
-  };
+  const groupIsActive = (group: NavGroup) => group.items.some((i) => i.id === activeSection);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-amber-500/20 bg-white/90 backdrop-blur-md transition-all shadow-[0_4px_25px_rgba(0,0,0,0.04)]">
@@ -194,118 +160,86 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
         </div>
 
-        {/* Center Column: Symmetrically Centered Navigation Pill Bar (IN-FLOW: IMPOSSIBLE TO OVERLAP!) */}
-        <nav className="hidden lg:flex items-center justify-center px-1">
-          <div className="flex items-center gap-0.5 xl:gap-1 rounded-full p-1 border border-amber-500/25 bg-amber-50/70 backdrop-blur-md shadow-[inset_0_1px_2px_rgba(0,0,0,0.03)]">
-            {/* Primary Nav Links */}
-            {primaryNavItems.map((item) => {
-              const isActive = activeSection === item.id;
-              const displayLabel = getNavDisplayLabel(item.id, item.label);
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => handleNavClick(item.id)}
-                  title={item.label}
-                  className={`px-2 xl:px-2.5 2xl:px-3 py-1 xl:py-1.5 text-xs xl:text-[13px] font-semibold transition-all duration-200 rounded-full whitespace-nowrap cursor-pointer select-none ${
-                    item.id === 'home'
-                      ? 'hidden 2xl:inline-block'
-                      : item.id === 'opportunities'
-                      ? 'hidden xl:inline-block'
-                      : ''
-                  } ${
-                    isActive
-                      ? 'bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500 text-slate-950 font-bold shadow-md shadow-amber-500/25'
-                      : 'text-slate-700 hover:text-amber-900 hover:bg-white/80'
-                  }`}
-                >
-                  {displayLabel}
-                </button>
-              );
-            })}
+        {/* Center Column: four grouped menus */}
+        <nav ref={navRef} aria-label={L('Main', 'Главное меню', 'मुख्य मेनू')} className="hidden lg:flex items-center justify-center px-1">
+          <div className="flex items-center gap-1 rounded-full p-1 border border-amber-500/25 bg-amber-50/70 shadow-[inset_0_1px_2px_rgba(0,0,0,0.03)]">
+            {navGroups.map((group) => {
+              const active = groupIsActive(group);
+              const pillClass = `flex items-center gap-1 px-3 xl:px-4 py-1.5 text-sm font-semibold transition-all duration-200 rounded-full whitespace-nowrap cursor-pointer select-none ${
+                active
+                  ? 'bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500 text-slate-950 font-bold shadow-md shadow-amber-500/25'
+                  : 'text-slate-700 hover:text-amber-900 hover:bg-white/80'
+              }`;
 
-            {/* Subtle Divider */}
-            <div className="h-4 w-px bg-amber-300/60 mx-0.5" />
-
-            {/* "Explore More ▾" Dropdown Menu (Accessible via Hover and Click) */}
-            <div
-              ref={moreRef}
-              className="relative"
-              onMouseEnter={() => setMoreDropdownOpen(true)}
-              onMouseLeave={() => setMoreDropdownOpen(false)}
-            >
-              <button
-                onClick={() => setMoreDropdownOpen((prev) => !prev)}
-                className={`flex items-center gap-1 px-2 xl:px-2.5 2xl:px-3 py-1 xl:py-1.5 text-xs xl:text-[13px] font-semibold transition-all duration-200 rounded-full whitespace-nowrap cursor-pointer select-none ${
-                  isSecondaryActive
-                    ? 'bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500 text-slate-950 font-bold shadow-md shadow-amber-500/25'
-                    : 'text-slate-700 hover:text-amber-900 hover:bg-white/80'
-                }`}
-                title="More Cultural Sections & Subsections"
-              >
-                <span>{moreLabel}</span>
-                <ChevronDown
-                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
-                    moreDropdownOpen ? 'rotate-180 text-slate-950' : 'text-amber-700'
-                  }`}
-                />
-              </button>
-
-              {/* Floating Dropdown Card showing All Subsections */}
-              {moreDropdownOpen && (
-                <div className="absolute right-0 top-full mt-1.5 w-80 rounded-2xl border border-amber-500/30 bg-white/95 p-2.5 shadow-2xl backdrop-blur-xl z-50 animate-in fade-in slide-in-from-top-2 duration-150 space-y-1 text-slate-800">
-                  <div className="px-3 py-1.5 border-b border-amber-500/20 text-xs uppercase font-bold tracking-wider text-amber-800 flex items-center justify-between">
-                    <span>Cultural Subsections</span>
-                    <span className="text-amber-600 text-xs font-semibold">Portals ✦</span>
-                  </div>
-
-                  {/* Opportunities is included here on screens where it's hidden in the pill bar */}
+              // A group with a single page is a plain link
+              if (group.items.length === 1) {
+                return (
                   <button
-                    onClick={() => handleNavClick('opportunities')}
-                    className={`xl:hidden w-full flex items-start gap-3 rounded-xl p-2.5 text-left transition-all cursor-pointer ${
-                      activeSection === 'opportunities'
-                        ? 'bg-amber-100/90 text-amber-950 border border-amber-500/40 font-bold shadow-sm'
-                        : 'hover:bg-amber-50/80 text-slate-700 hover:text-amber-900'
-                    }`}
+                    key={group.id}
+                    onClick={() => handleNavClick(group.items[0].id)}
+                    className={pillClass}
+                    aria-current={active ? 'page' : undefined}
                   >
-                    <div className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/15 text-amber-700 shrink-0">
-                      <GraduationCap className="h-4 w-4" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-xs font-bold leading-snug">{t.nav.opportunities}</div>
-                      <div className="text-xs text-slate-500 leading-snug mt-0.5">
-                        {currentLang === 'ru' ? 'Гранты, стипендии и стажировки' : currentLang === 'hi' ? 'छात्रवृत्तियां और अवसर' : 'Scholarships, Fellowships & Exchanges'}
-                      </div>
-                    </div>
+                    {group.label}
+                  </button>
+                );
+              }
+
+              const isOpen = openGroup === group.id;
+              return (
+                <div
+                  key={group.id}
+                  className="relative"
+                  onMouseEnter={() => setOpenGroup(group.id)}
+                  onMouseLeave={() => setOpenGroup((g) => (g === group.id ? null : g))}
+                >
+                  <button
+                    onClick={() => setOpenGroup(isOpen ? null : group.id)}
+                    className={pillClass}
+                    aria-haspopup="true"
+                    aria-expanded={isOpen}
+                  >
+                    <span>{group.label}</span>
+                    <ChevronDown
+                      className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180' : ''
+                      } ${active ? 'text-slate-950' : 'text-amber-700'}`}
+                    />
                   </button>
 
-                  {secondaryNavItems.map((item) => {
-                    const Icon = item.icon;
-                    const isActive = activeSection === item.id;
-                    return (
-                      <button
-                        key={item.id}
-                        onClick={() => handleNavClick(item.id)}
-                        className={`w-full flex items-start gap-3 rounded-xl p-2.5 text-left transition-all cursor-pointer ${
-                          isActive
-                            ? 'bg-amber-100/90 text-amber-950 border border-amber-500/40 font-bold shadow-sm'
-                            : 'hover:bg-amber-50/80 text-slate-700 hover:text-amber-900'
-                        }`}
-                      >
-                        <div className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-lg bg-amber-500/15 text-amber-700 shrink-0">
-                          <Icon className="h-4 w-4" />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="text-xs font-bold leading-snug">{item.label}</div>
-                          <div className="text-xs text-slate-500 leading-snug mt-0.5">
-                            {item.desc}
-                          </div>
-                        </div>
-                      </button>
-                    );
-                  })}
+                  {isOpen && (
+                    <div className="absolute left-1/2 -translate-x-1/2 top-full pt-2 z-50">
+                      <div className="w-80 rounded-2xl border border-amber-500/30 bg-white p-2 shadow-2xl space-y-1 text-slate-800">
+                        {group.items.map((navItem) => {
+                          const Icon = navItem.icon;
+                          const isActive = activeSection === navItem.id;
+                          return (
+                            <button
+                              key={navItem.id}
+                              onClick={() => handleNavClick(navItem.id)}
+                              aria-current={isActive ? 'page' : undefined}
+                              className={`w-full flex items-start gap-3 rounded-xl p-2.5 text-left transition-all cursor-pointer ${
+                                isActive
+                                  ? 'bg-amber-100/90 text-amber-950 border border-amber-500/40'
+                                  : 'hover:bg-amber-50/80 text-slate-700 hover:text-amber-900 border border-transparent'
+                              }`}
+                            >
+                              <div className="mt-0.5 flex h-8 w-8 items-center justify-center rounded-lg bg-amber-500/15 text-amber-700 shrink-0">
+                                <Icon className="h-4 w-4" />
+                              </div>
+                              <div className="min-w-0">
+                                <div className="text-sm font-bold leading-snug">{navItem.label}</div>
+                                <div className="text-xs text-slate-500 leading-snug mt-0.5">{navItem.desc}</div>
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
                 </div>
-              )}
-            </div>
+              );
+            })}
           </div>
         </nav>
 
@@ -357,92 +291,72 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Responsive Mobile Drawer (Formatted for Mobile Portrait, Landscape & Tablets) */}
+      {/* Mobile & tablet menu: the same four groups, stacked */}
       {mobileMenuOpen && (
-        <div className="border-b border-amber-500/30 bg-white/98 backdrop-blur-xl px-3 sm:px-6 pt-3 pb-6 lg:hidden animate-in fade-in slide-in-from-top-4 duration-200 space-y-4 shadow-2xl max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain">
-          {/* Section Category 1: Core Civilizational Portals */}
-          <div className="space-y-2">
-            <div className="px-1 text-xs font-bold uppercase tracking-wider text-amber-800 flex items-center justify-between">
-              <span>Core Portals & Memorials</span>
-              <span className="text-xs text-slate-500 font-normal">Heritage & History</span>
-            </div>
-            <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 gap-2">
-              {primaryNavItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = activeSection === item.id;
-                const displayLabel = getNavDisplayLabel(item.id, item.label);
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => handleNavClick(item.id)}
-                    className={`flex items-center justify-between rounded-xl px-3 py-2.5 min-h-[44px] text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                      isActive
-                        ? 'bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500 text-slate-950 font-bold shadow-md shadow-amber-500/20'
-                        : 'bg-amber-50/50 text-slate-800 hover:bg-amber-100/70 border border-amber-200/50'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className={`flex h-7 w-7 items-center justify-center rounded-lg shrink-0 ${
-                        isActive ? 'bg-black/10 text-slate-950' : 'bg-amber-500/15 text-amber-700'
-                      }`}>
-                        <Icon className="h-4 w-4" />
-                      </div>
-                      <span className="text-left font-medium leading-tight truncate">
-                        {item.id === 'language' ? item.label : displayLabel}
-                      </span>
-                    </div>
-                    {isActive && (
-                      <span className="h-2 w-2 rounded-full bg-slate-950 shrink-0 ml-1.5" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+        <nav
+          aria-label={L('Main', 'Главное меню', 'मुख्य मेनू')}
+          className="border-b border-amber-500/30 bg-white px-3 sm:px-6 pt-3 pb-6 lg:hidden animate-in fade-in slide-in-from-top-4 duration-200 space-y-4 shadow-2xl max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain"
+        >
+          <button
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onOpenSearch();
+            }}
+            className="w-full flex items-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-3 py-3 text-sm text-slate-600 cursor-pointer"
+          >
+            <Search className="h-4 w-4 text-amber-600" />
+            <span>{t.nav.search}</span>
+          </button>
 
-          {/* Section Category 2: Cultural Bridge & Exploration */}
-          <div className="space-y-2 border-t border-slate-200 pt-3">
-            <div className="px-1 text-xs font-bold uppercase tracking-wider text-amber-800 flex items-center justify-between">
-              <span>Cultural Bridge & Knowledge</span>
-              <span className="text-xs text-slate-500 font-normal">Civilizational Connection</span>
-            </div>
-            <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 gap-2">
-              {secondaryNavItems.map((item) => {
-                const Icon = item.icon;
-                const isActive = activeSection === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => handleNavClick(item.id)}
-                    className={`flex items-center justify-between rounded-xl px-3 py-2.5 min-h-[44px] text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                      isActive
-                        ? 'bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500 text-slate-950 font-bold shadow-md shadow-amber-500/20'
-                        : 'bg-slate-50 text-slate-800 hover:bg-amber-50/80 border border-slate-200/80'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className={`flex h-7 w-7 items-center justify-center rounded-lg shrink-0 ${
+          <button
+            onClick={() => handleNavClick('home')}
+            aria-current={activeSection === 'home' ? 'page' : undefined}
+            className={`w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 min-h-[44px] text-sm font-semibold cursor-pointer ${
+              activeSection === 'home'
+                ? 'bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500 text-slate-950'
+                : 'bg-amber-50/60 text-slate-800 border border-amber-200/60'
+            }`}
+          >
+            <Compass className="h-4 w-4" />
+            <span>{t.nav.home}</span>
+          </button>
+
+          {navGroups.map((group) => (
+            <div key={group.id} className="space-y-2">
+              <div className="px-1 text-xs font-bold uppercase tracking-wider text-amber-800">{group.label}</div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {group.items.map((navItem) => {
+                  const Icon = navItem.icon;
+                  const isActive = activeSection === navItem.id;
+                  return (
+                    <button
+                      key={navItem.id}
+                      onClick={() => handleNavClick(navItem.id)}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 min-h-[48px] text-left transition-all cursor-pointer ${
+                        isActive
+                          ? 'bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500 text-slate-950 shadow-md shadow-amber-500/20'
+                          : 'bg-slate-50 text-slate-800 hover:bg-amber-50/80 border border-slate-200/80'
+                      }`}
+                    >
+                      <div className={`flex h-8 w-8 items-center justify-center rounded-lg shrink-0 ${
                         isActive ? 'bg-black/10 text-slate-950' : 'bg-amber-500/15 text-amber-700'
                       }`}>
                         <Icon className="h-4 w-4" />
                       </div>
-                      <div className="text-left min-w-0">
-                        <div className="leading-tight font-medium truncate">{item.label}</div>
-                        <div className="text-xs text-slate-500 leading-tight mt-0.5 line-clamp-1">
-                          {item.desc}
+                      <div className="min-w-0">
+                        <div className="text-sm font-semibold leading-tight">{navItem.label}</div>
+                        <div className={`text-xs leading-tight mt-0.5 line-clamp-1 ${isActive ? 'text-slate-900' : 'text-slate-500'}`}>
+                          {navItem.desc}
                         </div>
                       </div>
-                    </div>
-                    {isActive && (
-                      <span className="h-2 w-2 rounded-full bg-slate-950 shrink-0 ml-1.5" />
-                    )}
-                  </button>
-                );
-              })}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
+          ))}
 
-          {/* Mobile Persistent Language Selector */}
           <div className="border-t border-slate-200 pt-3">
             <LanguageSwitcher
               currentLang={currentLang}
@@ -453,15 +367,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               variant="drawer"
             />
           </div>
-
-          {/* Footer bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-2 text-xs text-slate-500 font-serif-culture">
-            <span className="flex items-center gap-1 text-amber-700 font-bold">
-              <Globe className="h-3.5 w-3.5" /> {currentLang.toUpperCase()} Mode Active
-            </span>
-            <span className="text-amber-800 font-medium">Культурный мост • सांस्कृतिक सेतु</span>
-          </div>
-        </div>
+        </nav>
       )}
     </header>
   );

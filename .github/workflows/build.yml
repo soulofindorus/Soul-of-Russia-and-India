@@ -16,3 +16,10 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npx tsc --noEmit
       - run: npm run build
+      - name: Check section pages and sitemap were generated
+        run: |
+          test -f dist/heritage/index.html
+          test -f dist/language/index.html
+          grep -o '<title>[^<]*</title>' dist/index.html dist/heritage/index.html dist/language/index.html
+          grep -c '<loc>' dist/sitemap.xml
+          test -f dist/.htaccess
