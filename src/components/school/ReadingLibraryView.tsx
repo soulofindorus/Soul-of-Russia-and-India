@@ -56,13 +56,13 @@ export const ReadingLibraryView: React.FC<ReadingLibraryViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header & Filters */}
-      <div className={`no-print rounded-2xl border p-6 space-y-4 ${theme.cardBg}`}>
+      <div className={`no-print rounded-2xl border p-4 sm:p-6 space-y-4 ${theme.cardBg}`}>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <span className={`text-xs font-bold uppercase tracking-widest ${theme.accentText}`}>
               Graded Literature & Parallel Texts · Библиотека
             </span>
-            <h2 className={`font-cinzel text-2xl sm:text-3xl font-bold mt-1 ${theme.heading}`}>
+            <h2 className={`font-cinzel text-xl sm:text-3xl font-bold mt-1 ${theme.heading}`}>
               Russian Reading Library (A1 – C2)
             </h2>
             <p className={`text-xs sm:text-sm mt-1 ${theme.text}`}>
@@ -83,13 +83,13 @@ export const ReadingLibraryView: React.FC<ReadingLibraryViewProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-nowrap sm:flex-wrap gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar -mx-1 px-1">
           {(['all', 'a1', 'a2', 'b1', 'b2', 'c1', 'c2'] as const).map((lvl) => (
             <button
               key={lvl}
               type="button"
               onClick={() => setLevelFilter(lvl)}
-              className={`rounded-lg border px-3 py-1.5 text-xs font-bold uppercase cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-bold uppercase cursor-pointer ${
                 levelFilter === lvl ? theme.primaryBtn : theme.secondaryBtn
               }`}
             >

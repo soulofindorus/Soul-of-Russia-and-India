@@ -56,7 +56,7 @@ export const SchoolHomeView: React.FC<SchoolHomeViewProps> = ({
   const resumeLessonId = progress.lastLessonId || 'lesson-a0-1';
 
   return (
-    <div className="space-y-14">
+    <div className="space-y-10 sm:space-y-14">
       {/* A. HERO SECTION */}
       <section
         className={`relative overflow-hidden rounded-2xl border ${theme.border} ${
@@ -64,26 +64,26 @@ export const SchoolHomeView: React.FC<SchoolHomeViewProps> = ({
         } text-white shadow-xl`}
       >
         <div className="grid grid-cols-1 lg:grid-cols-12">
-          <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-between space-y-6">
-            <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-md border border-amber-400/30 bg-amber-400/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-amber-200">
-                <GraduationCap className="h-3.5 w-3.5" />
+          <div className="lg:col-span-7 p-4 xs:p-6 sm:p-10 lg:p-12 flex flex-col justify-between space-y-5 sm:space-y-6">
+            <div className="space-y-3 sm:space-y-4">
+              <div className="inline-flex items-center gap-2 rounded-md border border-amber-400/30 bg-amber-400/10 px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-amber-200">
+                <GraduationCap className="h-3.5 w-3.5 shrink-0" />
                 <span>Soul of Russia and India · Academic Portal</span>
               </div>
 
               <div className="space-y-2">
-                <p className="text-xs font-bold uppercase tracking-[0.22em] text-amber-300/90">
+                <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-amber-300/90">
                   SCHOOL OF FOREIGN LANGUAGES
                 </p>
-                <h1 className="font-cinzel text-3xl sm:text-4xl lg:text-[42px] font-bold leading-tight text-white">
+                <h1 className="font-cinzel text-2xl xs:text-3xl sm:text-4xl lg:text-[42px] font-bold leading-tight text-white">
                   Learn Russian. Discover a New World.
                 </h1>
-                <p className="font-cyrillic text-base sm:text-xl font-medium text-slate-200">
+                <p className="font-cyrillic text-sm sm:text-xl font-medium text-slate-200">
                   Изучайте русский язык. Откройте для себя новый мир.
                 </p>
               </div>
 
-              <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-slate-300">
+              <p className="max-w-2xl text-xs sm:text-base leading-relaxed text-slate-300">
                 A structured, student-centered academy teaching Russian from absolute beginner
                 (33 Cyrillic letters and pronunciation) through A1, A2, B1, and B2 fluency with
                 C1–C2 literary reading — built for Indian learners, university applicants, and
@@ -91,37 +91,37 @@ export const SchoolHomeView: React.FC<SchoolHomeViewProps> = ({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => onNavigateTab('lesson', { lessonId: resumeLessonId })}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#9b1c2e] hover:bg-[#b52236] px-5 py-3 text-sm font-semibold text-white transition-colors cursor-pointer shadow-sm"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#9b1c2e] hover:bg-[#b52236] px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer shadow-sm"
               >
-                <PlayCircle className="h-4 w-4" />
+                <PlayCircle className="h-4 w-4 shrink-0" />
                 <span>{completedCount > 0 ? 'Continue Learning' : 'Start Learning'}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => onNavigateTab('curriculum')}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 hover:bg-white/15 px-5 py-3 text-sm font-semibold text-white transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/10 hover:bg-white/15 px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer"
               >
-                <Layers className="h-4 w-4" />
+                <Layers className="h-4 w-4 shrink-0" />
                 <span>Explore Courses</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => onNavigateTab('assessments')}
-                className="inline-flex items-center gap-2 rounded-lg border border-amber-300/40 bg-transparent hover:bg-amber-300/10 px-5 py-3 text-sm font-semibold text-amber-200 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-lg border border-amber-300/40 bg-transparent hover:bg-amber-300/10 px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-amber-200 transition-colors cursor-pointer"
               >
-                <Target className="h-4 w-4" />
+                <Target className="h-4 w-4 shrink-0" />
                 <span>Take a Placement Test</span>
               </button>
             </div>
 
             {/* Quick status bar */}
-            <div className="grid grid-cols-3 gap-4 border-t border-white/15 pt-5 text-xs">
+            <div className="grid grid-cols-1 xs:grid-cols-3 gap-3 sm:gap-4 border-t border-white/15 pt-4 sm:pt-5 text-xs">
               <div>
                 <div className="text-slate-400">Progression</div>
                 <div className="font-semibold text-white mt-0.5 tabular-nums">A0 → B2 + C1–C2 Reader</div>

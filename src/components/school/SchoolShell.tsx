@@ -1,7 +1,9 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Award,
   BookOpen,
+  ChevronDown,
+  ChevronUp,
   Compass,
   Globe,
   GraduationCap,
@@ -145,8 +147,18 @@ export const SchoolShell: React.FC<SchoolShellProps> = ({ currentLang }) => {
 
   // Active Video Modal
   const [activeVideo, setActiveVideo] = useState<VideoReference | null>(null);
+  const [mobileTabsExpanded, setMobileTabsExpanded] = useState<boolean>(false);
+  const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const theme = useMemo(() => getSchoolTheme(isDark), [isDark]);
+
+  // Smoothly scroll active tab into horizontal view on mobile/tablet
+  useEffect(() => {
+    const activeEl = tabRefs.current[activeTab];
+    if (activeEl) {
+      activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }, [activeTab]);
 
   // Listen to auth state changes
   useEffect(() => {
@@ -418,63 +430,84 @@ export const SchoolShell: React.FC<SchoolShellProps> = ({ currentLang }) => {
 
   return (
     <div className={`w-full min-h-screen transition-colors ${theme.pageBg}`}>
-      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 space-y-6">
+      <div className="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 py-3 sm:py-6 space-y-4 sm:space-y-6">
         {/* SCHOOL SUB-NAVIGATION HEADER */}
-        <header className={`no-print rounded-2xl border p-4 space-y-3 shadow-sm ${theme.cardBg}`}>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0c1b33] text-amber-300 font-cinzel font-bold text-lg shrink-0">
+        <header className={`no-print rounded-2xl border p-3 sm:p-4 space-y-2.5 sm:space-y-3 shadow-sm ${theme.cardBg}`}>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+              <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-[#0c1b33] text-amber-300 font-cinzel font-bold text-base sm:text-lg shrink-0">
                 Я
               </div>
-              <div>
-                <div className={`font-cinzel text-sm sm:text-base font-bold ${theme.heading}`}>
+              <div className="min-w-0">
+                <div className={`font-cinzel text-xs xs:text-sm sm:text-base font-bold leading-snug truncate ${theme.heading}`}>
                   School of Foreign Languages – Russian
                 </div>
-                <div className={`font-cyrillic text-[11px] ${theme.muted}`}>
-                  Школа иностранных языков · Soul of Russia and India · Teacher: Sarika Kumari
+                <div className={`font-cyrillic text-[10px] xs:text-[11px] leading-snug truncate ${theme.muted}`}>
+                  Школа иностранных языков · Teacher: Sarika Kumari
                 </div>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setIsDark((d) => !d)}
-                aria-label="Toggle school light or dark reading theme"
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer ${theme.secondaryBtn}`}
-              >
-                {isDark ? <Sun className="h-3.5 w-3.5 text-amber-300" /> : <Moon className="h-3.5 w-3.5" />}
-                <span>{isDark ? 'Day Theme' : 'Night Study'}</span>
-              </button>
-
-              {user ? (
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => navigateTab('dashboard')}
-                    className={`rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer ${theme.accentBgSoft}`}
-                  >
-                    {user.displayName?.split(' ')[0] || 'Account'} ({role})
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleSignOut}
-                    title="Sign out"
-                    className={`rounded-lg border p-1.5 cursor-pointer ${theme.secondaryBtn}`}
-                  >
-                    <LogOut className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              ) : (
+            <div className="flex items-center justify-between sm:justify-end gap-2 shrink-0">
+              <div className="flex items-center gap-1.5 sm:gap-2">
                 <button
                   type="button"
-                  onClick={handleSignIn}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold cursor-pointer ${theme.primaryBtn}`}
+                  onClick={() => setIsDark((d) => !d)}
+                  aria-label="Toggle school light or dark reading theme"
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 py-1.5 min-h-[36px] text-[11px] sm:text-xs font-semibold whitespace-nowrap cursor-pointer ${theme.secondaryBtn}`}
                 >
-                  <LogIn className="h-3.5 w-3.5" />
-                  <span>Google Sign In</span>
+                  {isDark ? <Sun className="h-3.5 w-3.5 text-amber-300 shrink-0" /> : <Moon className="h-3.5 w-3.5 shrink-0" />}
+                  <span>{isDark ? 'Day' : 'Night'}<span className="hidden sm:inline"> {isDark ? 'Theme' : 'Study'}</span></span>
                 </button>
-              )}
+
+                {user ? (
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => navigateTab('dashboard')}
+                      className={`rounded-lg border px-2.5 sm:px-3 py-1.5 min-h-[36px] text-[11px] sm:text-xs font-semibold whitespace-nowrap cursor-pointer ${theme.accentBgSoft}`}
+                    >
+                      {user.displayName?.split(' ')[0] || 'Account'}
+                      <span className="hidden sm:inline"> ({role})</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleSignOut}
+                      title="Sign out"
+                      aria-label="Sign out"
+                      className={`rounded-lg border p-2 min-h-[36px] min-w-[36px] flex items-center justify-center cursor-pointer ${theme.secondaryBtn}`}
+                    >
+                      <LogOut className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleSignIn}
+                    className={`inline-flex items-center gap-1.5 rounded-lg px-3 sm:px-3.5 py-1.5 min-h-[36px] text-[11px] sm:text-xs font-semibold whitespace-nowrap cursor-pointer ${theme.primaryBtn}`}
+                  >
+                    <LogIn className="h-3.5 w-3.5 shrink-0" />
+                    <span>Sign In</span>
+                  </button>
+                )}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setMobileTabsExpanded((v) => !v)}
+                aria-expanded={mobileTabsExpanded}
+                aria-label="Toggle all school sections"
+                className={`lg:hidden inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 min-h-[36px] text-[11px] font-semibold whitespace-nowrap cursor-pointer ${
+                  mobileTabsExpanded ? theme.accentBgSoft : theme.secondaryBtn
+                }`}
+              >
+                <span>All Tabs</span>
+                {mobileTabsExpanded ? (
+                  <ChevronUp className="h-3.5 w-3.5 shrink-0" />
+                ) : (
+                  <ChevronDown className="h-3.5 w-3.5 shrink-0" />
+                )}
+              </button>
             </div>
           </div>
 
@@ -482,30 +515,65 @@ export const SchoolShell: React.FC<SchoolShellProps> = ({ currentLang }) => {
             <div className="text-xs font-medium text-amber-600">{authNotice}</div>
           )}
 
-          {/* Horizontal Tab Bar */}
-          <nav aria-label="Russian School Sections" className="flex flex-wrap gap-1.5 border-t pt-3 border-inherit">
+          {/* Responsive Tab Bar: Single-row horizontal swipe strip on mobile/tablet, wrapped full bar on lg+ */}
+          <nav
+            aria-label="Russian School Sections"
+            className="flex flex-nowrap lg:flex-wrap items-center gap-1.5 border-t pt-2.5 border-inherit overflow-x-auto no-scrollbar scroll-smooth snap-x -mx-1 px-1"
+          >
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = activeTab === item.id;
               return (
                 <button
                   key={item.id}
+                  ref={(el) => {
+                    tabRefs.current[item.id] = el;
+                  }}
                   type="button"
-                  onClick={() => navigateTab(item.id)}
-                  className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                  onClick={() => {
+                    navigateTab(item.id);
+                    setMobileTabsExpanded(false);
+                  }}
+                  className={`shrink-0 snap-start whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg border px-2.5 sm:px-3 py-1.5 sm:py-2 min-h-[36px] text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
                     active ? theme.primaryBtn : theme.secondaryBtn
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5" />
+                  <Icon className="h-3.5 w-3.5 shrink-0" />
                   <span>{item.label}</span>
                 </button>
               );
             })}
           </nav>
+
+          {/* Optional Mobile Quick-Jump Grid Drawer when "All Tabs" is expanded */}
+          {mobileTabsExpanded && (
+            <div className="lg:hidden grid grid-cols-2 xs:grid-cols-2 sm:grid-cols-3 gap-1.5 border-t pt-2.5 border-inherit animate-in fade-in duration-150">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const active = activeTab === item.id;
+                return (
+                  <button
+                    key={`drawer-${item.id}`}
+                    type="button"
+                    onClick={() => {
+                      navigateTab(item.id);
+                      setMobileTabsExpanded(false);
+                    }}
+                    className={`flex items-center gap-2 rounded-lg border px-2.5 py-2 min-h-[40px] text-left text-[11px] font-semibold transition-colors cursor-pointer ${
+                      active ? theme.primaryBtn : theme.subCardBg
+                    }`}
+                  >
+                    <Icon className="h-3.5 w-3.5 shrink-0" />
+                    <span className="truncate">{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </header>
 
         {/* ACTIVE SUB-VIEW */}
-        <main className="w-full">
+        <main className="w-full min-w-0">
           {activeTab === 'home' && (
             <SchoolHomeView
               theme={theme}

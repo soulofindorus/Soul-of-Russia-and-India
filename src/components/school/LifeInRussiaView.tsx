@@ -26,13 +26,13 @@ export const LifeInRussiaView: React.FC<LifeInRussiaViewProps> = ({ theme }) => 
 
   return (
     <div className="space-y-6">
-      <div className={`rounded-2xl border p-6 space-y-4 ${theme.cardBg}`}>
+      <div className={`rounded-2xl border p-4 sm:p-6 space-y-4 ${theme.cardBg}`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <span className={`text-xs font-bold uppercase tracking-widest ${theme.accentText}`}>
               Practical Survival & University Track
             </span>
-            <h2 className={`font-cinzel text-2xl sm:text-3xl font-bold mt-1 ${theme.heading}`}>
+            <h2 className={`font-cinzel text-xl sm:text-3xl font-bold mt-1 ${theme.heading}`}>
               Russian for Life and Study in Russia (8 Modules)
             </h2>
             <p className={`text-xs sm:text-sm mt-1 max-w-3xl ${theme.text}`}>
@@ -43,13 +43,13 @@ export const LifeInRussiaView: React.FC<LifeInRussiaViewProps> = ({ theme }) => 
           <Plane className={`h-8 w-8 shrink-0 hidden sm:block ${theme.accentText}`} />
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-nowrap sm:flex-wrap gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar -mx-1 px-1">
           {categories.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setCatFilter(cat)}
-              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
                 catFilter === cat ? theme.primaryBtn : theme.secondaryBtn
               }`}
             >

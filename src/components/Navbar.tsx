@@ -158,15 +158,15 @@ export const Navbar: React.FC<NavbarProps> = ({
           On desktop & tablets (>=1024px): 3-column CSS Grid.
           Separate grid cells GUARANTEE that nav bar can NEVER physically overlap the logo or search button!
       */}
-      <div className="mx-auto flex lg:grid lg:grid-cols-[auto_1fr_auto] xl:grid-cols-[1fr_auto_1fr] h-16 sm:h-20 w-full max-w-7xl items-center justify-between px-3 sm:px-6 lg:px-8 gap-2 sm:gap-4">
+      <div className="mx-auto flex lg:grid lg:grid-cols-[auto_1fr_auto] xl:grid-cols-[1fr_auto_1fr] h-14 sm:h-20 w-full max-w-7xl items-center justify-between px-2.5 sm:px-6 lg:px-8 gap-1.5 sm:gap-4">
         {/* Left Column: Brand Logo aligned with page left boundary */}
-        <div className="flex items-center shrink-0 min-w-max justify-start z-10">
+        <div className="flex items-center min-w-0 flex-1 lg:flex-initial lg:shrink-0 justify-start z-10">
           <button
             onClick={() => handleNavClick('home')}
-            className="group flex items-center gap-2 sm:gap-3 text-left focus:outline-none shrink-0 cursor-pointer select-none"
+            className="group flex items-center gap-2 sm:gap-3 text-left focus:outline-none min-w-0 max-w-full cursor-pointer select-none"
             title="Soul of Russia & India - Home"
           >
-            <div className="relative flex h-9 w-9 sm:h-12 sm:w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-amber-500 shadow-[0_0_15px_rgba(212,175,55,0.3)] transition-transform group-hover:scale-105 bg-white">
+            <div className="relative flex h-8 w-8 sm:h-11 sm:w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-amber-500 shadow-[0_0_15px_rgba(212,175,55,0.3)] transition-transform group-hover:scale-105 bg-white">
               <img
                 src="/emblem.jpg"
                 alt="Soul of Russia and India Emblem"
@@ -175,13 +175,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                   e.currentTarget.style.display = 'none';
                 }}
               />
-              <span className="absolute inset-0 flex items-center justify-center font-bold text-amber-700 opacity-0 group-hover:opacity-100 transition-opacity bg-white/70 text-xs">
+              <span className="absolute inset-0 flex items-center justify-center font-bold text-amber-700 opacity-0 group-hover:opacity-100 transition-opacity bg-white/70 text-[10px] sm:text-xs">
                 SRI
               </span>
             </div>
 
-            <div className="flex flex-col shrink-0 min-w-max">
-              <div className="font-cinzel text-xs sm:text-sm md:text-base lg:text-[17px] font-bold tracking-wider text-slate-900 group-hover:text-amber-700 transition-colors whitespace-nowrap leading-tight">
+            <div className="flex flex-col min-w-0">
+              <div className="font-cinzel text-[11px] xs:text-xs sm:text-sm md:text-base lg:text-[17px] font-bold tracking-tight xs:tracking-normal sm:tracking-wider text-slate-900 group-hover:text-amber-700 transition-colors truncate whitespace-nowrap leading-tight">
                 SOUL OF RUSSIA & INDIA
               </div>
               {/* Single-line bilingual subtitle (strict whitespace-nowrap, visible on xl+ displays) */}
@@ -310,12 +310,12 @@ export const Navbar: React.FC<NavbarProps> = ({
         </nav>
 
         {/* Right Column: Search, Admin & Language Switcher aligned with page right boundary */}
-        <div className="flex items-center justify-end gap-1.5 sm:gap-2 shrink-0 z-10">
+        <div className="flex items-center justify-end gap-1 sm:gap-2 shrink-0 z-10">
           {/* Admin Indicator */}
           {isAdmin && onOpenAdmin && (
             <button
               onClick={onOpenAdmin}
-              className="flex items-center gap-1.5 rounded-full border border-emerald-500/50 bg-emerald-50/90 px-2 sm:px-2.5 py-1 text-[11px] font-bold text-emerald-800 shadow-sm hover:bg-emerald-100 transition-colors cursor-pointer"
+              className="flex h-9 sm:h-auto items-center justify-center gap-1.5 rounded-full border border-emerald-500/50 bg-emerald-50/90 px-2.5 sm:py-1 text-[11px] font-bold text-emerald-800 shadow-sm hover:bg-emerald-100 transition-colors cursor-pointer shrink-0"
               title="Admin Session Active - Click to manage"
             >
               <span className="relative flex h-2 w-2">
@@ -329,8 +329,9 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Global Search Button */}
           <button
             onClick={onOpenSearch}
-            className="flex items-center gap-1.5 rounded-full border border-slate-300 bg-white/90 p-2 sm:px-3 sm:py-1.5 text-xs text-slate-700 hover:border-amber-500 hover:text-amber-800 shadow-sm transition-colors focus:outline-none shrink-0 cursor-pointer"
+            className="flex h-9 w-9 sm:h-auto sm:w-auto items-center justify-center gap-1.5 rounded-full border border-slate-300 bg-white/90 sm:px-3 sm:py-1.5 text-xs text-slate-700 hover:border-amber-500 hover:text-amber-800 shadow-sm transition-colors focus:outline-none shrink-0 cursor-pointer"
             title="Global Search"
+            aria-label="Global Search"
           >
             <Search className="h-3.5 w-3.5 text-amber-600" />
             <span className="hidden md:inline">{t.nav.search}</span>
@@ -349,6 +350,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-slate-300 bg-white/90 text-slate-700 hover:text-amber-700 shadow-sm lg:hidden focus:outline-none shrink-0 cursor-pointer"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="h-5 w-5 sm:h-6 sm:w-6" /> : <Menu className="h-5 w-5 sm:h-6 sm:w-6" />}
           </button>
@@ -357,14 +359,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Responsive Mobile Drawer (Formatted for Mobile Portrait, Landscape & Tablets) */}
       {mobileMenuOpen && (
-        <div className="border-b border-amber-500/30 bg-white/98 backdrop-blur-xl px-3 sm:px-6 pt-3 pb-6 lg:hidden animate-in fade-in slide-in-from-top-4 duration-200 space-y-4 shadow-2xl max-h-[82vh] overflow-y-auto overscroll-contain">
+        <div className="border-b border-amber-500/30 bg-white/98 backdrop-blur-xl px-3 sm:px-6 pt-3 pb-6 lg:hidden animate-in fade-in slide-in-from-top-4 duration-200 space-y-4 shadow-2xl max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain">
           {/* Section Category 1: Core Civilizational Portals */}
-          <div className="space-y-1.5">
+          <div className="space-y-2">
             <div className="px-1 text-[11px] font-bold uppercase tracking-wider text-amber-800 flex items-center justify-between">
               <span>Core Portals & Memorials</span>
               <span className="text-[10px] text-slate-500 font-normal">Heritage & History</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 gap-2">
               {primaryNavItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeSection === item.id;
@@ -373,7 +375,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <button
                     key={item.id}
                     onClick={() => handleNavClick(item.id)}
-                    className={`flex items-center justify-between rounded-xl p-2.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                    className={`flex items-center justify-between rounded-xl px-3 py-2.5 min-h-[44px] text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                       isActive
                         ? 'bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500 text-slate-950 font-bold shadow-md shadow-amber-500/20'
                         : 'bg-amber-50/50 text-slate-800 hover:bg-amber-100/70 border border-amber-200/50'
@@ -385,12 +387,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                       }`}>
                         <Icon className="h-4 w-4" />
                       </div>
-                      <span className="text-left font-medium leading-tight">
+                      <span className="text-left font-medium leading-tight truncate">
                         {item.id === 'language' ? item.label : displayLabel}
                       </span>
                     </div>
                     {isActive && (
-                      <span className="h-2 w-2 rounded-full bg-slate-950 shrink-0 ml-2" />
+                      <span className="h-2 w-2 rounded-full bg-slate-950 shrink-0 ml-1.5" />
                     )}
                   </button>
                 );
@@ -399,12 +401,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Section Category 2: Cultural Bridge & Exploration */}
-          <div className="space-y-1.5 border-t border-slate-200 pt-3">
+          <div className="space-y-2 border-t border-slate-200 pt-3">
             <div className="px-1 text-[11px] font-bold uppercase tracking-wider text-amber-800 flex items-center justify-between">
               <span>Cultural Bridge & Knowledge</span>
               <span className="text-[10px] text-slate-500 font-normal">Civilizational Connection</span>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 gap-2">
               {secondaryNavItems.map((item) => {
                 const Icon = item.icon;
                 const isActive = activeSection === item.id;
@@ -412,7 +414,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <button
                     key={item.id}
                     onClick={() => handleNavClick(item.id)}
-                    className={`flex items-center justify-between rounded-xl p-2.5 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                    className={`flex items-center justify-between rounded-xl px-3 py-2.5 min-h-[44px] text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                       isActive
                         ? 'bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500 text-slate-950 font-bold shadow-md shadow-amber-500/20'
                         : 'bg-slate-50 text-slate-800 hover:bg-amber-50/80 border border-slate-200/80'
@@ -425,14 +427,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <Icon className="h-4 w-4" />
                       </div>
                       <div className="text-left min-w-0">
-                        <div className="leading-tight font-medium">{item.label}</div>
+                        <div className="leading-tight font-medium truncate">{item.label}</div>
                         <div className="text-[10px] text-slate-500 leading-tight mt-0.5 line-clamp-1">
                           {item.desc}
                         </div>
                       </div>
                     </div>
                     {isActive && (
-                      <span className="h-2 w-2 rounded-full bg-slate-950 shrink-0 ml-2" />
+                      <span className="h-2 w-2 rounded-full bg-slate-950 shrink-0 ml-1.5" />
                     )}
                   </button>
                 );

@@ -127,13 +127,13 @@ export const VocabularyLabView: React.FC<VocabularyLabViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className={`rounded-2xl border p-6 space-y-4 ${theme.cardBg}`}>
+      <div className={`rounded-2xl border p-4 sm:p-6 space-y-4 ${theme.cardBg}`}>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <span className={`text-xs font-bold uppercase tracking-widest ${theme.accentText}`}>
               Lexical Bank & Spaced Repetition · Словарь
             </span>
-            <h2 className={`font-cinzel text-2xl sm:text-3xl font-bold mt-1 ${theme.heading}`}>
+            <h2 className={`font-cinzel text-xl sm:text-3xl font-bold mt-1 ${theme.heading}`}>
               Russian Vocabulary Lab & Quiz Arena
             </h2>
             <p className={`text-xs sm:text-sm mt-1 ${theme.text}`}>
@@ -142,18 +142,18 @@ export const VocabularyLabView: React.FC<VocabularyLabViewProps> = ({
             </p>
           </div>
 
-          <div className={`text-xs font-semibold tabular-nums rounded-xl border px-4 py-2.5 ${theme.subCardBg}`}>
+          <div className={`text-xs font-semibold tabular-nums rounded-xl border px-4 py-2.5 shrink-0 ${theme.subCardBg}`}>
             <div>Total Words: <span className={theme.heading}>{vocabBank.length}</span></div>
             <div>Saved Deck: <span className={theme.accentText}>{progress.savedVocabIds.length} cards</span></div>
           </div>
         </div>
 
         {/* Sub-mode tabs */}
-        <div className="flex flex-wrap gap-2 border-t pt-4 border-inherit">
+        <div className="flex flex-nowrap sm:flex-wrap gap-1.5 sm:gap-2 border-t pt-3 sm:pt-4 border-inherit overflow-x-auto no-scrollbar -mx-1 px-1">
           <button
             type="button"
             onClick={() => setMode('explorer')}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-4 py-2 text-xs font-semibold cursor-pointer ${
+            className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg border px-3.5 sm:px-4 py-2 text-xs font-semibold cursor-pointer ${
               mode === 'explorer' ? theme.primaryBtn : theme.secondaryBtn
             }`}
           >
@@ -167,7 +167,7 @@ export const VocabularyLabView: React.FC<VocabularyLabViewProps> = ({
               setMode('flashcards');
               setRevealed(false);
             }}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-4 py-2 text-xs font-semibold cursor-pointer ${
+            className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg border px-3.5 sm:px-4 py-2 text-xs font-semibold cursor-pointer ${
               mode === 'flashcards' ? theme.primaryBtn : theme.secondaryBtn
             }`}
           >
@@ -178,7 +178,7 @@ export const VocabularyLabView: React.FC<VocabularyLabViewProps> = ({
           <button
             type="button"
             onClick={() => setMode('quiz')}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-4 py-2 text-xs font-semibold cursor-pointer ${
+            className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg border px-3.5 sm:px-4 py-2 text-xs font-semibold cursor-pointer ${
               mode === 'quiz' ? theme.primaryBtn : theme.secondaryBtn
             }`}
           >
@@ -191,14 +191,14 @@ export const VocabularyLabView: React.FC<VocabularyLabViewProps> = ({
       {/* MODE 1: VOCABULARY EXPLORER */}
       {mode === 'explorer' && (
         <div className="space-y-4">
-          <div className={`rounded-2xl border p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${theme.cardBg}`}>
-            <div className="flex flex-wrap items-center gap-1.5">
+          <div className={`rounded-2xl border p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${theme.cardBg}`}>
+            <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar -mx-1 px-1">
               {(['all', 'pre-a1', 'a1', 'a2', 'b1', 'b2'] as const).map((lvl) => (
                 <button
                   key={lvl}
                   type="button"
                   onClick={() => setLevelFilter(lvl)}
-                  className={`rounded-lg border px-3 py-1.5 text-xs font-bold uppercase cursor-pointer ${
+                  className={`shrink-0 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-bold uppercase cursor-pointer ${
                     levelFilter === lvl ? theme.primaryBtn : theme.secondaryBtn
                   }`}
                 >
@@ -208,7 +208,7 @@ export const VocabularyLabView: React.FC<VocabularyLabViewProps> = ({
               <button
                 type="button"
                 onClick={() => setOnlySaved((s) => !s)}
-                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
                   onlySaved ? theme.accentBgSoft : theme.secondaryBtn
                 }`}
               >

@@ -162,9 +162,9 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
         aria-expanded={dropdownOpen}
         aria-haspopup="true"
         title={`Current Language: ${currentOption.nativeLabel} (${currentOption.englishLabel}) - Click to change`}
-        className="flex items-center gap-1.5 sm:gap-2 rounded-full border border-amber-500/40 bg-white/95 px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm hover:border-amber-500 hover:bg-amber-50/50 transition-all focus:outline-none shrink-0 cursor-pointer"
+        className="flex h-9 sm:h-auto items-center gap-1 sm:gap-2 rounded-full border border-amber-500/40 bg-white/95 px-2 sm:px-3 py-1 sm:py-1.5 text-xs font-semibold text-slate-800 shadow-sm hover:border-amber-500 hover:bg-amber-50/50 transition-all focus:outline-none shrink-0 cursor-pointer"
       >
-        <span className="text-sm shrink-0">{currentOption.flag}</span>
+        <span className="text-sm shrink-0 leading-none">{currentOption.flag}</span>
         <span className="hidden sm:inline font-serif-culture font-bold text-slate-900 whitespace-nowrap">
           {currentOption.nativeLabel}
         </span>
@@ -172,7 +172,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
           {currentOption.shortLabel}
         </span>
         <ChevronDown
-          className={`h-3.5 w-3.5 text-amber-600 transition-transform duration-200 shrink-0 ${
+          className={`h-3 w-3 sm:h-3.5 sm:w-3.5 text-amber-600 transition-transform duration-200 shrink-0 ${
             dropdownOpen ? 'rotate-180' : ''
           }`}
         />
@@ -186,7 +186,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.96 }}
             transition={{ duration: 0.15 }}
-            className="absolute right-0 top-full mt-2 w-72 origin-top-right rounded-2xl border border-amber-500/30 bg-white/95 p-3 shadow-[0_10px_35px_rgba(15,23,42,0.15)] backdrop-blur-xl z-50 text-slate-800"
+            className="absolute right-0 top-full mt-2 w-[min(18rem,calc(100vw-1rem))] origin-top-right rounded-2xl border border-amber-500/30 bg-white/95 p-3 shadow-[0_10px_35px_rgba(15,23,42,0.15)] backdrop-blur-xl z-50 text-slate-800"
           >
             {/* Header info */}
             <div className="flex items-center justify-between border-b border-slate-200 pb-2.5 px-1.5 mb-2">

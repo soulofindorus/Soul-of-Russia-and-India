@@ -102,9 +102,9 @@ export const AlphabetAcademyView: React.FC<AlphabetAcademyViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Header & Voice Note */}
-      <div className={`rounded-2xl border p-6 space-y-4 ${theme.cardBg}`}>
+      <div className={`rounded-2xl border p-4 sm:p-6 space-y-4 ${theme.cardBg}`}>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1.5">
+          <div className="space-y-1.5 min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className={`rounded-md border px-2.5 py-0.5 text-xs font-bold uppercase ${theme.accentBgSoft}`}>
                 Level 0 · A0 Pre-A1
@@ -116,7 +116,7 @@ export const AlphabetAcademyView: React.FC<AlphabetAcademyViewProps> = ({
                 </span>
               )}
             </div>
-            <h2 className={`font-cinzel text-2xl sm:text-3xl font-bold ${theme.heading}`}>
+            <h2 className={`font-cinzel text-xl sm:text-3xl font-bold ${theme.heading}`}>
               Cyrillic Alphabet & Pronunciation Academy (33 Letters)
             </h2>
             <p className={`text-xs sm:text-sm ${theme.text}`}>
@@ -156,8 +156,8 @@ export const AlphabetAcademyView: React.FC<AlphabetAcademyViewProps> = ({
         </div>
 
         {/* Sub-navigation */}
-        <div className={`flex flex-wrap items-center justify-between gap-3 border-t pt-4 ${theme.border}`}>
-          <div className="flex flex-wrap gap-2">
+        <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 border-t pt-3 sm:pt-4 ${theme.border}`}>
+          <div className="flex flex-nowrap sm:flex-wrap gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar -mx-1 px-1">
             {[
               { id: 'chart' as const, label: '33-Letter Interactive Chart' },
               { id: 'units' as const, label: 'Units 1, 3–6 Phonology Theory' },
@@ -168,7 +168,7 @@ export const AlphabetAcademyView: React.FC<AlphabetAcademyViewProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => setSubTab(item.id)}
-                className={`rounded-lg border px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap rounded-lg border px-3 sm:px-3.5 py-2 text-xs font-semibold transition-colors cursor-pointer ${
                   subTab === item.id ? theme.primaryBtn : theme.secondaryBtn
                 }`}
               >
@@ -177,11 +177,11 @@ export const AlphabetAcademyView: React.FC<AlphabetAcademyViewProps> = ({
             ))}
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 shrink-0">
             <button
               type="button"
               onClick={() => onOpenLesson('lesson-a0-1')}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold cursor-pointer ${theme.secondaryBtn}`}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold whitespace-nowrap cursor-pointer ${theme.secondaryBtn}`}
             >
               <BookOpen className="h-3.5 w-3.5" />
               <span>Open Lesson 0.1–0.3</span>
@@ -194,7 +194,7 @@ export const AlphabetAcademyView: React.FC<AlphabetAcademyViewProps> = ({
       {subTab === 'chart' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Left: 33-letter Grid */}
-          <div className={`lg:col-span-6 rounded-2xl border p-5 space-y-4 ${theme.cardBg}`}>
+          <div className={`lg:col-span-6 rounded-2xl border p-4 sm:p-5 space-y-4 min-w-0 ${theme.cardBg}`}>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className={`text-sm font-bold uppercase tracking-wider ${theme.heading}`}>
                 Click a Cyrillic Letter

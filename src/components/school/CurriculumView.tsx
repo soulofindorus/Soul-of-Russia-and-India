@@ -59,15 +59,15 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
     selectedLevel !== 'pre-a1' && !a0Mastered && !unlockPreviewA1Plus && progress.completedLessonIds.length === 0;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       {/* Progression Map Header */}
-      <div className={`rounded-2xl border p-6 space-y-5 ${theme.cardBg}`}>
+      <div className={`rounded-2xl border p-4 sm:p-6 space-y-4 sm:space-y-5 ${theme.cardBg}`}>
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <span className={`text-xs font-bold uppercase tracking-widest ${theme.accentText}`}>
               Course Progression Map · A0 → B2 + C1–C2 Reading
             </span>
-            <h2 className={`font-cinzel text-2xl sm:text-3xl font-bold mt-1 ${theme.heading}`}>
+            <h2 className={`font-cinzel text-xl sm:text-3xl font-bold mt-1 ${theme.heading}`}>
               Russian Curriculum & Alphabet Academy
             </h2>
             <p className={`text-xs sm:text-sm mt-1 max-w-3xl ${theme.text}`}>
@@ -102,7 +102,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
         </div>
 
         {/* Level Step Selector */}
-        <div className="flex flex-wrap gap-2 pt-1">
+        <div className="flex flex-nowrap sm:flex-wrap gap-2 pt-1 overflow-x-auto no-scrollbar -mx-1 px-1">
           {COURSE_LEVELS.map((lvl) => {
             const active = lvl.id === selectedLevel;
             const publishedInLevel = lessons.filter(
@@ -117,7 +117,7 @@ export const CurriculumView: React.FC<CurriculumViewProps> = ({
                   const firstMod = CURRICULUM_MODULES.find((m) => m.levelId === lvl.id);
                   if (firstMod) setExpandedModuleId(firstMod.id);
                 }}
-                className={`rounded-xl border px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap rounded-xl border px-3.5 py-2.5 text-left transition-colors cursor-pointer ${
                   active ? theme.primaryBtn : theme.secondaryBtn
                 }`}
               >

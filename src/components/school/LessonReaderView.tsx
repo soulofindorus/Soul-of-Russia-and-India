@@ -227,13 +227,13 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
   return (
     <div className="space-y-4">
       {/* Top Reader Toolbar */}
-      <div className={`no-print rounded-xl border px-4 py-3 flex flex-wrap items-center justify-between gap-3 ${theme.cardBg}`}>
-        <div className="flex flex-wrap items-center gap-2">
+      <div className={`no-print rounded-xl border px-3 sm:px-4 py-2.5 sm:py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 ${theme.cardBg}`}>
+        <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar -mx-1 px-1">
           {!distractionFree && (
             <button
               type="button"
               onClick={() => setNavOpen((v) => !v)}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer ${theme.secondaryBtn}`}
+              className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer ${theme.secondaryBtn}`}
             >
               {navOpen ? <PanelLeftClose className="h-3.5 w-3.5" /> : <PanelLeftOpen className="h-3.5 w-3.5" />}
               <span>{navOpen ? 'Hide Syllabus' : 'Lessons'}</span>
@@ -243,7 +243,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
           <button
             type="button"
             onClick={() => setDistractionFree((d) => !d)}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer ${theme.secondaryBtn}`}
+            className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer ${theme.secondaryBtn}`}
           >
             {distractionFree ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
             <span>{distractionFree ? 'Exit Focus Mode' : 'Focus Mode'}</span>
@@ -252,7 +252,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
           <button
             type="button"
             onClick={() => window.print()}
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer ${theme.secondaryBtn}`}
+            className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer ${theme.secondaryBtn}`}
           >
             <Printer className="h-3.5 w-3.5" />
             <span>Print Worksheet</span>
@@ -268,7 +268,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
                 levelId: lesson.levelId,
               })
             }
-            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
+            className={`shrink-0 whitespace-nowrap inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold cursor-pointer ${
               isBookmarked ? theme.accentBgSoft : theme.secondaryBtn
             }`}
           >
@@ -278,11 +278,11 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
         </div>
 
         {/* Display toggles */}
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar -mx-1 px-1">
           <button
             type="button"
             onClick={() => setShowStress((s) => !s)}
-            className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+            className={`shrink-0 whitespace-nowrap rounded-md border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
               showStress ? theme.accentBgSoft : theme.secondaryBtn
             }`}
           >
@@ -291,7 +291,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
           <button
             type="button"
             onClick={() => setShowTranslit((s) => !s)}
-            className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+            className={`shrink-0 whitespace-nowrap rounded-md border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
               showTranslit ? theme.accentBgSoft : theme.secondaryBtn
             }`}
           >
@@ -300,7 +300,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
           <button
             type="button"
             onClick={() => setShowEnglish((s) => !s)}
-            className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+            className={`shrink-0 whitespace-nowrap rounded-md border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
               showEnglish ? theme.accentBgSoft : theme.secondaryBtn
             }`}
           >
@@ -309,14 +309,14 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
           <button
             type="button"
             onClick={() => setShowHindi((s) => !s)}
-            className={`rounded-md border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+            className={`shrink-0 whitespace-nowrap rounded-md border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
               showHindi ? theme.accentBgSoft : theme.secondaryBtn
             }`}
           >
             HI
           </button>
 
-          <div className="flex items-center gap-1 ml-1">
+          <div className="flex items-center gap-1 ml-1 shrink-0">
             {(['sm', 'md', 'lg'] as const).map((sz) => (
               <button
                 key={sz}
@@ -335,7 +335,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
             aria-label="Audio speed"
             value={speechRate}
             onChange={(e) => setSpeechRate(Number(e.target.value))}
-            className={`rounded-md border px-2 py-1 text-[11px] font-semibold ${theme.inputCls}`}
+            className={`shrink-0 rounded-md border px-2 py-1 text-[11px] font-semibold ${theme.inputCls}`}
           >
             <option value={0.7}>0.7x Slow</option>
             <option value={0.85}>0.85x Clear</option>
@@ -348,7 +348,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* LEFT COLUMN: COLLAPSIBLE SYLLABUS NAV */}
         {!distractionFree && navOpen && (
-          <aside className={`no-print lg:col-span-3 rounded-2xl border p-4 space-y-4 lg:sticky lg:top-20 max-h-[82vh] overflow-y-auto ${theme.cardBg}`}>
+          <aside className={`no-print lg:col-span-3 rounded-2xl border p-4 space-y-4 lg:sticky lg:top-20 max-h-[82vh] overflow-y-auto min-w-0 ${theme.cardBg}`}>
             <div className="flex items-center justify-between border-b pb-3 border-inherit">
               <span className={`text-xs font-bold uppercase tracking-wider ${theme.heading}`}>
                 Course Navigator
@@ -403,13 +403,13 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
 
         {/* CENTER COLUMN: 14-PART LESSON READER */}
         <article
-          className={`print-lesson-sheet ${
+          className={`print-lesson-sheet min-w-0 ${
             distractionFree
               ? 'lg:col-span-12 max-w-4xl mx-auto w-full'
               : navOpen
               ? 'lg:col-span-6'
               : 'lg:col-span-9'
-          } rounded-2xl border p-6 sm:p-8 space-y-8 ${theme.cardBg}`}
+          } rounded-2xl border p-4 sm:p-8 space-y-6 sm:space-y-8 ${theme.cardBg}`}
         >
           {/* Optional Word Inspector Drawer Bar */}
           {inspectedWord && (
