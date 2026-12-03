@@ -111,7 +111,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
     currentLang === 'ru' ? video.titleRu : currentLang === 'hi' ? video.titleHi : video.title;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 sm:p-4 backdrop-blur-md animate-in fade-in duration-200">
+    <div role="dialog" aria-modal="true" aria-label="Video player" className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-3 sm:p-4 backdrop-blur-md animate-in fade-in duration-200">
       <div className="relative w-full max-w-4xl max-h-[95vh] overflow-y-auto rounded-2xl border border-amber-500/30 bg-[#0c1322] shadow-2xl scrollbar-thin">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800 bg-[#080d18] px-4 sm:px-6 py-4">

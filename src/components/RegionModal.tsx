@@ -184,7 +184,7 @@ export const RegionModal: React.FC<RegionModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-4 backdrop-blur-md animate-in fade-in duration-200">
+    <div role="dialog" aria-modal="true" aria-label="Region details" className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-3 sm:p-4 backdrop-blur-md animate-in fade-in duration-200">
       <div className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-amber-500/30 bg-[#0c1424] shadow-2xl">
         {/* Top Action Controls */}
         <div className="sticky top-0 z-30 flex items-center justify-between gap-2 bg-[#0c1424]/90 backdrop-blur-md px-4 sm:px-6 py-3 border-b border-slate-800/80">

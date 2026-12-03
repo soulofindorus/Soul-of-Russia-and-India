@@ -103,7 +103,6 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
   >(null);
 
   useEffect(() => {
-    preloadGoogleDriveClient();
     const unsub = initGoogleDriveAuth(
       (user) => {
         setDriveUser(user);
@@ -367,7 +366,7 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
   const quota = linkedMeta?.storageQuota;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm animate-fade-in">
+    <div role="dialog" aria-modal="true" aria-label="Administrator access" className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm animate-fade-in">
       <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl border border-amber-500/30 bg-[#0b1220] p-6 shadow-2xl text-slate-200">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800 pb-4">

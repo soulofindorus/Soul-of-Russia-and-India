@@ -122,8 +122,6 @@ export default function App() {
 
   // Hydrate large datasets from IndexedDB on mount and whenever Drive sync restores data
   useEffect(() => {
-    preloadGoogleDriveClient();
-
     const defaultRegions = [...initialRussianRegions, ...initialIndianRegions];
     const hydrateFromPersistentStore = () => {
       loadPersistentItem<Region[]>('sri_custom_regions').then((saved) => {
@@ -187,6 +185,11 @@ export default function App() {
     });
     return () => unsubscribe();
   }, []);
+
+  // Load the Google sign-in client only for the signed-in admin (Drive backup features).
+  useEffect(() => {
+    if (isAdmin) preloadGoogleDriveClient();
+  }, [isAdmin]);
 
   const handleAdminLogout = () => {
     setIsAdmin(false);
@@ -408,6 +411,28 @@ export default function App() {
       handleOpenRegion(target);
     }
   };
+
+  // Pop-ups: Escape closes the top-most one, and the page behind doesn't scroll while one is open.
+  const anyModalOpen = Boolean(selectedRegion || activeVideo || isAdminModalOpen);
+  useEffect(() => {
+    if (!anyModalOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      // Don't discard an admin's half-typed edit: Escape inside a form field does nothing here.
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable)) return;
+      if (activeVideo) setActiveVideo(null);
+      else if (selectedRegion) setSelectedRegion(null);
+      else if (isAdminModalOpen) setIsAdminModalOpen(false);
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleEscape);
+    };
+  }, [anyModalOpen, activeVideo, selectedRegion, isAdminModalOpen]);
 
   // Keyboard shortcut for Cmd+K / Ctrl+K
   useEffect(() => {
