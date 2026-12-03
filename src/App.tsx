@@ -25,15 +25,17 @@ import { GlobalSearchModal } from './components/GlobalSearchModal';
 import { AdminAuthModal } from './components/AdminAuthModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { AmbientCulturalBackground } from './components/AmbientCulturalBackground';
-import { fetchOpportunitiesFromSupabase, insertOpportunityToSupabase } from './lib/supabase';
+import { fetchOpportunitiesFromSupabase } from './lib/supabase';
 import {
   savePersistentItem,
   loadPersistentItem,
   readSyncCache,
   PORTAL_DATA_SYNCED_EVENT,
 } from './utils/persistentStore';
-import { preloadGoogleDriveClient } from './utils/googleDrive';
-import { startPublicCloudSync } from './utils/publicCloudSync';
+import { preloadGoogleDriveClient, signOutGoogleDrive } from './utils/googleDrive';
+import { onAuthStateChanged } from 'firebase/auth';
+import { auth } from './lib/firebase';
+import { startPublicCloudSync, ADMIN_EMAIL } from './utils/publicCloudSync';
 
 function mergeRegionsWithDefaults(parsed: Region[], defaultRegions: Region[]): Region[] {
   const savedMap = new Map<string, Region>();
@@ -84,13 +86,9 @@ export default function App() {
   });
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
 
-  // Admin access state (restricted exclusively to authorized administrator)
-  const [isAdmin, setIsAdmin] = useState<boolean>(() => {
-    return localStorage.getItem('sri_admin_auth') === 'true';
-  });
-  const [adminEmail, setAdminEmail] = useState<string>(() => {
-    return localStorage.getItem('sri_admin_email') || '';
-  });
+  // Admin access state: derived only from Firebase Google sign-in (never from localStorage)
+  const [isAdmin, setIsAdmin] = useState<boolean>(false);
+  const [adminEmail, setAdminEmail] = useState<string>('');
   const [isAdminModalOpen, setIsAdminModalOpen] = useState<boolean>(false);
 
   // Modals state
@@ -173,24 +171,27 @@ export default function App() {
     });
   }, []);
 
-  const handleAdminLogin = (email: string, pass: string): boolean => {
-    const cleanEmail = email.trim().toLowerCase();
-    const cleanPass = pass.trim();
-    if (cleanEmail === 'ritikbalwan23@gmail.com' && cleanPass === 'Ritik@1234') {
-      setIsAdmin(true);
-      setAdminEmail(cleanEmail);
-      localStorage.setItem('sri_admin_auth', 'true');
-      localStorage.setItem('sri_admin_email', cleanEmail);
-      return true;
+  // Admin status follows the signed-in Firebase user. Firestore rules enforce the same check server-side.
+  useEffect(() => {
+    try {
+      localStorage.removeItem('sri_admin_auth');
+      localStorage.removeItem('sri_admin_email');
+    } catch {
+      // ignore
     }
-    return false;
-  };
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      const email = user?.email?.toLowerCase() || '';
+      const allowed = Boolean(user && user.emailVerified && email === ADMIN_EMAIL);
+      setIsAdmin(allowed);
+      setAdminEmail(allowed ? email : '');
+    });
+    return () => unsubscribe();
+  }, []);
 
   const handleAdminLogout = () => {
     setIsAdmin(false);
     setAdminEmail('');
-    localStorage.removeItem('sri_admin_auth');
-    localStorage.removeItem('sri_admin_email');
+    void signOutGoogleDrive();
   };
 
   const handleLanguageChange = (lang: Language) => {
@@ -273,13 +274,14 @@ export default function App() {
     setSelectedRegion(null);
   };
 
+  // New opportunities are saved and published through Firebase (admin-only by Firestore rules).
+  // Supabase is read-only for opportunities: it no longer accepts public inserts.
   const handleAddOpportunity = async (newOpp: Opportunity) => {
     setOpportunities((prev) => {
       const updated = [newOpp, ...prev];
       void savePersistentItem('sri_custom_opportunities', updated);
       return updated;
     });
-    await insertOpportunityToSupabase(newOpp);
   };
 
   const handleDeleteOpportunity = (oppId: string) => {
@@ -566,7 +568,6 @@ export default function App() {
         onClose={() => setIsAdminModalOpen(false)}
         isAdmin={isAdmin}
         adminEmail={adminEmail}
-        onLogin={handleAdminLogin}
         onLogout={handleAdminLogout}
       />
     </div>

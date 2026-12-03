@@ -61,40 +61,6 @@ export async function fetchOpportunitiesFromSupabase(): Promise<Opportunity[] | 
 }
 
 /**
- * Insert a newly submitted opportunity into Supabase.
- */
-export async function insertOpportunityToSupabase(opp: Opportunity): Promise<{ success: boolean; error?: string }> {
-  try {
-    const payload = {
-      id: opp.id,
-      title: opp.title,
-      title_ru: opp.titleRu || null,
-      category: opp.category,
-      country: opp.country,
-      deadline: opp.deadline,
-      eligibility: opp.eligibility,
-      format: opp.format,
-      funding: opp.funding,
-      short_description: opp.shortDescription,
-      official_link: opp.officialLink,
-      target_audience: opp.targetAudience,
-      status_badge: opp.statusBadge,
-    };
-
-    const { error } = await supabase.from('opportunities').insert([payload]);
-
-    if (error) {
-      console.warn('Supabase insert opportunity warning:', error.message);
-      return { success: false, error: error.message };
-    }
-
-    return { success: true };
-  } catch (err: any) {
-    return { success: false, error: err?.message || 'Network error' };
-  }
-}
-
-/**
  * Submit feedback or inquiry to Supabase.
  */
 export async function submitContactMessage(
@@ -243,15 +209,25 @@ ALTER TABLE public.newsletter_subscribers ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "Allow public read on opportunities"
   ON public.opportunities FOR SELECT USING (true);
 
--- Allow public insert on opportunities
-CREATE POLICY "Allow public insert on opportunities"
-  ON public.opportunities FOR INSERT WITH CHECK (true);
+-- Opportunities are read-only for the public. New items are published by the
+-- admin through Firebase. If an older version of this script was run, remove
+-- the old open policy:
+DROP POLICY IF EXISTS "Allow public insert on opportunities" ON public.opportunities;
 
--- Allow public insert on contact messages
+-- Allow public insert on contact messages (with length limits)
+DROP POLICY IF EXISTS "Allow public insert on contact_messages" ON public.contact_messages;
 CREATE POLICY "Allow public insert on contact_messages"
-  ON public.contact_messages FOR INSERT WITH CHECK (true);
+  ON public.contact_messages FOR INSERT WITH CHECK (
+    char_length(name) BETWEEN 1 AND 120
+    AND char_length(email) BETWEEN 5 AND 180
+    AND char_length(coalesce(subject, '')) <= 200
+    AND char_length(message) BETWEEN 1 AND 2000
+  );
 
--- Allow public insert on newsletter subscribers
+-- Allow public insert on newsletter subscribers (with length limit)
+DROP POLICY IF EXISTS "Allow public insert on newsletter_subscribers" ON public.newsletter_subscribers;
 CREATE POLICY "Allow public insert on newsletter_subscribers"
-  ON public.newsletter_subscribers FOR INSERT WITH CHECK (true);
+  ON public.newsletter_subscribers FOR INSERT WITH CHECK (
+    char_length(email) BETWEEN 5 AND 180
+  );
 `;

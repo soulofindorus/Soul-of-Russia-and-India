@@ -46,7 +46,7 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
 
   const selectedRegion = regions.find((r) => r.id === selectedRegionId) || null;
 
-  // Initialize Leaflet Map (strictly attributionControl: false with no watermark or logos)
+  // Initialize Leaflet Map (tile providers' credits are shown small in the corner, as their terms require)
   useEffect(() => {
     const container = mapContainerRef.current;
     if (!container) return;
@@ -72,7 +72,7 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
         maxZoom: 18,
         zoomControl: false,
         scrollWheelZoom: false, // Avoid trapping page scroll
-        attributionControl: false, // Disables all watermarks, copyright overlays, and flags
+        attributionControl: true,
       });
     } catch (err) {
       console.warn('Leaflet map initialization guarded:', err);
@@ -137,7 +137,7 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
         'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
         {
           maxZoom: 19,
-          attribution: '',
+          attribution: 'Tiles &copy; Esri',
         }
       );
       // 2) Clean administrative boundaries & labels (No watermark)
@@ -145,7 +145,7 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
         'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
         {
           maxZoom: 19,
-          attribution: '',
+          attribution: 'Tiles &copy; Esri',
         }
       );
       group.addLayer(satLayer);
@@ -156,7 +156,7 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
         'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
         {
           maxZoom: 19,
-          attribution: '',
+          attribution: 'Tiles &copy; Esri',
         }
       );
       group.addLayer(pureSatLayer);
@@ -167,7 +167,7 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
         {
           subdomains: 'abcd',
           maxZoom: 19,
-          attribution: '',
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
         }
       );
       group.addLayer(darkLayer);

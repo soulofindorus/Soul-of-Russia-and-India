@@ -27,6 +27,25 @@ interface OpportunitiesViewProps {
   onDeleteOpportunity?: (id: string) => void;
 }
 
+// Deadline status is calculated from today's date, so cards never show a stale "Open" badge.
+function getDeadlineInfo(deadline: string): { daysLeft: number | null; closed: boolean } {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(deadline || '');
+  if (!match) return { daysLeft: null, closed: false };
+  const end = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 23, 59, 59);
+  const now = new Date();
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const daysLeft = Math.round((new Date(end.getFullYear(), end.getMonth(), end.getDate()).getTime() - startOfToday.getTime()) / 86400000);
+  return { daysLeft, closed: end.getTime() < now.getTime() };
+}
+
+function getLinkDomain(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return '';
+  }
+}
+
 export const OpportunitiesView: React.FC<OpportunitiesViewProps> = ({
   currentLang,
   opportunities,
@@ -86,7 +105,42 @@ export const OpportunitiesView: React.FC<OpportunitiesViewProps> = ({
     const matchesFunded = !onlyFullyFunded || opp.funding === 'Fully funded';
 
     return matchesSearch && matchesCountry && matchesCategory && matchesAudience && matchesFunded;
+  }).sort((a, b) => {
+    // Open items first (nearest deadline first), closed items last.
+    const ia = getDeadlineInfo(a.deadline);
+    const ib = getDeadlineInfo(b.deadline);
+    if (ia.closed !== ib.closed) return ia.closed ? 1 : -1;
+    const da = ia.daysLeft ?? Number.MAX_SAFE_INTEGER;
+    const db = ib.daysLeft ?? Number.MAX_SAFE_INTEGER;
+    return ia.closed ? db - da : da - db;
   });
+
+  const closedLabel = currentLang === 'ru' ? 'Приём закрыт' : currentLang === 'hi' ? 'बंद' : 'Closed';
+  const formatDaysLeft = (daysLeft: number) => {
+    if (daysLeft <= 0) {
+      return currentLang === 'ru' ? 'Закрывается сегодня' : currentLang === 'hi' ? 'आज बंद होगा' : 'Closes today';
+    }
+    if (currentLang === 'ru') return `Осталось дней: ${daysLeft}`;
+    if (currentLang === 'hi') return `${daysLeft} दिन शेष`;
+    return daysLeft === 1 ? 'Closes in 1 day' : `Closes in ${daysLeft} days`;
+  };
+  const renderStatusBadge = (opp: Opportunity, sizeClass: string) => {
+    const info = getDeadlineInfo(opp.deadline);
+    if (info.closed) {
+      return (
+        <span className={`rounded-full border px-2.5 py-0.5 font-bold bg-slate-800 text-slate-400 border-slate-700 ${sizeClass}`}>
+          {closedLabel}
+        </span>
+      );
+    }
+    const soon = info.daysLeft !== null && info.daysLeft <= 14;
+    const badge: Opportunity['statusBadge'] = soon ? 'Deadline Soon' : opp.statusBadge === 'Deadline Soon' ? 'Open' : opp.statusBadge;
+    return (
+      <span className={`rounded-full border px-2.5 py-0.5 font-bold ${sizeClass} ${getBadgeStyle(badge)}`}>
+        {badge === 'Deadline Soon' ? '🔴 Deadline Soon' : badge === 'Open' ? '🟢 Open' : badge}
+      </span>
+    );
+  };
 
   const handleCreateSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -98,12 +152,11 @@ export const OpportunitiesView: React.FC<OpportunitiesViewProps> = ({
       category: newCategory,
       country: newCountry,
       deadline: newDeadline,
-      daysRemaining: 45,
       eligibility: newEligibility.trim() || 'Open to all qualified applicants.',
       format: newFormat,
       funding: newFunding,
       shortDescription: newDescription.trim() || 'Exciting intercultural opportunity.',
-      officialLink: newOfficialLink.trim() || 'https://soulofrussiaandindia.org',
+      officialLink: newOfficialLink.trim(),
       targetAudience: ['Youth', 'Students'],
       statusBadge: 'Open',
     };
@@ -244,10 +297,14 @@ export const OpportunitiesView: React.FC<OpportunitiesViewProps> = ({
 
       {/* Opportunities Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredOpportunities.map((opp) => (
+        {filteredOpportunities.map((opp) => {
+          const deadlineInfo = getDeadlineInfo(opp.deadline);
+          return (
           <div
             key={opp.id}
-            className="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#0c1424] p-6 transition-all duration-300 hover:border-amber-500/40 hover:shadow-2xl"
+            className={`group flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#0c1424] p-6 transition-all duration-300 hover:border-amber-500/40 hover:shadow-2xl ${
+              deadlineInfo.closed ? 'opacity-60' : ''
+            }`}
           >
             <div className="space-y-3">
               {/* Badges Bar */}
@@ -255,17 +312,7 @@ export const OpportunitiesView: React.FC<OpportunitiesViewProps> = ({
                 <span className="rounded bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-amber-300 uppercase">
                   {opp.category}
                 </span>
-                <span
-                  className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${getBadgeStyle(
-                    opp.statusBadge
-                  )}`}
-                >
-                  {opp.statusBadge === 'Deadline Soon'
-                    ? `🔴 Deadline Soon`
-                    : opp.statusBadge === 'Open'
-                    ? `🟢 Open`
-                    : opp.statusBadge}
-                </span>
+{renderStatusBadge(opp, 'text-xs')}
               </div>
 
               {/* Title */}
@@ -299,6 +346,11 @@ export const OpportunitiesView: React.FC<OpportunitiesViewProps> = ({
                     {opp.deadline}
                   </span>
                 </div>
+                {!deadlineInfo.closed && deadlineInfo.daysLeft !== null && (
+                  <div className="text-right text-xs font-semibold text-amber-300">
+                    {formatDaysLeft(deadlineInfo.daysLeft)}
+                  </div>
+                )}
               </div>
             </div>
 
@@ -326,18 +378,26 @@ export const OpportunitiesView: React.FC<OpportunitiesViewProps> = ({
                   </button>
                 )}
               </div>
-              <a
-                href={opp.officialLink}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 px-3 py-1.5 text-xs font-bold text-amber-300 hover:bg-amber-500 hover:text-slate-950 transition-all"
-              >
-                <span>{t.opportunities.applyNow}</span>
-                <ExternalLink className="h-3 w-3" />
-              </a>
+              {deadlineInfo.closed || !opp.officialLink ? (
+                <span className="rounded-lg border border-slate-700 px-3 py-1.5 text-xs font-bold text-slate-500">
+                  {deadlineInfo.closed ? closedLabel : t.opportunities.applyNow}
+                </span>
+              ) : (
+                <a
+                  href={opp.officialLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={getLinkDomain(opp.officialLink)}
+                  className="flex items-center gap-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 px-3 py-1.5 text-xs font-bold text-amber-300 hover:bg-amber-500 hover:text-slate-950 transition-all"
+                >
+                  <span>{t.opportunities.applyNow}</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
+              )}
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
 
       {filteredOpportunities.length === 0 && (
@@ -374,13 +434,7 @@ export const OpportunitiesView: React.FC<OpportunitiesViewProps> = ({
                 <span className="rounded bg-slate-800 px-2 py-0.5 text-xs font-bold text-amber-300">
                   {detailOpp.category}
                 </span>
-                <span
-                  className={`rounded-full border px-2.5 py-0.5 text-xs font-bold ${getBadgeStyle(
-                    detailOpp.statusBadge
-                  )}`}
-                >
-                  {detailOpp.statusBadge}
-                </span>
+{renderStatusBadge(detailOpp, 'text-xs')}
               </div>
               <h2 className="font-cinzel text-xl sm:text-2xl font-bold text-white">
                 {detailOpp.title}
@@ -426,17 +480,23 @@ export const OpportunitiesView: React.FC<OpportunitiesViewProps> = ({
 
             <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
               <span className="text-xs text-slate-400">
-                Official bilateral educational partner
+                {detailOpp.officialLink ? `Link opens: ${getLinkDomain(detailOpp.officialLink)}` : ''}
               </span>
-              <a
-                href={detailOpp.officialLink}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 px-5 py-2 text-xs font-bold text-white shadow-lg hover:from-amber-500"
-              >
-                <span>Proceed to Official Application</span>
-                <ExternalLink className="h-4 w-4" />
-              </a>
+              {getDeadlineInfo(detailOpp.deadline).closed || !detailOpp.officialLink ? (
+                <span className="rounded-xl border border-slate-700 px-5 py-2 text-xs font-bold text-slate-400">
+                  {getDeadlineInfo(detailOpp.deadline).closed ? closedLabel : 'Link coming soon'}
+                </span>
+              ) : (
+                <a
+                  href={detailOpp.officialLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 px-5 py-2 text-xs font-bold text-white shadow-lg hover:from-amber-500"
+                >
+                  <span>Proceed to Official Application</span>
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              )}
             </div>
           </div>
         </div>

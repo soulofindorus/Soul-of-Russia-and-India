@@ -20,20 +20,34 @@ export const AboutView: React.FC<AboutViewProps> = ({ currentLang, onNavigate })
   const [formMessage, setFormMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formName.trim() || !formEmail.trim() || !formMessage.trim()) return;
 
+    setSubmitError('');
     setIsSubmitting(true);
-    await submitContactMessage({
+    const result = await submitContactMessage({
       name: formName.trim(),
       email: formEmail.trim(),
       subject: formSubject.trim() || 'General Inquiry',
       message: formMessage.trim(),
     });
-
     setIsSubmitting(false);
+
+    if (!result.success) {
+      // Keep what the visitor typed so they can try again.
+      setSubmitError(
+        currentLang === 'ru'
+          ? 'Не удалось отправить сообщение. Проверьте подключение и попробуйте ещё раз.'
+          : currentLang === 'hi'
+          ? 'संदेश नहीं भेजा जा सका। कृपया अपना इंटरनेट कनेक्शन जाँचें और फिर से प्रयास करें।'
+          : 'Your message could not be sent. Please check your connection and try again.'
+      );
+      return;
+    }
+
     setSubmitSuccess(true);
     setFormName('');
     setFormEmail('');
@@ -376,6 +390,12 @@ export const AboutView: React.FC<AboutViewProps> = ({ currentLang, onNavigate })
               />
             </div>
 
+            {submitError && (
+              <div role="alert" className="rounded-xl border border-red-500/40 bg-red-950/40 p-3 text-xs text-red-200">
+                {submitError}
+              </div>
+            )}
+
             <div className="flex items-center justify-end pt-2">
               <button
                 type="submit"
@@ -383,7 +403,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ currentLang, onNavigate })
                 className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 px-6 py-2.5 text-xs font-bold text-slate-950 hover:from-amber-500 hover:to-amber-400 shadow-md transition-all cursor-pointer disabled:opacity-50"
               >
                 <Send className="h-3.5 w-3.5" />
-                <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
+                <span>{isSubmitting ? 'Sending...' : submitError ? 'Try again' : 'Send Message'}</span>
               </button>
             </div>
           </form>

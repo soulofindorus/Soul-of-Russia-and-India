@@ -388,7 +388,7 @@ export const ArchaeologyView: React.FC<ArchaeologyViewProps> = ({ currentLang, i
         maxZoom: 18,
         zoomControl: true,
         scrollWheelZoom: false,
-        attributionControl: false, // Absolutely NO watermarks or logos
+        attributionControl: true,
       });
     } catch (err) {
       console.warn('Leaflet map initialization guarded in ArchaeologyView:', err);
@@ -442,7 +442,10 @@ export const ArchaeologyView: React.FC<ArchaeologyViewProps> = ({ currentLang, i
 
     L.tileLayer(tileUrl, {
       maxZoom: 18,
-      attribution: '',
+      attribution:
+        mode === 'dark'
+          ? '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+          : 'Tiles &copy; Esri',
     }).addTo(tileGroup);
   };
 

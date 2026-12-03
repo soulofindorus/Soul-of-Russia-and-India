@@ -161,27 +161,16 @@
 }
 
 .leaflet-control-attribution {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  height: 0 !important;
-  width: 0 !important;
-  overflow: hidden !important;
+  background: rgba(7, 12, 24, 0.55) !important;
+  color: #94a3b8 !important;
+  font-size: 10px !important;
+  line-height: 1.4 !important;
+  padding: 1px 6px !important;
+  border-radius: 6px 0 0 0;
 }
 
 .leaflet-control-attribution a {
-  display: none !important;
-}
-
-.leaflet-attribution-flag,
-.leaflet-control-attribution .leaflet-attribution-flag,
-.leaflet-control-attribution svg {
-  display: none !important;
-  visibility: hidden !important;
-  width: 0 !important;
-  height: 0 !important;
-  opacity: 0 !important;
+  color: #cbd5e1 !important;
 }
 
 /* Ambient Cultural Background Animations */

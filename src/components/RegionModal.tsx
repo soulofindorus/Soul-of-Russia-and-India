@@ -15,6 +15,7 @@ import {
   Plus,
 } from 'lucide-react';
 import { Region, Language } from '../types';
+import { hasOwnRegionVideo } from '../data/regionsData';
 import { translations } from '../i18n/translations';
 import {
   readFileAsDataUrl,
@@ -975,7 +976,16 @@ export const RegionModal: React.FC<RegionModalProps> = ({
               )}
 
               {/* Video Player Action */}
-              {region.videoUrl && (
+              {!hasOwnRegionVideo(region) && (
+                <div className="pt-4 border-t border-slate-800 text-xs font-semibold text-slate-400">
+                  {viewLang === 'ru'
+                    ? 'Видео о регионе скоро появится'
+                    : viewLang === 'hi'
+                    ? 'इस क्षेत्र का वीडियो जल्द आ रहा है'
+                    : 'Regional video coming soon'}
+                </div>
+              )}
+              {hasOwnRegionVideo(region) && (
                 <div className="pt-4 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
                   <div className="text-xs text-slate-400">
                     <span className="font-semibold text-slate-200 block">

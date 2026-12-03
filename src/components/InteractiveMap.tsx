@@ -94,7 +94,7 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
         maxZoom: 18,
         zoomControl: true,
         scrollWheelZoom: false,
-        attributionControl: false,
+        attributionControl: true,
       });
     } catch (err) {
       console.warn('Leaflet map initialization guarded in InteractiveMap:', err);
@@ -156,18 +156,18 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
     if (layerMode === 'satellite') {
       const sat = L.tileLayer(
         'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-        { maxZoom: 19, attribution: '' }
+        { maxZoom: 19, attribution: 'Tiles &copy; Esri' }
       );
       const ref = L.tileLayer(
         'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
-        { maxZoom: 19, attribution: '' }
+        { maxZoom: 19, attribution: 'Tiles &copy; Esri' }
       );
       group.addLayer(sat);
       group.addLayer(ref);
     } else {
       const darkLayer = L.tileLayer(
         'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
-        { subdomains: 'abcd', maxZoom: 19, attribution: '' }
+        { subdomains: 'abcd', maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>' }
       );
       group.addLayer(darkLayer);
     }

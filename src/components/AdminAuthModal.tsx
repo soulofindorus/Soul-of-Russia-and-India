@@ -4,12 +4,9 @@ import {
   ShieldAlert,
   X,
   Lock,
-  Mail,
   LogOut,
   CheckCircle2,
   KeyRound,
-  Eye,
-  EyeOff,
   HardDrive,
   CloudUpload,
   CloudDownload,
@@ -55,6 +52,7 @@ import {
   publishAllLocalEditsToPublicCloud,
   PUBLIC_CLOUD_STATUS_EVENT,
   PublicSyncStatus,
+  ADMIN_EMAIL,
 } from '../utils/publicCloudSync';
 
 interface AdminAuthModalProps {
@@ -62,7 +60,6 @@ interface AdminAuthModalProps {
   onClose: () => void;
   isAdmin: boolean;
   adminEmail?: string;
-  onLogin: (email: string, pass: string) => boolean;
   onLogout: () => void;
 }
 
@@ -78,14 +75,10 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
   isOpen,
   onClose,
   isAdmin,
-  onLogin,
   onLogout,
 }) => {
-  const [emailInput, setEmailInput] = useState('');
-  const [passInput, setPassInput] = useState('');
-  const [showPass, setShowPass] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const [successMsg, setSuccessMsg] = useState('');
+  const [isSigningIn, setIsSigningIn] = useState(false);
 
   // Google Drive state
   const [driveUser, setDriveUser] = useState<DriveUserInfo | null>(() => getCurrentDriveUser());
@@ -149,25 +142,27 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
+  // Admin sign-in uses Google only. Admin rights are granted by App.tsx (onAuthStateChanged)
+  // and enforced server-side by Firestore rules; no password is stored in the site code.
+  const handleAdminGoogleSignIn = () => {
     setErrorMsg('');
-    setSuccessMsg('');
-
-    const cleanEmail = emailInput.trim();
-    const cleanPass = passInput.trim();
-    const success = onLogin(cleanEmail, cleanPass);
-
-    if (success) {
-      setSuccessMsg('Admin credentials verified. You now have full editing access across the site.');
-      setTimeout(() => {
-        setSuccessMsg('');
-        setEmailInput('');
-        setPassInput('');
-      }, 900);
-    } else {
-      setErrorMsg('Invalid email or password. Please verify your administrator credentials.');
-    }
+    setIsSigningIn(true);
+    signInWithGoogleDrive()
+      .then((result) => {
+        const email = (result.user?.email || '').toLowerCase();
+        if (email !== ADMIN_EMAIL) {
+          setErrorMsg('This Google account does not have administrator access.');
+          void signOutGoogleDrive();
+          return;
+        }
+        setDriveUser(result.user);
+        setLinkedMeta(getLinkedDriveMeta());
+        setNeedsDriveAuth(false);
+      })
+      .catch((err: unknown) => {
+        setErrorMsg(err instanceof Error ? err.message : 'Google sign-in was cancelled or failed.');
+      })
+      .finally(() => setIsSigningIn(false));
   };
 
   // Trigger GIS synchronously on click without async preamble so popup is never blocked
@@ -881,82 +876,35 @@ export const AdminAuthModal: React.FC<AdminAuthModalProps> = ({
               </div>
             </div>
           ) : (
-            /* Login Form */
-            <form onSubmit={handleSubmit} className="space-y-4 text-xs">
+            /* Google sign-in (admin only) */
+            <div className="space-y-4 text-xs">
               <p className="text-slate-400 leading-relaxed">
-                Add and delete actions are restricted exclusively to the site administrator. Please authenticate with your admin credentials to unlock content editing and Google Drive cloud storage.
+                Editing is restricted to the site administrator. Sign in with the administrator&apos;s Google account to unlock content editing and Google Drive cloud storage.
               </p>
 
               {errorMsg && (
-                <div className="flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-950/40 p-3 text-red-300">
+                <div role="alert" className="flex items-center gap-2 rounded-xl border border-red-500/40 bg-red-950/40 p-3 text-red-300">
                   <ShieldAlert className="h-4 w-4 shrink-0 text-red-400" />
                   <span>{errorMsg}</span>
                 </div>
               )}
 
-              {successMsg && (
-                <div className="flex items-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-950/40 p-3 text-emerald-300">
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-400" />
-                  <span>{successMsg}</span>
-                </div>
-              )}
-
-              <div>
-                <label className="block text-slate-300 font-semibold mb-1">
-                  Administrator Email *
-                </label>
-                <div className="relative">
-                  <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                  <input
-                    type="email"
-                    required
-                    value={emailInput}
-                    onChange={(e) => setEmailInput(e.target.value)}
-                    placeholder="Enter administrator email..."
-                    className="w-full rounded-xl border border-slate-700 bg-slate-900 pl-9 pr-3 py-2.5 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-slate-300 font-semibold mb-1">
-                  Administrator Password *
-                </label>
-                <div className="relative">
-                  <Lock className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                  <input
-                    type={showPass ? 'text' : 'password'}
-                    required
-                    value={passInput}
-                    onChange={(e) => setPassInput(e.target.value)}
-                    placeholder="Enter administrator password..."
-                    className="w-full rounded-xl border border-slate-700 bg-slate-900 pl-9 pr-10 py-2.5 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPass(!showPass)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 cursor-pointer"
-                    title={showPass ? 'Hide password' : 'Show password'}
-                  >
-                    {showPass ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  </button>
-                </div>
-              </div>
-
               <div className="flex items-center justify-between pt-2">
-                <span className="text-[11px] text-slate-500 flex items-center gap-1">
+                <span className="text-xs text-slate-500 flex items-center gap-1">
                   <Lock className="h-3 w-3 text-amber-500/70" />
                   Protected Portal
                 </span>
                 <button
-                  type="submit"
-                  className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 px-5 py-2.5 text-xs font-bold text-slate-950 hover:from-amber-500 hover:to-amber-400 shadow-md transition-all cursor-pointer"
+                  type="button"
+                  onClick={handleAdminGoogleSignIn}
+                  disabled={isSigningIn}
+                  className="flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-600 to-amber-500 px-5 py-2.5 text-xs font-bold text-slate-950 hover:from-amber-500 hover:to-amber-400 shadow-md transition-all cursor-pointer disabled:opacity-60"
                 >
                   <KeyRound className="h-3.5 w-3.5" />
-                  <span>Authenticate Admin</span>
+                  <span>{isSigningIn ? 'Signing in…' : 'Sign in with Google'}</span>
                 </button>
               </div>
-            </form>
+            </div>
           )}
         </div>
       </div>
