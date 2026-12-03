@@ -36,6 +36,14 @@ import { preloadGoogleDriveClient, signOutGoogleDrive } from './utils/googleDriv
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from './lib/firebase';
 import { startPublicCloudSync, ADMIN_EMAIL } from './utils/publicCloudSync';
+import {
+  getSectionFromLocation,
+  migrateLegacyHashRoute,
+  navigateToPath,
+  sectionPath,
+  ROUTE_CHANGED_EVENT,
+} from './utils/routes';
+import { getSeoTitle, getSeoDescription } from './data/seoData';
 
 function mergeRegionsWithDefaults(parsed: Region[], defaultRegions: Region[]): Region[] {
   const savedMap = new Map<string, Region>();
@@ -54,25 +62,13 @@ function mergeRegionsWithDefaults(parsed: Region[], defaultRegions: Region[]): R
 
 function getInitialSection(): string {
   if (typeof window === 'undefined') return 'home';
-  const hash = window.location.hash.replace('#', '').trim().toLowerCase();
-  if (hash === 'language' || hash.startsWith('language/')) {
-    return 'language';
-  }
-  const validSections = [
-    'home',
-    'heritage',
-    'archaeology',
-    'victory',
-    'articles',
-    'language',
-    'opportunities',
-    'connections',
-    'literature',
-    'games',
-    'achievements',
-    'about',
-  ];
-  return validSections.includes(hash) ? hash : 'home';
+  migrateLegacyHashRoute();
+  return getSectionFromLocation();
+}
+
+function setMetaContent(selector: string, content: string) {
+  const el = document.querySelector(selector);
+  if (el) el.setAttribute('content', content);
 }
 
 export default function App() {
@@ -232,32 +228,42 @@ export default function App() {
     };
   }, [currentLang]);
 
-  // Listen to browser URL hash changes for back/forward navigation
+  // Back/forward buttons and in-app links (e.g. the school's sub-pages) update the section
   useEffect(() => {
     const handleUrlChange = () => {
-      const section = getInitialSection();
-      if (section !== activeSection) {
-        setActiveSection(section);
-      }
+      migrateLegacyHashRoute();
+      setActiveSection(getSectionFromLocation());
     };
-
     window.addEventListener('popstate', handleUrlChange);
     window.addEventListener('hashchange', handleUrlChange);
+    window.addEventListener(ROUTE_CHANGED_EVENT, handleUrlChange);
     return () => {
       window.removeEventListener('popstate', handleUrlChange);
       window.removeEventListener('hashchange', handleUrlChange);
+      window.removeEventListener(ROUTE_CHANGED_EVENT, handleUrlChange);
     };
-  }, [activeSection]);
+  }, []);
+
+  // Tab title, description, share tags and canonical address follow the open section and language
+  useEffect(() => {
+    const title = getSeoTitle(activeSection, currentLang);
+    const description = getSeoDescription(activeSection, currentLang);
+    const url = `https://soulindorus.site${sectionPath(activeSection)}`;
+    document.title = title;
+    setMetaContent('meta[name="description"]', description);
+    setMetaContent('meta[property="og:title"]', title);
+    setMetaContent('meta[property="og:description"]', description);
+    setMetaContent('meta[property="og:url"]', url);
+    setMetaContent('meta[name="twitter:title"]', title);
+    setMetaContent('meta[name="twitter:description"]', description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+  }, [activeSection, currentLang]);
 
   const handleNavigate = (section: string) => {
     setActiveSection(section);
-    if (section === 'home') {
-      if (window.location.hash) {
-        window.history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
-    } else {
-      window.location.hash = section;
-    }
+    // The language school keeps its own sub-page in the address (/language/grammar);
+    // opening the section from the menu starts at its home.
+    navigateToPath(sectionPath(section));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

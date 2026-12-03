@@ -80,6 +80,7 @@ import { StudentDashboardView } from './StudentDashboardView';
 import { TeacherAdminPanelView } from './TeacherAdminPanelView';
 import { EnrolmentView } from './EnrolmentView';
 import { VideoLessonModal } from './VideoLessonModal';
+import { getRouteSegments, navigateToPath, ROUTE_CHANGED_EVENT } from '../../utils/routes';
 
 interface SchoolShellProps {
   currentLang: Language;
@@ -87,8 +88,8 @@ interface SchoolShellProps {
 
 function parseSchoolSubHash(): { tab: SchoolTabId; lessonId?: string; level?: CefrLevelId } {
   if (typeof window === 'undefined') return { tab: 'home' };
-  const raw = window.location.hash.replace(/^#/, '').trim();
-  const parts = raw.split('/').filter(Boolean);
+  // Address form: /language/<tab> or /language/lesson/<lessonId> (old #language/... links are converted on load)
+  const parts = getRouteSegments();
   if (parts[0] !== 'language') return { tab: 'home' };
 
   const seg = parts[1] as SchoolTabId | 'alphabet' | undefined;
@@ -214,18 +215,21 @@ export const SchoolShell: React.FC<SchoolShellProps> = ({ currentLang }) => {
     void refreshDynamicContent();
   }, [refreshDynamicContent]);
 
-  // Listen for browser hash changes within #language/...
+  // Follow back/forward and in-app address changes within /language/...
   useEffect(() => {
-    const onHashChange = () => {
+    const onRouteChange = () => {
+      if (getRouteSegments()[0] !== 'language') return;
       const parsed = parseSchoolSubHash();
-      if (window.location.hash.startsWith('#language')) {
-        setActiveTab(parsed.tab);
-        if (parsed.lessonId) setActiveLessonId(parsed.lessonId);
-        if (parsed.level) setSelectedLevel(parsed.level);
-      }
+      setActiveTab(parsed.tab);
+      if (parsed.lessonId) setActiveLessonId(parsed.lessonId);
+      if (parsed.level) setSelectedLevel(parsed.level);
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onRouteChange);
+    window.addEventListener(ROUTE_CHANGED_EVENT, onRouteChange);
+    return () => {
+      window.removeEventListener('popstate', onRouteChange);
+      window.removeEventListener(ROUTE_CHANGED_EVENT, onRouteChange);
+    };
   }, []);
 
   const navigateTab = (
@@ -236,15 +240,13 @@ export const SchoolShell: React.FC<SchoolShellProps> = ({ currentLang }) => {
     if (opts?.lessonId) setActiveLessonId(opts.lessonId);
     if (opts?.levelId) setSelectedLevel(opts.levelId);
 
-    const nextHash =
+    const nextPath =
       tab === 'home'
-        ? '#language'
+        ? '/language'
         : tab === 'lesson' && (opts?.lessonId || activeLessonId)
-        ? `#language/lesson/${opts?.lessonId || activeLessonId}`
-        : `#language/${tab}`;
-    if (window.location.hash !== nextHash) {
-      window.location.hash = nextHash;
-    }
+        ? `/language/lesson/${encodeURIComponent(opts?.lessonId || activeLessonId)}`
+        : `/language/${tab}`;
+    navigateToPath(nextPath);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
