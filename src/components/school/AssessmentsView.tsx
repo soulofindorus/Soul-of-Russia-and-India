@@ -120,7 +120,7 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                   active ? theme.primaryBtn : theme.cardBg
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase">
+                <div className="flex items-center justify-between gap-2 text-xs font-bold uppercase">
                   <span className={active ? 'text-amber-300' : theme.accentText}>
                     {qz.kind === 'placement' ? 'Placement' : `${(qz.levelId || 'A0').toUpperCase()} Exam`}
                   </span>
@@ -213,11 +213,11 @@ export const AssessmentsView: React.FC<AssessmentsViewProps> = ({
                 return (
                   <div key={q.id} className={`rounded-xl border p-4 space-y-3 ${theme.subCardBg}`}>
                     <div className="flex items-center justify-between gap-2">
-                      <span className={`text-[11px] font-bold uppercase ${theme.accentText}`}>
+                      <span className={`text-xs font-bold uppercase ${theme.accentText}`}>
                         Question {idx + 1}
                       </span>
                       {q.targetLevel && (
-                        <span className={`text-[10px] font-semibold uppercase ${theme.muted}`}>
+                        <span className={`text-xs font-semibold uppercase ${theme.muted}`}>
                           Target: {q.targetLevel}
                         </span>
                       )}

@@ -937,7 +937,7 @@ export const TeacherAdminPanelView: React.FC<TeacherAdminPanelViewProps> = ({
                       <span className={`font-bold ${theme.heading}`}>{s.studentName}</span> ·{' '}
                       <span className={theme.muted}>{s.lessonTitle}</span>
                     </div>
-                    <span className={`uppercase text-[10px] font-bold ${s.status === 'reviewed' ? 'text-emerald-600' : 'text-amber-600'}`}>
+                    <span className={`uppercase text-xs font-bold ${s.status === 'reviewed' ? 'text-emerald-600' : 'text-amber-600'}`}>
                       {s.status}
                     </span>
                   </div>
@@ -984,7 +984,7 @@ export const TeacherAdminPanelView: React.FC<TeacherAdminPanelViewProps> = ({
                 <div className={theme.text}>{en.preferredCourse} · {en.currentProficiency} · {en.country}</div>
                 <div className={theme.muted}>UID: <span className="font-mono">{en.userId}</span></div>
                 <div className="flex flex-wrap gap-2 pt-1">
-                  <button type="button" onClick={() => handleToggleEnrolment(en.enrolmentId, 'confirmed')} className={`rounded border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${theme.primaryBtn}`}>
+                  <button type="button" onClick={() => handleToggleEnrolment(en.enrolmentId, 'confirmed')} className={`rounded border px-2.5 py-1 text-xs font-semibold cursor-pointer ${theme.primaryBtn}`}>
                     Confirm
                   </button>
                   <button
@@ -993,7 +993,7 @@ export const TeacherAdminPanelView: React.FC<TeacherAdminPanelViewProps> = ({
                       setCertUid(en.userId);
                       setCertName(en.studentName);
                     }}
-                    className={`rounded border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${theme.secondaryBtn}`}
+                    className={`rounded border px-2.5 py-1 text-xs font-semibold cursor-pointer ${theme.secondaryBtn}`}
                   >
                     Fill Certificate Form →
                   </button>

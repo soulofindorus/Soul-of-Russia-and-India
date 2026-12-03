@@ -117,7 +117,7 @@ export const ReadingLibraryView: React.FC<ReadingLibraryViewProps> = ({
                   isSel ? theme.primaryBtn : theme.cardBg
                 }`}
               >
-                <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase">
+                <div className="flex items-center justify-between gap-2 text-xs font-bold uppercase">
                   <span className={isSel ? 'text-amber-300' : theme.accentText}>
                     {item.levelId} · {item.genre}
                   </span>
@@ -129,7 +129,7 @@ export const ReadingLibraryView: React.FC<ReadingLibraryViewProps> = ({
                 <div className={`font-cyrillic text-xs ${isSel ? 'text-slate-200' : theme.muted}`}>
                   {item.titleRu}
                 </div>
-                <div className={`text-[11px] ${isSel ? 'text-slate-300' : theme.muted}`}>
+                <div className={`text-xs ${isSel ? 'text-slate-300' : theme.muted}`}>
                   {item.author}
                 </div>
               </button>

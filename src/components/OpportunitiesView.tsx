@@ -211,7 +211,7 @@ export const OpportunitiesView: React.FC<OpportunitiesViewProps> = ({
               <PlusCircle className="h-4 w-4" />
               <span>Admin: Add New Opportunity</span>
             </button>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-[11px] font-bold text-amber-800">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-xs font-bold text-amber-800">
               <ShieldCheck className="h-3.5 w-3.5 text-amber-600" />
               <span>Admin Active</span>
             </span>
@@ -309,7 +309,7 @@ export const OpportunitiesView: React.FC<OpportunitiesViewProps> = ({
             <div className="space-y-3">
               {/* Badges Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="rounded bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-amber-300 uppercase">
+                <span className="rounded bg-slate-800 px-2 py-0.5 text-xs font-bold text-amber-300 uppercase">
                   {opp.category}
                 </span>
 {renderStatusBadge(opp, 'text-xs')}

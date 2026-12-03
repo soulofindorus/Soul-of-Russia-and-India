@@ -213,7 +213,7 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
                     Test Preview
                   </button>
                 </div>
-                <p className="text-[10px] text-slate-400 mt-1">
+                <p className="text-xs text-slate-400 mt-1">
                   You can paste any standard YouTube link (e.g. youtube.com/watch?v=... or youtu.be/...) — it will be auto-formatted into a player embed.
                 </p>
               </div>
@@ -314,13 +314,13 @@ export const VideoPlayerModal: React.FC<VideoPlayerModalProps> = ({
                 (video as SoulStoryEpisode).keyThemes.map((theme, i) => (
                   <span
                     key={i}
-                    className="rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] text-slate-300 border border-slate-700"
+                    className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs text-slate-300 border border-slate-700"
                   >
                     #{theme}
                   </span>
                 ))}
               {isVideoItem && (
-                <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-[11px] text-amber-300 border border-amber-500/20">
+                <span className="rounded-full bg-amber-500/10 px-2.5 py-0.5 text-xs text-amber-300 border border-amber-500/20">
                   {(video as VideoItem).category}
                 </span>
               )}

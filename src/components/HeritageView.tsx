@@ -589,14 +589,14 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
                       {isAdmin && (
-                        <span className="absolute top-2.5 right-2.5 rounded-md bg-black/75 border border-amber-500/40 px-2 py-0.5 text-[10px] font-bold text-amber-300">
+                        <span className="absolute top-2.5 right-2.5 rounded-md bg-black/75 border border-amber-500/40 px-2 py-0.5 text-xs font-bold text-amber-300">
                           Admin Edit
                         </span>
                       )}
                     </div>
 
                     <div className="flex flex-1 flex-col p-4 space-y-2">
-                      <div className="text-[11px] font-medium text-amber-400/90 truncate">
+                      <div className="text-xs font-medium text-amber-400/90 truncate">
                         {region.regionType || region.country}
                         {region.federalDistrictOrZone ? ` · ${region.federalDistrictOrZone}` : ''}
                         {capital ? ` · ${capital}` : ''}
@@ -610,7 +610,7 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
                         {desc}
                       </p>
 
-                      <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
+                      <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs">
                         <span className="text-slate-400 truncate max-w-[65%]">
                           {region.historicalPlaces?.[0] || 'Heritage Sites'}
                         </span>
@@ -691,6 +691,8 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
               >
                 <div className="relative aspect-video w-full overflow-hidden bg-slate-950">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={resolveCachedMediaUrl(episode.thumbnail) || '/cultural_images/novgorod_kremlin.jpg'}
                     referrerPolicy="no-referrer"
                     onError={(e) => {
@@ -705,11 +707,11 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent" />
 
-                  <div className="absolute top-3 left-3 rounded-md bg-amber-500 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-950 shadow-md">
+                  <div className="absolute top-3 left-3 rounded-md bg-amber-500 px-2 py-0.5 text-xs font-extrabold uppercase tracking-wider text-slate-950 shadow-md">
                     EP {episode.episodeNumber < 10 ? `0${episode.episodeNumber}` : episode.episodeNumber}
                   </div>
 
-                  <div className="absolute top-3 right-3 flex items-center gap-1 rounded bg-black/70 px-2 py-0.5 text-[10px] text-slate-200 backdrop-blur-sm">
+                  <div className="absolute top-3 right-3 flex items-center gap-1 rounded bg-black/70 px-2 py-0.5 text-xs text-slate-200 backdrop-blur-sm">
                     <Clock className="h-3 w-3 text-amber-400" />
                     <span>{episode.duration}</span>
                   </div>
@@ -730,7 +732,7 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
                         e.stopPropagation();
                         handleOpenEditModal(episode);
                       }}
-                      className="absolute bottom-2.5 right-2.5 z-20 flex items-center gap-1 rounded-md bg-black/80 hover:bg-amber-500 text-slate-200 hover:text-slate-950 px-2 py-1 text-[10px] font-bold border border-amber-500/40 transition-all cursor-pointer shadow-md"
+                      className="absolute bottom-2.5 right-2.5 z-20 flex items-center gap-1 rounded-md bg-black/80 hover:bg-amber-500 text-slate-200 hover:text-slate-950 px-2 py-1 text-xs font-bold border border-amber-500/40 transition-all cursor-pointer shadow-md"
                     >
                       <PenTool className="h-3 w-3" />
                       <span>Edit Video</span>
@@ -739,7 +741,7 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
                 </div>
 
                 <div className="flex flex-1 flex-col p-4">
-                  <div className="flex items-center gap-1.5 text-[11px] text-amber-400 font-medium mb-1">
+                  <div className="flex items-center gap-1.5 text-xs text-amber-400 font-medium mb-1">
                     <MapPin className="h-3 w-3" />
                     <span>{episode.location}</span>
                   </div>
@@ -750,7 +752,7 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
                     {episode.description}
                   </p>
                   <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between">
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-xs text-slate-400">
                       {episode.keyThemes.slice(0, 2).join(' · ')}
                     </span>
                     <button
@@ -833,6 +835,8 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
               >
                 <div className="relative aspect-video w-full overflow-hidden bg-black">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={resolveCachedMediaUrl(vid.thumbnail) || '/cultural_images/novgorod_kremlin.jpg'}
                     referrerPolicy="no-referrer"
                     onError={(e) => {
@@ -846,11 +850,11 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
                     className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                  <span className="absolute top-2.5 left-2.5 rounded bg-black/70 px-2 py-0.5 text-[10px] font-semibold text-amber-300">
+                  <span className="absolute top-2.5 left-2.5 rounded bg-black/70 px-2 py-0.5 text-xs font-semibold text-amber-300">
                     {vid.category}
                   </span>
                   {vid.duration && (
-                    <span className="absolute bottom-2.5 right-2.5 rounded bg-black/70 px-2 py-0.5 text-[10px] text-slate-300">
+                    <span className="absolute bottom-2.5 right-2.5 rounded bg-black/70 px-2 py-0.5 text-xs text-slate-300">
                       {vid.duration}
                     </span>
                   )}
@@ -866,7 +870,7 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
                 </div>
 
                 <div className="flex flex-1 flex-col p-4">
-                  <div className="text-[11px] text-slate-400 mb-1 flex items-center justify-between">
+                  <div className="text-xs text-slate-400 mb-1 flex items-center justify-between">
                     <span>
                       {vid.country} · {vid.region}
                     </span>
@@ -880,7 +884,7 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
                   </p>
 
                   <div className="mt-3 pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs">
-                    <span className="text-slate-500 text-[11px]">{vid.category}</span>
+                    <span className="text-slate-500 text-xs">{vid.category}</span>
                     <div className="flex items-center gap-2">
                       {isAdmin && onUpdateVideo && (
                         <button
@@ -902,7 +906,7 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
                               onDeleteVideo(vid.id);
                               setConfirmDeleteVideoId(null);
                             }}
-                            className="rounded bg-red-600 px-1.5 py-0.5 text-[10px] font-bold text-white cursor-pointer"
+                            className="rounded bg-red-600 px-1.5 py-0.5 text-xs font-bold text-white cursor-pointer"
                           >
                             Confirm
                           </button>

@@ -73,6 +73,8 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
               <img
+                loading="lazy"
+                decoding="async"
                 src="/emblem.jpg"
                 alt="Emblem"
                 className="h-12 w-12 rounded-full border-2 border-amber-400/50 object-cover shadow-lg"
@@ -330,7 +332,7 @@ export const Footer: React.FC<FooterProps> = ({
             {onOpenAdmin && (
               <button
                 onClick={onOpenAdmin}
-                className={`flex items-center gap-1.5 py-1 px-2.5 rounded-lg border transition-all cursor-pointer text-[11px] ${
+                className={`flex items-center gap-1.5 py-1 px-2.5 rounded-lg border transition-all cursor-pointer text-xs ${
                   isAdmin
                     ? 'border-emerald-500/40 bg-emerald-950/40 text-emerald-300 font-semibold'
                     : 'border-slate-800 hover:border-amber-500/30 bg-slate-900/60 text-slate-500 hover:text-amber-400'

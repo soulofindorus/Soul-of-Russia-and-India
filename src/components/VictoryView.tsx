@@ -191,7 +191,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
         <div className="relative w-full aspect-video rounded-2xl overflow-hidden bg-slate-950/90 border border-slate-800 flex flex-col items-center justify-center text-slate-400 p-6 text-center space-y-2">
           <Film className="h-10 w-10 text-amber-500/70" />
           <p className="text-xs text-slate-300 font-semibold">{title || 'Historical Chronicle Video'}</p>
-          <p className="text-[11px] text-slate-500">Video can be added via the Edit button below</p>
+          <p className="text-xs text-slate-500">Video can be added via the Edit button below</p>
         </div>
       );
     }
@@ -554,7 +554,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                   {currentLang === 'ru' ? ep.labelRu : currentLang === 'hi' ? ep.labelHi : ep.labelEn}
                 </span>
                 <span
-                  className={`rounded-full px-1.5 py-0.2 text-[10px] ${
+                  className={`rounded-full px-1.5 py-0.2 text-xs ${
                     isSelected ? 'bg-red-950 text-amber-300' : 'bg-slate-200 text-slate-700'
                   }`}
                 >
@@ -579,7 +579,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
         {/* Card Header & Controls */}
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-red-600/30 to-amber-600/30 border border-amber-500/40 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-red-600/30 to-amber-600/30 border border-amber-500/40 text-xs font-bold uppercase tracking-wider text-amber-300">
               <Flame className="h-3.5 w-3.5 text-red-400 animate-pulse" />
               <span>Victory Quote • Цитата ратной славы • विजय का अमर उद्घोष</span>
               <Medal className="h-3.5 w-3.5 text-amber-400" />
@@ -634,7 +634,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
 
         {/* Historic Figure Selector Pills */}
         <div className="relative z-10 flex items-center gap-2 overflow-x-auto py-3 scrollbar-thin text-xs">
-          <span className="text-[11px] font-bold text-slate-400 shrink-0 uppercase tracking-wider">
+          <span className="text-xs font-bold text-slate-400 shrink-0 uppercase tracking-wider">
             {currentLang === 'ru' ? 'Герои:' : currentLang === 'hi' ? 'नायक:' : 'Select Figure:'}
           </span>
           {victoryQuotes.map((vq, idx) => (
@@ -661,6 +661,8 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
               <div className="flex items-center gap-3.5 border-b border-slate-800 pb-4">
                 <div className="relative h-14 w-14 sm:h-16 sm:w-16 rounded-2xl overflow-hidden border-2 border-amber-500/60 shadow-lg shrink-0 bg-slate-950">
                   <img
+                    loading="lazy"
+                    decoding="async"
                     src={resolveCachedMediaUrl(activeQuote.portraitUrl)}
                     referrerPolicy="no-referrer"
                     alt={activeQuote.figureName}
@@ -683,7 +685,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                         ? activeQuote.figureNameHi
                         : activeQuote.figureName}
                     </h3>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-red-950 text-red-300 border border-red-800 shrink-0">
+                    <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-red-950 text-red-300 border border-red-800 shrink-0">
                       {activeQuote.yearOrDate}
                     </span>
                   </div>
@@ -694,7 +696,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                       ? activeQuote.figureTitleHi
                       : activeQuote.figureTitle}
                   </p>
-                  <p className="text-[11px] text-slate-400 flex items-center gap-1.5 mt-1">
+                  <p className="text-xs text-slate-400 flex items-center gap-1.5 mt-1">
                     <Shield className="h-3 w-3 text-red-400 shrink-0" />
                     <span className="truncate">
                       {currentLang === 'ru'
@@ -709,7 +711,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
 
               {/* Language Selector Tabs */}
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <div className="flex items-center gap-1 text-[11px] font-bold text-slate-400">
+                <div className="flex items-center gap-1 text-xs font-bold text-slate-400">
                   <Languages className="h-3.5 w-3.5 text-amber-400" />
                   <span>{currentLang === 'ru' ? 'Язык цитаты:' : currentLang === 'hi' ? 'भाषा विकल्प:' : 'Quote Translation:'}</span>
                 </div>
@@ -761,7 +763,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
               <div className="space-y-3">
                 {(quoteLangTab === 'all' || quoteLangTab === 'en') && (
                   <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 text-xs sm:text-sm text-slate-200 relative pl-4 border-l-4 border-l-amber-500">
-                    <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-amber-400 mb-1">
+                    <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">
                       <span>🇬🇧 English Translation</span>
                     </div>
                     <p className="font-serif-culture italic text-slate-100 leading-relaxed">
@@ -772,7 +774,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
 
                 {(quoteLangTab === 'all' || quoteLangTab === 'ru') && (
                   <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 text-xs sm:text-sm text-slate-200 relative pl-4 border-l-4 border-l-red-500">
-                    <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-red-400 mb-1">
+                    <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-red-400 mb-1">
                       <span>🇷🇺 Русский оригинал</span>
                     </div>
                     <p className="font-serif-culture italic text-slate-100 leading-relaxed">
@@ -783,7 +785,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
 
                 {(quoteLangTab === 'all' || quoteLangTab === 'hi') && (
                   <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-3.5 text-xs sm:text-sm text-slate-200 relative pl-4 border-l-4 border-l-orange-500">
-                    <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-orange-400 mb-1">
+                    <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-orange-400 mb-1">
                       <span>🇮🇳 हिन्दी अनुवाद</span>
                     </div>
                     <p className="font-serif-culture italic text-slate-100 leading-relaxed">
@@ -796,7 +798,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
 
             {/* Historical Significance Note */}
             {activeQuote.significance && (
-              <div className="border-t border-slate-800 pt-3 text-[11px] text-slate-400 flex items-start gap-2">
+              <div className="border-t border-slate-800 pt-3 text-xs text-slate-400 flex items-start gap-2">
                 <Sparkles className="h-3.5 w-3.5 text-amber-400 shrink-0 mt-0.5" />
                 <span>
                   <strong>
@@ -830,7 +832,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                       : 'Historical Video Chronicle'}
                   </span>
                 </div>
-                <span className="text-[10px] text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
+                <span className="text-xs text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
                   {activeQuote.videoUrl ? 'HD Video' : 'Documentary'}
                 </span>
               </div>
@@ -844,7 +846,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                 <h4 className="text-xs font-bold text-slate-200">
                   {activeQuote.videoTitle || 'Historical Chronicle & Battle Memorial'}
                 </h4>
-                <p className="text-[11px] text-slate-400 leading-relaxed">
+                <p className="text-xs text-slate-400 leading-relaxed">
                   {currentLang === 'ru'
                     ? 'Документальные кадры и хроника ратной славы. Вы можете отредактировать ссылку или загрузить видео из своей галереи.'
                     : currentLang === 'hi'
@@ -890,10 +892,10 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
 
                 {/* Overlaid Badges */}
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                  <span className="rounded-full bg-red-600/90 backdrop-blur-md px-3 py-1 text-[10px] font-bold text-white shadow-md uppercase tracking-wider truncate max-w-[200px]">
+                  <span className="rounded-full bg-red-600/90 backdrop-blur-md px-3 py-1 text-xs font-bold text-white shadow-md uppercase tracking-wider truncate max-w-[200px]">
                     {currentLang === 'ru' ? story.warNameRu : story.warName}
                   </span>
-                  <span className="rounded-full bg-black/60 backdrop-blur-md px-2.5 py-1 text-[10px] font-semibold text-amber-300 shadow-md flex items-center gap-1 shrink-0">
+                  <span className="rounded-full bg-black/60 backdrop-blur-md px-2.5 py-1 text-xs font-semibold text-amber-300 shadow-md flex items-center gap-1 shrink-0">
                     <Calendar className="h-2.5 w-2.5 text-amber-400" />
                     <span>{story.dates}</span>
                   </span>
@@ -901,12 +903,12 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
 
                 {/* Bottom Photo Overlay */}
                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold text-amber-300 bg-black/70 backdrop-blur-md px-2.5 py-0.5 rounded-lg border border-amber-500/30">
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-amber-300 bg-black/70 backdrop-blur-md px-2.5 py-0.5 rounded-lg border border-amber-500/30">
                     <Medal className="h-3 w-3 text-amber-400" />
                     <span className="truncate max-w-[170px]">{story.badge || (currentLang === 'ru' ? 'Герой Отечества' : 'Heroic Defender')}</span>
                   </span>
                   {story.solidarityNote && (
-                    <span className="text-[10px] bg-red-700/90 text-white font-bold px-2 py-0.5 rounded-md shadow flex items-center gap-1">
+                    <span className="text-xs bg-red-700/90 text-white font-bold px-2 py-0.5 rounded-md shadow flex items-center gap-1">
                       <span>🇷🇺</span><span>🤝</span><span>🇮🇳</span>
                     </span>
                   )}
@@ -948,7 +950,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
 
                 {/* Indo-Soviet / Bilateral Solidarity badge if present */}
                 {story.solidarityNote && (
-                  <div className="rounded-xl border border-amber-300 bg-amber-50 p-2 text-[11px] font-semibold text-amber-900 flex items-center gap-2">
+                  <div className="rounded-xl border border-amber-300 bg-amber-50 p-2 text-xs font-semibold text-amber-900 flex items-center gap-2">
                     <Medal className="h-4 w-4 text-amber-600 shrink-0" />
                     <span>{currentLang === 'ru' ? story.solidarityNoteRu || story.solidarityNote : story.solidarityNote}</span>
                   </div>
@@ -976,13 +978,13 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => handleDeleteStory(story.id)}
-                          className="rounded-lg bg-red-600 px-2 py-1 text-[10px] font-bold text-white cursor-pointer"
+                          className="rounded-lg bg-red-600 px-2 py-1 text-xs font-bold text-white cursor-pointer"
                         >
                           Confirm
                         </button>
                         <button
                           onClick={() => setConfirmDeleteStoryId(null)}
-                          className="rounded-lg bg-slate-200 px-2 py-1 text-[10px] font-semibold text-slate-700 cursor-pointer"
+                          className="rounded-lg bg-slate-200 px-2 py-1 text-xs font-semibold text-slate-700 cursor-pointer"
                         >
                           Cancel
                         </button>
@@ -1028,6 +1030,8 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
               {/* Hero Memorial Photo Banner */}
               <div className="relative h-64 sm:h-72 w-full overflow-hidden rounded-2xl border border-red-500/40 bg-slate-950 shadow-2xl">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={resolveCachedMediaUrl(selectedStory.image) || 'https://images.unsplash.com/photo-1513326738677-b964603b136d?auto=format&fit=crop&w=1200&q=80'}
                   referrerPolicy="no-referrer"
                   alt={currentLang === 'ru' ? selectedStory.heroNameRu : selectedStory.heroName}
@@ -1123,7 +1127,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                   </div>
                   {selectedStory.quote && (
                     <div className="space-y-0.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-amber-400/80">English</span>
+                      <span className="text-xs font-bold uppercase tracking-wider text-amber-400/80">English</span>
                       <p className="italic text-slate-100 font-serif-culture">
                         "{selectedStory.quote}"
                       </p>
@@ -1131,7 +1135,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                   )}
                   {selectedStory.quoteRu && (
                     <div className="space-y-0.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-blue-300/80">Русский</span>
+                      <span className="text-xs font-bold uppercase tracking-wider text-blue-300/80">Русский</span>
                       <p className="italic text-amber-100/90 font-serif-culture">
                         "{selectedStory.quoteRu}"
                       </p>
@@ -1139,14 +1143,14 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                   )}
                   {selectedStory.quoteHi && (
                     <div className="space-y-0.5">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-orange-400/80">हिन्दी</span>
+                      <span className="text-xs font-bold uppercase tracking-wider text-orange-400/80">हिन्दी</span>
                       <p className="italic text-orange-100/90 font-serif-culture">
                         "{selectedStory.quoteHi}"
                       </p>
                     </div>
                   )}
                   {selectedStory.quoteAuthor && (
-                    <p className="text-[11px] font-semibold text-amber-400 text-right mt-1">
+                    <p className="text-xs font-semibold text-amber-400 text-right mt-1">
                       — {selectedStory.quoteAuthor}
                     </p>
                   )}
@@ -1161,7 +1165,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                       <Film className="h-4 w-4 text-amber-400" />
                       <span>{selectedStory.videoTitle || (currentLang === 'ru' ? 'Историческая кинохроника' : 'Historical Video Chronicle')}</span>
                     </span>
-                    <span className="text-[10px] text-slate-400 normal-case">Video Chronicle</span>
+                    <span className="text-xs text-slate-400 normal-case">Video Chronicle</span>
                   </div>
                   <div className="rounded-2xl overflow-hidden border border-amber-500/30 bg-black/80 shadow-lg">
                     {renderVideoPlayer(selectedStory.videoUrl, selectedStory.videoTitle || selectedStory.heroName)}
@@ -1350,7 +1354,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                 </div>
                 {newImage && (
                   <div className="mt-2 relative w-20 h-20 rounded-lg overflow-hidden border border-slate-700">
-                    <img src={newImage} alt="Preview" className="w-full h-full object-cover" />
+                    <img loading="lazy" decoding="async" src={newImage} alt="Preview" className="w-full h-full object-cover" />
                   </div>
                 )}
               </div>
@@ -1517,12 +1521,12 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                     <Quote className="h-4 w-4 text-amber-400" />
                     <span>Historical Words & Quotes (Trilingual)</span>
                   </label>
-                  <span className="text-[10px] text-slate-400">EN / RU / HI</span>
+                  <span className="text-xs text-slate-400">EN / RU / HI</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
-                    <label className="block text-slate-300 text-[11px] mb-1">Quote (English)</label>
+                    <label className="block text-slate-300 text-xs mb-1">Quote (English)</label>
                     <input
                       type="text"
                       value={editingStory.quote || ''}
@@ -1532,7 +1536,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-300 text-[11px] mb-1">Quote (Russian - Русский)</label>
+                    <label className="block text-slate-300 text-xs mb-1">Quote (Russian - Русский)</label>
                     <input
                       type="text"
                       value={editingStory.quoteRu || ''}
@@ -1542,7 +1546,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-300 text-[11px] mb-1">Quote (Hindi - हिन्दी)</label>
+                    <label className="block text-slate-300 text-xs mb-1">Quote (Hindi - हिन्दी)</label>
                     <input
                       type="text"
                       value={editingStory.quoteHi || ''}
@@ -1555,7 +1559,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-slate-300 text-[11px] mb-1">Quote Author / Speaker</label>
+                    <label className="block text-slate-300 text-xs mb-1">Quote Author / Speaker</label>
                     <input
                       type="text"
                       value={editingStory.quoteAuthor || ''}
@@ -1565,7 +1569,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                     />
                   </div>
                   <div>
-                    <label className="block text-slate-300 text-[11px] mb-1">Honor Badge / Label</label>
+                    <label className="block text-slate-300 text-xs mb-1">Honor Badge / Label</label>
                     <input
                       type="text"
                       value={editingStory.badge || ''}
@@ -1584,14 +1588,14 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                     <Film className="h-4 w-4 text-amber-400" />
                     <span>Story Video Chronicle / Film</span>
                   </label>
-                  <span className="text-[10px] text-amber-400/80 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
+                  <span className="text-xs text-amber-400/80 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
                     YouTube or Gallery Video
                   </span>
                 </div>
 
                 <div className="space-y-2">
                   <div>
-                    <label className="block text-slate-400 text-[11px] mb-1">Video Title</label>
+                    <label className="block text-slate-400 text-xs mb-1">Video Title</label>
                     <input
                       type="text"
                       value={editingStory.videoTitle || ''}
@@ -1602,7 +1606,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                   </div>
 
                   <div>
-                    <label className="block text-slate-400 text-[11px] mb-1">Video URL or YouTube Link</label>
+                    <label className="block text-slate-400 text-xs mb-1">Video URL or YouTube Link</label>
                     <input
                       type="text"
                       value={editingStory.videoUrl || ''}
@@ -1626,7 +1630,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                         }}
                       />
                     </label>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-xs text-slate-400">
                       Upload MP4 / WebM from your phone or PC
                     </span>
                   </div>
@@ -1639,7 +1643,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                 <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
                   {editingStory.image && (
                     <div className="relative w-20 h-20 rounded-xl overflow-hidden border border-amber-500/40 shrink-0 shadow">
-                      <img src={editingStory.image} alt="Preview" className="w-full h-full object-cover" />
+                      <img loading="lazy" decoding="async" src={editingStory.image} alt="Preview" className="w-full h-full object-cover" />
                     </div>
                   )}
                   <div className="flex-1 w-full space-y-2">
@@ -1664,7 +1668,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                           }}
                         />
                       </label>
-                      <span className="text-[11px] text-slate-400">JPG, PNG, WebP supported</span>
+                      <span className="text-xs text-slate-400">JPG, PNG, WebP supported</span>
                     </div>
                   </div>
                 </div>
@@ -1839,7 +1843,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                 <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
                   {editingQuote.portraitUrl && (
                     <div className="relative w-16 h-16 rounded-xl overflow-hidden border border-amber-500/40 shrink-0 shadow">
-                      <img src={editingQuote.portraitUrl} alt="Preview" className="w-full h-full object-cover" />
+                      <img loading="lazy" decoding="async" src={editingQuote.portraitUrl} alt="Preview" className="w-full h-full object-cover" />
                     </div>
                   )}
                   <div className="flex-1 w-full space-y-2">
@@ -1864,7 +1868,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                           }}
                         />
                       </label>
-                      <span className="text-[11px] text-slate-400">JPG, PNG, WebP supported</span>
+                      <span className="text-xs text-slate-400">JPG, PNG, WebP supported</span>
                     </div>
                   </div>
                 </div>
@@ -1877,14 +1881,14 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                     <Film className="h-4 w-4 text-amber-400" />
                     <span>Historical Documentary Video / Chronicle</span>
                   </label>
-                  <span className="text-[10px] text-amber-400/80 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
+                  <span className="text-xs text-amber-400/80 bg-amber-500/10 px-2 py-0.5 rounded-full border border-amber-500/20">
                     YouTube or Gallery Video
                   </span>
                 </div>
 
                 <div className="space-y-2">
                   <div>
-                    <label className="block text-slate-400 text-[11px] mb-1">Video Title</label>
+                    <label className="block text-slate-400 text-xs mb-1">Video Title</label>
                     <input
                       type="text"
                       value={editingQuote.videoTitle || ''}
@@ -1895,7 +1899,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                   </div>
 
                   <div>
-                    <label className="block text-slate-400 text-[11px] mb-1">Video URL or YouTube Link</label>
+                    <label className="block text-slate-400 text-xs mb-1">Video URL or YouTube Link</label>
                     <input
                       type="text"
                       value={editingQuote.videoUrl || ''}
@@ -1919,7 +1923,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({ currentLang, isAdmin =
                         }}
                       />
                     </label>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-xs text-slate-400">
                       Upload MP4 / WebM directly from your phone or PC gallery
                     </span>
                   </div>

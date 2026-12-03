@@ -282,7 +282,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
           <button
             type="button"
             onClick={() => setShowStress((s) => !s)}
-            className={`shrink-0 whitespace-nowrap rounded-md border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+            className={`shrink-0 whitespace-nowrap rounded-md border px-2.5 py-1 text-xs font-semibold cursor-pointer ${
               showStress ? theme.accentBgSoft : theme.secondaryBtn
             }`}
           >
@@ -291,7 +291,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
           <button
             type="button"
             onClick={() => setShowTranslit((s) => !s)}
-            className={`shrink-0 whitespace-nowrap rounded-md border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+            className={`shrink-0 whitespace-nowrap rounded-md border px-2.5 py-1 text-xs font-semibold cursor-pointer ${
               showTranslit ? theme.accentBgSoft : theme.secondaryBtn
             }`}
           >
@@ -300,7 +300,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
           <button
             type="button"
             onClick={() => setShowEnglish((s) => !s)}
-            className={`shrink-0 whitespace-nowrap rounded-md border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+            className={`shrink-0 whitespace-nowrap rounded-md border px-2.5 py-1 text-xs font-semibold cursor-pointer ${
               showEnglish ? theme.accentBgSoft : theme.secondaryBtn
             }`}
           >
@@ -309,7 +309,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
           <button
             type="button"
             onClick={() => setShowHindi((s) => !s)}
-            className={`shrink-0 whitespace-nowrap rounded-md border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+            className={`shrink-0 whitespace-nowrap rounded-md border px-2.5 py-1 text-xs font-semibold cursor-pointer ${
               showHindi ? theme.accentBgSoft : theme.secondaryBtn
             }`}
           >
@@ -322,7 +322,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
                 key={sz}
                 type="button"
                 onClick={() => setFontScale(sz)}
-                className={`rounded-md border px-2 py-1 text-[11px] font-bold uppercase cursor-pointer ${
+                className={`rounded-md border px-2 py-1 text-xs font-bold uppercase cursor-pointer ${
                   fontScale === sz ? theme.primaryBtn : theme.secondaryBtn
                 }`}
               >
@@ -335,7 +335,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
             aria-label="Audio speed"
             value={speechRate}
             onChange={(e) => setSpeechRate(Number(e.target.value))}
-            className={`shrink-0 rounded-md border px-2 py-1 text-[11px] font-semibold ${theme.inputCls}`}
+            className={`shrink-0 rounded-md border px-2 py-1 text-xs font-semibold ${theme.inputCls}`}
           >
             <option value={0.7}>0.7x Slow</option>
             <option value={0.85}>0.85x Clear</option>
@@ -353,7 +353,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
               <span className={`text-xs font-bold uppercase tracking-wider ${theme.heading}`}>
                 Course Navigator
               </span>
-              <span className={`text-[11px] font-semibold tabular-nums ${theme.muted}`}>
+              <span className={`text-xs font-semibold tabular-nums ${theme.muted}`}>
                 {progress.completedLessonIds.length}/{lessons.length} done
               </span>
             </div>
@@ -364,7 +364,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
                 if (lvlLessons.length === 0) return null;
                 return (
                   <div key={lvlId} className="space-y-1.5">
-                    <div className={`text-[11px] font-bold uppercase tracking-wider px-1 ${theme.accentText}`}>
+                    <div className={`text-xs font-bold uppercase tracking-wider px-1 ${theme.accentText}`}>
                       {lvlId === 'pre-a1' ? 'A0 · Pre-A1 Alphabet' : `Level ${lvlId.toUpperCase()}`}
                     </div>
                     <div className="space-y-1">
@@ -538,7 +538,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
                             <Volume2 className="h-3.5 w-3.5" />
                           </button>
                         </div>
-                        <div className={`text-[11px] font-mono ${theme.muted}`}>
+                        <div className={`text-xs font-mono ${theme.muted}`}>
                           {showTranslit && `${v.translit} · `}
                           {v.pronunciation} · {v.partOfSpeech}
                         </div>
@@ -547,7 +547,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
                       <button
                         type="button"
                         onClick={() => onToggleSaveVocab(v.id)}
-                        className={`no-print rounded-md border px-2 py-1 text-[11px] font-semibold cursor-pointer ${
+                        className={`no-print rounded-md border px-2 py-1 text-xs font-semibold cursor-pointer ${
                           isSaved ? theme.accentBgSoft : theme.secondaryBtn
                         }`}
                       >
@@ -698,7 +698,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
               {lesson.dialogue.lines.map((line, i) => (
                 <div key={i} className={`rounded-xl border p-4 flex items-start justify-between gap-3 ${theme.subCardBg}`}>
                   <div className="space-y-1">
-                    <span className={`text-[11px] font-bold uppercase tracking-wider ${theme.accentText}`}>
+                    <span className={`text-xs font-bold uppercase tracking-wider ${theme.accentText}`}>
                       {line.speaker}
                     </span>
                     <div className={`font-cyrillic text-base font-semibold ${theme.heading}`}>
@@ -859,7 +859,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
                         <Volume2 className="h-3 w-3" />
                       </button>
                     </div>
-                    <div className={`text-[11px] ${theme.muted}`}>{sp.tip}</div>
+                    <div className={`text-xs ${theme.muted}`}>{sp.tip}</div>
                   </div>
                 ))}
               </div>
@@ -874,7 +874,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
                   9. Writing Assignment (Teacher Reviewed)
                 </h3>
                 <p className={`text-xs font-semibold ${theme.text}`}>{lesson.writingExercise.prompt}</p>
-                <p className={`text-[11px] ${theme.muted}`}>{lesson.writingExercise.guidance}</p>
+                <p className={`text-xs ${theme.muted}`}>{lesson.writingExercise.guidance}</p>
                 <textarea
                   rows={4}
                   value={writingText}
@@ -980,7 +980,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
                 return (
                   <div key={ex.id} className={`rounded-xl border p-4 space-y-3 ${theme.subCardBg}`}>
                     <div className="flex items-center justify-between gap-2">
-                      <span className={`text-[11px] font-bold uppercase tracking-wider ${theme.accentText}`}>
+                      <span className={`text-xs font-bold uppercase tracking-wider ${theme.accentText}`}>
                         Exercise {idx + 1} · {ex.type}
                       </span>
                     </div>
@@ -1179,8 +1179,8 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
                       className={`w-full rounded-xl border p-3 text-left space-y-1 transition-colors cursor-pointer hover:border-amber-500 ${theme.subCardBg}`}
                     >
                       <div className={`text-xs font-bold leading-snug ${theme.heading}`}>{vid.title}</div>
-                      <div className={`text-[11px] ${theme.muted}`}>{vid.channelName}</div>
-                      <div className={`text-[11px] font-semibold ${theme.accentText}`}>
+                      <div className={`text-xs ${theme.muted}`}>{vid.channelName}</div>
+                      <div className={`text-xs font-semibold ${theme.accentText}`}>
                         Open Video Study Card →
                       </div>
                     </button>
@@ -1199,7 +1199,7 @@ export const LessonReaderView: React.FC<LessonReaderViewProps> = ({
                 Click any Cyrillic word inside Example Sentences, Dialogues, or Reading Passages to
                 pronounce it aloud and view its meaning.
               </p>
-              <div className={`text-[11px] font-semibold ${theme.muted}`}>
+              <div className={`text-xs font-semibold ${theme.muted}`}>
                 <BookOpen className="inline h-3 w-3 mr-1" />
                 Saved Vocab: {progress.savedVocabIds.length} cards
               </div>

@@ -55,7 +55,7 @@ export const GrammarLabView: React.FC<GrammarLabViewProps> = ({ theme }) => {
                   active ? theme.primaryBtn : theme.cardBg
                 }`}
               >
-                <div className={`text-[11px] font-bold uppercase ${active ? 'text-amber-300' : theme.accentText}`}>
+                <div className={`text-xs font-bold uppercase ${active ? 'text-amber-300' : theme.accentText}`}>
                   Level {g.levelId.toUpperCase()}
                 </div>
                 <div className="font-cinzel text-sm font-bold leading-snug">{g.title}</div>

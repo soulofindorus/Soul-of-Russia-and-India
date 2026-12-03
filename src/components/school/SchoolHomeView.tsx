@@ -66,13 +66,13 @@ export const SchoolHomeView: React.FC<SchoolHomeViewProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-7 p-4 xs:p-6 sm:p-10 lg:p-12 flex flex-col justify-between space-y-5 sm:space-y-6">
             <div className="space-y-3 sm:space-y-4">
-              <div className="inline-flex items-center gap-2 rounded-md border border-amber-400/30 bg-amber-400/10 px-2.5 sm:px-3 py-1 text-[10px] sm:text-[11px] font-semibold uppercase tracking-widest text-amber-200">
+              <div className="inline-flex items-center gap-2 rounded-md border border-amber-400/30 bg-amber-400/10 px-2.5 sm:px-3 py-1 text-xs font-semibold uppercase tracking-widest text-amber-200">
                 <GraduationCap className="h-3.5 w-3.5 shrink-0" />
                 <span>Soul of Russia and India · Academic Portal</span>
               </div>
 
               <div className="space-y-2">
-                <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-amber-300/90">
+                <p className="text-xs font-bold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-amber-300/90">
                   SCHOOL OF FOREIGN LANGUAGES
                 </p>
                 <h1 className="font-cinzel text-2xl xs:text-3xl sm:text-4xl lg:text-[42px] font-bold leading-tight text-white">
@@ -141,13 +141,15 @@ export const SchoolHomeView: React.FC<SchoolHomeViewProps> = ({
 
           <div className="lg:col-span-5 relative min-h-[260px] lg:min-h-full">
             <img
+              loading="lazy"
+              decoding="async"
               src={moscowCampusImg}
               alt="Historic Russian Kremlin architecture along the river representing classical Russian heritage"
               className="h-full w-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0c1b33] via-[#0c1b33]/35 to-transparent lg:bg-gradient-to-r lg:from-[#0c1b33] lg:via-[#0c1b33]/20 lg:to-transparent" />
             <div className="absolute bottom-4 left-4 right-4 rounded-xl border border-white/15 bg-[#0c1b33]/85 p-3.5 backdrop-blur-sm">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-amber-300">
+              <div className="text-xs font-semibold uppercase tracking-wider text-amber-300">
                 First Stop for New Learners
               </div>
               <div className="mt-1 flex items-center justify-between gap-3">
@@ -172,7 +174,7 @@ export const SchoolHomeView: React.FC<SchoolHomeViewProps> = ({
         <section className={`rounded-xl border p-4 sm:p-5 ${theme.cardBg}`}>
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
-              <div className={`text-[11px] font-bold uppercase tracking-wider ${theme.accentText}`}>
+              <div className={`text-xs font-bold uppercase tracking-wider ${theme.accentText}`}>
                 Academic Bulletin · {announcements[0].levelId || 'School Notice'}
               </div>
               <h2 className={`text-sm sm:text-base font-bold ${theme.heading}`}>
@@ -241,6 +243,8 @@ export const SchoolHomeView: React.FC<SchoolHomeViewProps> = ({
           <div className={`overflow-hidden rounded-2xl border ${theme.cardBg}`}>
             <div className="h-44 overflow-hidden">
               <img
+                loading="lazy"
+                decoding="async"
                 src={spbHallImg}
                 alt="Historic Russian cathedral and fortress architectural ensemble"
                 className="h-full w-full object-cover"
@@ -271,6 +275,8 @@ export const SchoolHomeView: React.FC<SchoolHomeViewProps> = ({
           <div className={`overflow-hidden rounded-2xl border ${theme.cardBg}`}>
             <div className="h-40 overflow-hidden">
               <img
+                loading="lazy"
+                decoding="async"
                 src={lifeStudyImg}
                 alt="Traditional Russian hospitality welcome with karavai bread and samovar"
                 className="h-full w-full object-cover"
@@ -332,7 +338,7 @@ export const SchoolHomeView: React.FC<SchoolHomeViewProps> = ({
                   <span className={`rounded-md border px-2.5 py-0.5 text-xs font-bold tabular-nums ${theme.accentBgSoft}`}>
                     {lvl.code}
                   </span>
-                  <span className={`text-[11px] font-medium ${theme.muted}`}>
+                  <span className={`text-xs font-medium ${theme.muted}`}>
                     {lvl.estimatedHours}
                   </span>
                 </div>
@@ -341,7 +347,7 @@ export const SchoolHomeView: React.FC<SchoolHomeViewProps> = ({
                   <p className={`font-cyrillic text-xs mt-0.5 ${theme.muted}`}>{lvl.titleRu}</p>
                 </div>
                 <p className={`text-xs leading-relaxed ${theme.text}`}>{lvl.description}</p>
-                <div className={`text-[11px] font-medium pt-1 ${theme.muted}`}>
+                <div className={`text-xs font-medium pt-1 ${theme.muted}`}>
                   TRKI Ref: {lvl.trkiEquivalent}
                 </div>
               </div>
@@ -386,7 +392,7 @@ export const SchoolHomeView: React.FC<SchoolHomeViewProps> = ({
             <div key={item.title} className={`rounded-xl border p-4 space-y-2 ${theme.subCardBg}`}>
               <CheckCircle2 className={`h-4 w-4 ${theme.accentText}`} />
               <h3 className={`text-sm font-bold ${theme.heading}`}>{item.title}</h3>
-              <p className={`font-cyrillic text-[11px] ${theme.muted}`}>{item.titleRu}</p>
+              <p className={`font-cyrillic text-xs ${theme.muted}`}>{item.titleRu}</p>
               <p className={`text-xs leading-relaxed ${theme.text}`}>{item.desc}</p>
             </div>
           ))}
@@ -400,13 +406,15 @@ export const SchoolHomeView: React.FC<SchoolHomeViewProps> = ({
           <div className="flex flex-col sm:flex-row items-start gap-5">
             <div className="h-24 w-24 sm:h-28 sm:w-28 shrink-0 overflow-hidden rounded-2xl border border-amber-500/40 shadow-md">
               <img
+                loading="lazy"
+                decoding="async"
                 src={sarikaImg}
                 alt="Sarika Kumari — Head of Project and Russian Language Teacher"
                 className="h-full w-full object-cover"
               />
             </div>
             <div className="space-y-2">
-              <span className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${theme.accentBgSoft}`}>
+              <span className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider ${theme.accentBgSoft}`}>
                 <GraduationCap className="h-3.5 w-3.5" />
                 Faculty Lead & Russian Instructor
               </span>
@@ -460,7 +468,7 @@ export const SchoolHomeView: React.FC<SchoolHomeViewProps> = ({
         {/* Genuine Verified Recognition (NO invented testimonials) */}
         <div className={`lg:col-span-5 rounded-2xl border p-6 sm:p-8 flex flex-col justify-between space-y-4 ${theme.cardBg}`}>
           <div className="space-y-3">
-            <span className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider ${theme.accentBgSoft}`}>
+            <span className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider ${theme.accentBgSoft}`}>
               <Award className="h-3.5 w-3.5" />
               Verified Institutional Recognition
             </span>
@@ -485,7 +493,7 @@ export const SchoolHomeView: React.FC<SchoolHomeViewProps> = ({
               <span>Watch Award Ceremony</span>
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
-            <span className={`text-[11px] ${theme.muted}`}>
+            <span className={`text-xs ${theme.muted}`}>
               Source: Official Portal Record
             </span>
           </div>
@@ -523,10 +531,10 @@ export const SchoolHomeView: React.FC<SchoolHomeViewProps> = ({
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className={`rounded-md border px-2 py-0.5 text-[11px] font-bold uppercase ${theme.accentBgSoft}`}>
+                  <span className={`rounded-md border px-2 py-0.5 text-xs font-bold uppercase ${theme.accentBgSoft}`}>
                     {lesson.levelId.toUpperCase()}
                   </span>
-                  <span className={`text-[11px] tabular-nums ${theme.muted}`}>
+                  <span className={`text-xs tabular-nums ${theme.muted}`}>
                     ~{lesson.estimatedMinutes} min
                   </span>
                 </div>

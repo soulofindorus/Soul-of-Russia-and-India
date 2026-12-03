@@ -213,7 +213,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
           )}
           <button
             onClick={onClose}
-            className="rounded bg-slate-800 px-2 py-1 text-[11px] text-slate-400 hover:text-white"
+            className="rounded bg-slate-800 px-2 py-1 text-xs text-slate-400 hover:text-white"
           >
             ESC
           </button>
@@ -247,7 +247,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
               {/* Matched Archaeology */}
               {matchedArchaeology.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
                     <Landmark className="h-3.5 w-3.5" /> Archaeological Sites & Civilizations ({matchedArchaeology.length})
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -261,6 +261,8 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                         className="flex items-center gap-3 rounded-xl border border-amber-500/30 bg-slate-900/80 p-2.5 text-left hover:border-amber-400 hover:bg-slate-900 transition-colors"
                       >
                         <img
+                          loading="lazy"
+                          decoding="async"
                           src={site.imageUrl}
                           alt={site.name}
                           className="h-10 w-10 rounded-lg object-cover"
@@ -269,7 +271,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                           <div className="text-xs font-bold text-white truncate">
                             {currentLang === 'ru' ? site.nameRu : currentLang === 'hi' ? site.nameHi : site.name}
                           </div>
-                          <div className="text-[10px] text-amber-300/80">
+                          <div className="text-xs text-amber-300/80">
                             {site.country === 'India' ? '🇮🇳 India' : '🇷🇺 Russia'} • {site.civilization}
                           </div>
                         </div>
@@ -283,7 +285,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
               {/* Matched Regions */}
               {matchedRegions.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
                     <MapPin className="h-3.5 w-3.5" /> Regions & Archaeological Sites ({matchedRegions.length})
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -297,6 +299,8 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                         className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-2.5 text-left hover:border-amber-500/40 hover:bg-slate-900 transition-colors"
                       >
                         <img
+                          loading="lazy"
+                          decoding="async"
                           src={
                             resolveCachedMediaUrl(region.image) ||
                             (region.country === 'Russia'
@@ -316,7 +320,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                         />
                         <div className="flex-1 min-w-0">
                           <div className="text-xs font-bold text-white truncate">{region.name}</div>
-                          <div className="text-[10px] text-amber-300/80">{region.country}</div>
+                          <div className="text-xs text-amber-300/80">{region.country}</div>
                         </div>
                         <ArrowRight className="h-4 w-4 text-slate-500" />
                       </button>
@@ -328,7 +332,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
               {/* Matched Videos */}
               {matchedVideos.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
                     <Film className="h-3.5 w-3.5" /> Videos & Soul Story Episodes ({matchedVideos.length})
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -342,13 +346,15 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                         className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-2.5 text-left hover:border-amber-500/40 hover:bg-slate-900 transition-colors"
                       >
                         <img
+                          loading="lazy"
+                          decoding="async"
                           src={vid.thumbnail}
                           alt={vid.title}
                           className="h-10 w-10 rounded-lg object-cover"
                         />
                         <div className="flex-1 min-w-0">
                           <div className="text-xs font-bold text-white truncate">{vid.title}</div>
-                          <div className="text-[10px] text-slate-400">{vid.country}</div>
+                          <div className="text-xs text-slate-400">{vid.country}</div>
                         </div>
                         <ArrowRight className="h-4 w-4 text-slate-500" />
                       </button>
@@ -360,7 +366,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
               {/* Matched Authors */}
               {matchedAuthors.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
                     <Feather className="h-3.5 w-3.5" /> Classical Authors & Literature ({matchedAuthors.length})
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -374,13 +380,15 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                         className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-2.5 text-left hover:border-amber-500/40 hover:bg-slate-900 transition-colors"
                       >
                         <img
+                          loading="lazy"
+                          decoding="async"
                           src={author.portrait}
                           alt={author.name}
                           className="h-10 w-10 rounded-lg object-cover"
                         />
                         <div className="flex-1 min-w-0">
                           <div className="text-xs font-bold text-white truncate">{author.name}</div>
-                          <div className="text-[10px] text-amber-300/80">{author.years}</div>
+                          <div className="text-xs text-amber-300/80">{author.years}</div>
                         </div>
                         <ArrowRight className="h-4 w-4 text-slate-500" />
                       </button>
@@ -392,7 +400,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
               {/* Matched Victory Chronicles */}
               {matchedVictory.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-red-400 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-red-400 flex items-center gap-1.5">
                     <Flame className="h-3.5 w-3.5 text-red-500" /> Память победы • Heroic Chronicles ({matchedVictory.length})
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -410,7 +418,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="text-xs font-bold text-white truncate">{v.heroName}</div>
-                          <div className="text-[10px] text-amber-300/80 truncate">{v.warName} • {v.dates}</div>
+                          <div className="text-xs text-amber-300/80 truncate">{v.warName} • {v.dates}</div>
                         </div>
                         <ArrowRight className="h-4 w-4 text-slate-500 shrink-0" />
                       </button>
@@ -422,7 +430,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
               {/* Matched Articles */}
               {matchedArticles.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
                     <Newspaper className="h-3.5 w-3.5" /> Articles & Blogs ({matchedArticles.length})
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -436,13 +444,15 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                         className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-2.5 text-left hover:border-amber-500/40 hover:bg-slate-900 transition-colors"
                       >
                         <img
+                          loading="lazy"
+                          decoding="async"
                           src={art.image}
                           alt={art.title}
                           className="h-10 w-10 rounded-lg object-cover shrink-0"
                         />
                         <div className="flex-1 min-w-0">
                           <div className="text-xs font-bold text-white truncate">{art.title}</div>
-                          <div className="text-[10px] text-slate-400">{art.author} • {art.category}</div>
+                          <div className="text-xs text-slate-400">{art.author} • {art.category}</div>
                         </div>
                         <ArrowRight className="h-4 w-4 text-slate-500 shrink-0" />
                       </button>
@@ -454,7 +464,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
               {/* Matched Opportunities */}
               {matchedOpportunities.length > 0 && (
                 <div className="space-y-2">
-                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
                     <GraduationCap className="h-3.5 w-3.5" /> Opportunities & Scholarships ({matchedOpportunities.length})
                   </h4>
                   <div className="grid grid-cols-1 gap-2">
@@ -469,7 +479,7 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
                       >
                         <div>
                           <div className="text-xs font-bold text-white">{opp.title}</div>
-                          <div className="text-[10px] text-slate-400">
+                          <div className="text-xs text-slate-400">
                             {opp.category} • {opp.country} • {opp.funding}
                           </div>
                         </div>

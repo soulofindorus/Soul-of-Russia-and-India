@@ -108,7 +108,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
             <Globe className="h-3.5 w-3.5" />
             <span>Select Interface Language</span>
           </span>
-          <span className="text-[10px] text-slate-500">Auto-persisted</span>
+          <span className="text-xs text-slate-500">Auto-persisted</span>
         </div>
 
         <div className="grid grid-cols-3 gap-2">
@@ -130,7 +130,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
                 <span className="text-xs font-bold font-serif-culture">
                   {lang.nativeLabel}
                 </span>
-                <span className="text-[10px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   {lang.englishLabel}
                 </span>
                 {isSelected && (
@@ -168,7 +168,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
         <span className="hidden sm:inline font-serif-culture font-bold text-slate-900 whitespace-nowrap">
           {currentOption.nativeLabel}
         </span>
-        <span className="inline sm:hidden font-serif-culture font-bold text-slate-900 whitespace-nowrap text-[11px]">
+        <span className="inline sm:hidden font-serif-culture font-bold text-slate-900 whitespace-nowrap text-xs">
           {currentOption.shortLabel}
         </span>
         <ChevronDown
@@ -194,7 +194,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
                 <Globe className="h-4 w-4 text-amber-600" />
                 <span>Language & Script</span>
               </div>
-              <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold text-amber-800 border border-amber-300">
+              <span className="rounded bg-amber-100 px-1.5 py-0.5 text-xs font-bold text-amber-800 border border-amber-300">
                 Persistent
               </span>
             </div>
@@ -222,11 +222,11 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
                           <span className="font-serif-culture text-sm font-bold text-slate-900 group-hover:text-amber-800">
                             {lang.nativeLabel}
                           </span>
-                          <span className="text-[10px] text-slate-500">
+                          <span className="text-xs text-slate-500">
                             ({lang.englishLabel})
                           </span>
                         </div>
-                        <div className="text-[10px] text-slate-500 flex items-center gap-1.5">
+                        <div className="text-xs text-slate-500 flex items-center gap-1.5">
                           <span>{lang.script}</span>
                           <span>•</span>
                           <span className="text-amber-700">{lang.region}</span>
@@ -245,7 +245,7 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
             </div>
 
             {/* Footer with Cultural Motto */}
-            <div className="mt-3 border-t border-slate-200 pt-2 px-1 text-[10px] text-slate-500 flex items-center justify-between">
+            <div className="mt-3 border-t border-slate-200 pt-2 px-1 text-xs text-slate-500 flex items-center justify-between">
               <span className="flex items-center gap-1 text-amber-700">
                 <Sparkles className="h-3 w-3 text-amber-500" />
                 <span>Trilingual Civilization Portal</span>

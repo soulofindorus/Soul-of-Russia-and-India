@@ -748,7 +748,7 @@ export const VocabularyQuiz: React.FC<VocabularyQuizProps> = ({ currentLang }) =
       <div className="rounded-3xl border border-amber-500/25 bg-[#0c1424] p-5 sm:p-8 shadow-2xl space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-5">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-300">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-500/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-amber-300">
               <Sparkles className="h-3.5 w-3.5" />
               <span>Interactive Trilingual Arena</span>
             </div>
@@ -789,33 +789,33 @@ export const VocabularyQuiz: React.FC<VocabularyQuizProps> = ({ currentLang }) =
         {/* Metrics & Mastery Progress Bar */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-400">
               <Trophy className="h-3.5 w-3.5 text-amber-400" />
               <span>{labels.score}</span>
             </div>
             <div className="mt-1 text-xl sm:text-2xl font-extrabold text-amber-300">
               {sessionScore}
             </div>
-            <div className="text-[10px] text-slate-500">
+            <div className="text-xs text-slate-500">
               {labels.allTime}: {progress.totalScore}
             </div>
           </div>
 
           <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-400">
               <Flame className="h-3.5 w-3.5 text-orange-400" />
               <span>{labels.streak}</span>
             </div>
             <div className="mt-1 text-xl sm:text-2xl font-extrabold text-orange-300">
               {sessionStreak}×
             </div>
-            <div className="text-[10px] text-slate-500">
+            <div className="text-xs text-slate-500">
               Bonus +{Math.min(sessionStreak * 5, 25)} pts
             </div>
           </div>
 
           <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-400">
               <Target className="h-3.5 w-3.5 text-emerald-400" />
               <span>{labels.accuracy}</span>
             </div>
@@ -824,13 +824,13 @@ export const VocabularyQuiz: React.FC<VocabularyQuizProps> = ({ currentLang }) =
                 ? `${Math.round((sessionCorrect / sessionAttempts) * 100)}%`
                 : `${overallAccuracy}%`}
             </div>
-            <div className="text-[10px] text-slate-500">
+            <div className="text-xs text-slate-500">
               Lifetime: {overallAccuracy}% ({progress.totalCorrect}/{progress.totalAttempts})
             </div>
           </div>
 
           <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5">
-            <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-400">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-400">
               <BookOpen className="h-3.5 w-3.5 text-blue-400" />
               <span>{labels.mastery}</span>
             </div>
@@ -987,7 +987,7 @@ export const VocabularyQuiz: React.FC<VocabularyQuizProps> = ({ currentLang }) =
                       <div className="space-y-1">
                         {scriptFocus !== 'hindi' && (
                           <div className="flex items-baseline gap-2">
-                            <span className="text-[11px] font-bold text-blue-400">🇷🇺</span>
+                            <span className="text-xs font-bold text-blue-400">🇷🇺</span>
                             <span className="text-base sm:text-lg font-bold text-white">
                               {item.russian}
                             </span>
@@ -996,7 +996,7 @@ export const VocabularyQuiz: React.FC<VocabularyQuizProps> = ({ currentLang }) =
                         )}
                         {scriptFocus !== 'russian' && (
                           <div className="flex items-baseline gap-2">
-                            <span className="text-[11px] font-bold text-orange-400">🇮🇳</span>
+                            <span className="text-xs font-bold text-orange-400">🇮🇳</span>
                             <span className="font-devanagari text-base sm:text-lg font-bold text-amber-200">
                               {item.hindi}
                             </span>
@@ -1041,7 +1041,7 @@ export const VocabularyQuiz: React.FC<VocabularyQuizProps> = ({ currentLang }) =
                       <div className="font-cinzel text-base sm:text-lg font-bold text-slate-100">
                         {item.english}
                       </div>
-                      <div className="text-[11px] text-slate-500 capitalize">{item.category}</div>
+                      <div className="text-xs text-slate-500 capitalize">{item.category}</div>
                     </div>
                     {isMatched && <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0" />}
                   </button>
@@ -1117,7 +1117,7 @@ export const VocabularyQuiz: React.FC<VocabularyQuizProps> = ({ currentLang }) =
                 <span className="font-bold uppercase tracking-wider text-amber-400">
                   Word {blitzIdx + 1} of {blitzQueue.length}
                 </span>
-                <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] text-slate-300 capitalize">
+                <span className="rounded-full bg-slate-800 px-2.5 py-0.5 text-xs text-slate-300 capitalize">
                   {currentBlitzWord.category}
                 </span>
               </div>

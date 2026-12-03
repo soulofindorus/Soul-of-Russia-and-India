@@ -211,7 +211,7 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
       }).addTo(activeMap);
 
       marker.bindTooltip(
-        `<div class="text-[11px] font-bold text-slate-900">${displayName}${
+        `<div class="text-xs font-bold text-slate-900">${displayName}${
           region.capital ? ` · ${currentLang === 'ru' ? region.capitalRu || region.capital : currentLang === 'hi' ? region.capitalHi || region.capital : region.capital}` : ''
         }</div>`,
         { direction: 'top', offset: [0, -8] }
@@ -220,13 +220,13 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
       const popupHtml = `
         <div style="width: 220px;" class="text-left font-sans">
           <div class="h-24 w-full overflow-hidden rounded-md mb-2 border border-slate-700 bg-slate-900">
-            <img src="${imgSrc}" referrerpolicy="no-referrer" onerror="this.src='${fallbackImg}'" alt="${displayName}" class="h-full w-full object-cover" />
+            <img loading="lazy" decoding="async" src="${imgSrc}" referrerpolicy="no-referrer" onerror="this.src='${fallbackImg}'" alt="${displayName}" class="h-full w-full object-cover" />
           </div>
           <div class="font-bold text-xs text-amber-300 mb-0.5">${displayName}</div>
-          <div class="text-[10px] text-slate-300 line-clamp-2 leading-relaxed mb-2">${displayDesc}</div>
+          <div class="text-xs text-slate-300 line-clamp-2 leading-relaxed mb-2">${displayDesc}</div>
           <button
             id="interactive-popup-btn-${region.id}"
-            class="w-full rounded bg-amber-500 hover:bg-amber-400 text-slate-950 px-2 py-1.5 text-[10px] font-extrabold uppercase tracking-wide transition-colors flex items-center justify-center gap-1 cursor-pointer"
+            class="w-full rounded bg-amber-500 hover:bg-amber-400 text-slate-950 px-2 py-1.5 text-xs font-extrabold uppercase tracking-wide transition-colors flex items-center justify-center gap-1 cursor-pointer"
           >
             <span>${currentLang === 'ru' ? 'Открыть досье' : currentLang === 'hi' ? 'विवरण देखें' : 'Explore Heritage'}</span>
             <span>&rarr;</span>
@@ -272,7 +272,7 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
                 ? `भारतीय गणराज्य · ${regions.length} राज्य और केंद्र शासित प्रदेश`
                 : `REPUBLIC OF INDIA · ${regions.length} STATES & UNION TERRITORIES`}
             </span>
-            <span className="text-[11px] text-slate-400">
+            <span className="text-xs text-slate-400">
               {currentLang === 'ru'
                 ? 'Нажмите на любую точку карты, чтобы открыть достопримечательности, факты и медиа'
                 : currentLang === 'hi'
@@ -387,9 +387,9 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
                         <h4 className="font-cinzel text-sm font-bold text-amber-300">
                           {getLocalizedName(target)}
                         </h4>
-                        <p className="text-[10px] text-slate-400">{getLocalizedSubtitle(target)}</p>
+                        <p className="text-xs text-slate-400">{getLocalizedSubtitle(target)}</p>
                       </div>
-                      <span className="text-[10px] font-bold text-amber-300 shrink-0">
+                      <span className="text-xs font-bold text-amber-300 shrink-0">
                         {target.regionType || target.country}
                       </span>
                     </div>

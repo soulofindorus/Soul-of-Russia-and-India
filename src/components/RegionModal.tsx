@@ -195,7 +195,7 @@ export const RegionModal: React.FC<RegionModalProps> = ({
                 <button
                   key={lng}
                   onClick={() => setViewLang(lng)}
-                  className={`whitespace-nowrap shrink-0 rounded-md px-2.5 py-1 text-[11px] font-bold uppercase transition-colors cursor-pointer ${
+                  className={`whitespace-nowrap shrink-0 rounded-md px-2.5 py-1 text-xs font-bold uppercase transition-colors cursor-pointer ${
                     viewLang === lng
                       ? 'bg-amber-500 text-slate-950'
                       : 'text-slate-300 hover:text-white'
@@ -647,6 +647,8 @@ export const RegionModal: React.FC<RegionModalProps> = ({
                 <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
                   {formData.image && (
                     <img
+                      loading="lazy"
+                      decoding="async"
                       src={resolveCachedMediaUrl(formData.image) || fallbackImg}
                       referrerPolicy="no-referrer"
                       onError={(e) => {
@@ -679,7 +681,7 @@ export const RegionModal: React.FC<RegionModalProps> = ({
                       />
                     </label>
                     {uploadError && (
-                      <p className="text-[11px] text-red-400">{uploadError}</p>
+                      <p className="text-xs text-red-400">{uploadError}</p>
                     )}
                   </div>
                 </div>
@@ -723,6 +725,8 @@ export const RegionModal: React.FC<RegionModalProps> = ({
                       {formData.galleryImages.map((imgUrl, idx) => (
                         <div key={idx} className="group relative h-16 w-24 rounded-lg overflow-hidden border border-slate-700">
                           <img
+                            loading="lazy"
+                            decoding="async"
                             src={resolveCachedMediaUrl(imgUrl)}
                             referrerPolicy="no-referrer"
                             onError={(e) => {
@@ -740,7 +744,7 @@ export const RegionModal: React.FC<RegionModalProps> = ({
                               }))
                             }
                             title="Use as Main Homepage & Map Thumbnail"
-                            className="absolute bottom-0.5 left-0.5 rounded bg-amber-500/95 hover:bg-amber-400 px-1.5 py-0.5 text-[9px] font-bold text-slate-950 shadow cursor-pointer"
+                            className="absolute bottom-0.5 left-0.5 rounded bg-amber-500/95 hover:bg-amber-400 px-1.5 py-0.5 text-xs font-bold text-slate-950 shadow cursor-pointer"
                           >
                             Set Cover
                           </button>
@@ -764,7 +768,7 @@ export const RegionModal: React.FC<RegionModalProps> = ({
               </div>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-800">
-                <span className="text-[11px] text-slate-400">
+                <span className="text-xs text-slate-400">
                   {canPublishToPublicCloud()
                     ? '✓ Public Cloud connected: saved photo & edits go live for everyone in any browser.'
                     : 'Saved locally until you connect Google in Admin Access to publish live for everyone.'}
@@ -793,6 +797,8 @@ export const RegionModal: React.FC<RegionModalProps> = ({
           <>
             <div className="relative h-60 sm:h-72 w-full overflow-hidden">
               <img
+                loading="lazy"
+                decoding="async"
                 src={resolveCachedMediaUrl(region.image) || fallbackImg}
                 referrerPolicy="no-referrer"
                 onError={(e) => {
@@ -804,7 +810,7 @@ export const RegionModal: React.FC<RegionModalProps> = ({
               <div className="absolute inset-0 bg-gradient-to-t from-[#0c1424] via-[#0c1424]/45 to-transparent" />
 
               <div className="absolute bottom-4 left-5 right-5 sm:left-6 sm:right-6">
-                <div className="text-[11px] font-semibold tracking-wider uppercase text-amber-300 mb-1">
+                <div className="text-xs font-semibold tracking-wider uppercase text-amber-300 mb-1">
                   {region.country === 'Russia' ? 'Russian Federation' : 'Republic of India'}
                   {region.regionType ? ` · ${region.regionType}` : ''}
                   {region.federalDistrictOrZone ? ` · ${region.federalDistrictOrZone}` : ''}
@@ -961,6 +967,8 @@ export const RegionModal: React.FC<RegionModalProps> = ({
                     {allPhotos.map((src, i) => (
                       <div key={i} className="aspect-video overflow-hidden rounded-lg border border-slate-800 bg-slate-950">
                         <img
+                          loading="lazy"
+                          decoding="async"
                           src={resolveCachedMediaUrl(src) || fallbackImg}
                           referrerPolicy="no-referrer"
                           onError={(e) => {

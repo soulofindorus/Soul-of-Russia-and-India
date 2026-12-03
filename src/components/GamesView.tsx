@@ -253,7 +253,7 @@ export const GamesView: React.FC<GamesViewProps> = ({ currentLang }) => {
                     {isMatched ? (
                       <CheckCircle className="h-4 w-4 text-emerald-400" />
                     ) : (
-                      <span className="text-[10px] text-slate-500 uppercase">{p.category}</span>
+                      <span className="text-xs text-slate-500 uppercase">{p.category}</span>
                     )}
                   </button>
                 );
@@ -404,6 +404,8 @@ export const GamesView: React.FC<GamesViewProps> = ({ currentLang }) => {
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-950">
                     <img
+                      loading="lazy"
+                      decoding="async"
                       src={item.image}
                       alt={item.name}
                       className="h-full w-full object-cover"
@@ -445,7 +447,7 @@ export const GamesView: React.FC<GamesViewProps> = ({ currentLang }) => {
                             </span>
                           )}
                         </div>
-                        <p className="text-[11px] text-slate-400">{item.funFact}</p>
+                        <p className="text-xs text-slate-400">{item.funFact}</p>
                       </div>
                     )}
                   </div>
@@ -480,7 +482,7 @@ export const GamesView: React.FC<GamesViewProps> = ({ currentLang }) => {
                   className="rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden space-y-4"
                 >
                   <div className="relative aspect-video w-full">
-                    <img src={item.image} alt="Region clue" className="h-full w-full object-cover" />
+                    <img loading="lazy" decoding="async" src={item.image} alt="Region clue" className="h-full w-full object-cover" />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent" />
                   </div>
 

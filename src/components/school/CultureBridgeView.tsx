@@ -43,7 +43,7 @@ export const CultureBridgeView: React.FC<CultureBridgeViewProps> = ({ theme }) =
                   active ? theme.primaryBtn : theme.cardBg
                 }`}
               >
-                <div className={`text-[11px] font-bold uppercase ${active ? 'text-amber-300' : theme.accentText}`}>
+                <div className={`text-xs font-bold uppercase ${active ? 'text-amber-300' : theme.accentText}`}>
                   {c.category}
                 </div>
                 <div className="font-cinzel text-sm font-bold leading-snug">{c.title}</div>
@@ -87,7 +87,7 @@ export const CultureBridgeView: React.FC<CultureBridgeViewProps> = ({ theme }) =
           </div>
 
           <div className={`rounded-xl border p-4 space-y-1 text-xs sm:text-sm ${theme.accentBgSoft}`}>
-            <div className="font-bold uppercase tracking-wider text-[11px]">
+            <div className="font-bold uppercase tracking-wider text-xs">
               Crucial Nuance to Remember
             </div>
             <p className="leading-relaxed">{lesson.keyDifferences}</p>

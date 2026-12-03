@@ -175,17 +175,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                   e.currentTarget.style.display = 'none';
                 }}
               />
-              <span className="absolute inset-0 flex items-center justify-center font-bold text-amber-700 opacity-0 group-hover:opacity-100 transition-opacity bg-white/70 text-[10px] sm:text-xs">
+              <span className="absolute inset-0 flex items-center justify-center font-bold text-amber-700 opacity-0 group-hover:opacity-100 transition-opacity bg-white/70 text-xs">
                 SRI
               </span>
             </div>
 
             <div className="flex flex-col min-w-0">
-              <div className="font-cinzel text-[11px] xs:text-xs sm:text-sm md:text-base lg:text-[17px] font-bold tracking-tight xs:tracking-normal sm:tracking-wider text-slate-900 group-hover:text-amber-700 transition-colors truncate whitespace-nowrap leading-tight">
+              <div className="font-cinzel text-xs sm:text-sm md:text-base lg:text-[17px] font-bold tracking-tight xs:tracking-normal sm:tracking-wider text-slate-900 group-hover:text-amber-700 transition-colors truncate whitespace-nowrap leading-tight">
                 SOUL OF RUSSIA & INDIA
               </div>
               {/* Single-line bilingual subtitle (strict whitespace-nowrap, visible on xl+ displays) */}
-              <div className="hidden xl:flex items-center gap-1.5 text-[10px] xl:text-[11px] text-amber-800/90 font-serif-culture font-semibold whitespace-nowrap leading-tight mt-0.5">
+              <div className="hidden xl:flex items-center gap-1.5 text-xs xl:text-xs text-amber-800/90 font-serif-culture font-semibold whitespace-nowrap leading-tight mt-0.5">
                 <span className="text-blue-900 font-bold whitespace-nowrap">Душа России и Индии</span>
                 <span className="text-amber-600 font-bold">•</span>
                 <span className="font-devanagari text-orange-800 font-bold whitespace-nowrap">भारत और रूस की आत्मा</span>
@@ -253,7 +253,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               {/* Floating Dropdown Card showing All Subsections */}
               {moreDropdownOpen && (
                 <div className="absolute right-0 top-full mt-1.5 w-80 rounded-2xl border border-amber-500/30 bg-white/95 p-2.5 shadow-2xl backdrop-blur-xl z-50 animate-in fade-in slide-in-from-top-2 duration-150 space-y-1 text-slate-800">
-                  <div className="px-3 py-1.5 border-b border-amber-500/20 text-[10px] uppercase font-bold tracking-wider text-amber-800 flex items-center justify-between">
+                  <div className="px-3 py-1.5 border-b border-amber-500/20 text-xs uppercase font-bold tracking-wider text-amber-800 flex items-center justify-between">
                     <span>Cultural Subsections</span>
                     <span className="text-amber-600 text-xs font-semibold">Portals ✦</span>
                   </div>
@@ -272,7 +272,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </div>
                     <div className="min-w-0">
                       <div className="text-xs font-bold leading-snug">{t.nav.opportunities}</div>
-                      <div className="text-[10px] text-slate-500 leading-snug mt-0.5">
+                      <div className="text-xs text-slate-500 leading-snug mt-0.5">
                         {currentLang === 'ru' ? 'Гранты, стипендии и стажировки' : currentLang === 'hi' ? 'छात्रवृत्तियां और अवसर' : 'Scholarships, Fellowships & Exchanges'}
                       </div>
                     </div>
@@ -296,7 +296,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         </div>
                         <div className="min-w-0">
                           <div className="text-xs font-bold leading-snug">{item.label}</div>
-                          <div className="text-[10px] text-slate-500 leading-snug mt-0.5">
+                          <div className="text-xs text-slate-500 leading-snug mt-0.5">
                             {item.desc}
                           </div>
                         </div>
@@ -315,7 +315,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {isAdmin && onOpenAdmin && (
             <button
               onClick={onOpenAdmin}
-              className="flex h-9 sm:h-auto items-center justify-center gap-1.5 rounded-full border border-emerald-500/50 bg-emerald-50/90 px-2.5 sm:py-1 text-[11px] font-bold text-emerald-800 shadow-sm hover:bg-emerald-100 transition-colors cursor-pointer shrink-0"
+              className="flex h-9 sm:h-auto items-center justify-center gap-1.5 rounded-full border border-emerald-500/50 bg-emerald-50/90 px-2.5 sm:py-1 text-xs font-bold text-emerald-800 shadow-sm hover:bg-emerald-100 transition-colors cursor-pointer shrink-0"
               title="Admin Session Active - Click to manage"
             >
               <span className="relative flex h-2 w-2">
@@ -335,7 +335,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <Search className="h-3.5 w-3.5 text-amber-600" />
             <span className="hidden md:inline">{t.nav.search}</span>
-            <kbd className="hidden rounded bg-slate-100 border border-slate-200 px-1 py-0.5 text-[10px] text-slate-500 md:inline">⌘K</kbd>
+            <kbd className="hidden rounded bg-slate-100 border border-slate-200 px-1 py-0.5 text-xs text-slate-500 md:inline">⌘K</kbd>
           </button>
 
           {/* Compact Dropdown Language Switcher (Flag + Native/Short Label) */}
@@ -362,9 +362,9 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="border-b border-amber-500/30 bg-white/98 backdrop-blur-xl px-3 sm:px-6 pt-3 pb-6 lg:hidden animate-in fade-in slide-in-from-top-4 duration-200 space-y-4 shadow-2xl max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain">
           {/* Section Category 1: Core Civilizational Portals */}
           <div className="space-y-2">
-            <div className="px-1 text-[11px] font-bold uppercase tracking-wider text-amber-800 flex items-center justify-between">
+            <div className="px-1 text-xs font-bold uppercase tracking-wider text-amber-800 flex items-center justify-between">
               <span>Core Portals & Memorials</span>
-              <span className="text-[10px] text-slate-500 font-normal">Heritage & History</span>
+              <span className="text-xs text-slate-500 font-normal">Heritage & History</span>
             </div>
             <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 gap-2">
               {primaryNavItems.map((item) => {
@@ -402,9 +402,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Section Category 2: Cultural Bridge & Exploration */}
           <div className="space-y-2 border-t border-slate-200 pt-3">
-            <div className="px-1 text-[11px] font-bold uppercase tracking-wider text-amber-800 flex items-center justify-between">
+            <div className="px-1 text-xs font-bold uppercase tracking-wider text-amber-800 flex items-center justify-between">
               <span>Cultural Bridge & Knowledge</span>
-              <span className="text-[10px] text-slate-500 font-normal">Civilizational Connection</span>
+              <span className="text-xs text-slate-500 font-normal">Civilizational Connection</span>
             </div>
             <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 gap-2">
               {secondaryNavItems.map((item) => {
@@ -428,7 +428,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       </div>
                       <div className="text-left min-w-0">
                         <div className="leading-tight font-medium truncate">{item.label}</div>
-                        <div className="text-[10px] text-slate-500 leading-tight mt-0.5 line-clamp-1">
+                        <div className="text-xs text-slate-500 leading-tight mt-0.5 line-clamp-1">
                           {item.desc}
                         </div>
                       </div>
@@ -455,7 +455,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           {/* Footer bar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-2 text-[11px] text-slate-500 font-serif-culture">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-2 text-xs text-slate-500 font-serif-culture">
             <span className="flex items-center gap-1 text-amber-700 font-bold">
               <Globe className="h-3.5 w-3.5" /> {currentLang.toUpperCase()} Mode Active
             </span>
