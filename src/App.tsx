@@ -479,8 +479,11 @@ export default function App() {
             <HeroSection
               currentLang={currentLang}
               regions={allRegions}
+              soulStories={soulStories}
+              opportunities={opportunities}
               onNavigate={handleNavigate}
               onPlayFeaturedVideo={handlePlayFeaturedVideo}
+              onPlayVideo={(episode) => handleOpenVideo(episode)}
               onSelectRegion={handleSelectRegionById}
             />
           )}

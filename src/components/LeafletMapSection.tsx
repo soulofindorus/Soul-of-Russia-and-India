@@ -74,6 +74,8 @@ export const LeafletMapSection: React.FC<LeafletMapSectionProps> = ({
         scrollWheelZoom: false, // Avoid trapping page scroll
         attributionControl: true,
       });
+      // Show only the map data credits, without Leaflet's own prefix and flag
+      map.attributionControl?.setPrefix(false);
     } catch (err) {
       console.warn('Leaflet map initialization guarded:', err);
       return;

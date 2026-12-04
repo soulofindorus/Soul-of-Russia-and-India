@@ -96,6 +96,8 @@ export const InteractiveMap: React.FC<InteractiveMapProps> = ({
         scrollWheelZoom: false,
         attributionControl: true,
       });
+      // Show only the map data credits, without Leaflet's own prefix and flag
+      map.attributionControl?.setPrefix(false);
     } catch (err) {
       console.warn('Leaflet map initialization guarded in InteractiveMap:', err);
       return;
