@@ -54,9 +54,9 @@ export const SEO_PAGES: Record<string, SeoEntry> = {
     },
   },
   articles: {
-    title: { en: 'Articles & Blogs', ru: 'Статьи и блоги', hi: 'लेख और ब्लॉग' },
+    title: { en: 'Articles & News', ru: 'Статьи и новости', hi: 'लेख और समाचार' },
     description: {
-      en: 'Articles on Russia–India culture, language, history and youth exchange.',
+      en: 'Articles and news on Russia–India culture, language, history and youth exchange, in English, Russian and Hindi.',
       ru: 'Статьи о культуре, языке, истории России и Индии и молодёжных обменах.',
       hi: 'रूस–भारत संस्कृति, भाषा, इतिहास और युवा आदान-प्रदान पर लेख।',
     },

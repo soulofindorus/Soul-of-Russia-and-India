@@ -113,6 +113,12 @@ function applySitePalette(map: any) {
   }
 }
 
+/** Zoom at which the whole globe fills `fraction` of the box (globe diameter = 512 * 2^zoom / π px). */
+function fitZoom(container: HTMLElement, fraction = 0.86): number {
+  const size = Math.max(160, Math.min(container.clientWidth, container.clientHeight || container.clientWidth));
+  return Math.log2((fraction * size * Math.PI) / 512);
+}
+
 export async function mountGlobe(container: HTMLElement, options: GlobeOptions): Promise<GlobeHandle> {
   const maplibregl = await loadMapLibre();
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -122,14 +128,19 @@ export async function mountGlobe(container: HTMLElement, options: GlobeOptions):
     container,
     style: STYLE_URL,
     center: [60, 38],
-    zoom: window.innerWidth < 640 ? 1.05 : 1.6,
+    zoom: fitZoom(container),
     attributionControl: { compact: true },
     dragRotate: false,
     pitchWithRotate: false,
     renderWorldCopies: false,
   });
   map.scrollZoom.disable();
-  map.touchZoomRotate.disableRotation();
+  map.touchZoomRotate.disable();
+  map.doubleClickZoom.disable();
+  // Keep the whole globe inside its box when the screen or layout changes size
+  map.on('resize', () => {
+    map.setZoom(fitZoom(container));
+  });
 
   let userBusy = false;
   let destroyed = false;

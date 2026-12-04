@@ -502,3 +502,117 @@ html.reveal-ready .card-3d.is-visible {
     translate: none !important;
   }
 }
+
+/* ==========================================================================
+   Articles: reading typography and frames
+   ========================================================================== */
+
+/* Literata is a font made for long reading on screens (Latin and Cyrillic);
+   Hindi falls back to Noto Serif Devanagari letter by letter. */
+.article-title {
+  font-family: 'Literata', 'Noto Serif Devanagari', Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+.article-reading {
+  font-family: 'Literata', 'Noto Serif Devanagari', Georgia, serif;
+}
+
+.article-prose {
+  font-family: 'Literata', 'Noto Serif Devanagari', Georgia, serif;
+  color: #1f2937;
+  line-height: 1.8;
+  max-width: 70ch;
+}
+
+[lang='hi'] .article-prose,
+.article-prose:lang(hi) {
+  line-height: 1.95;
+}
+
+.article-prose p {
+  margin: 0 0 1.35em;
+}
+
+.article-prose h2 {
+  margin: 2.2em 0 0.7em;
+  font-size: 1.55em;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0f172a;
+  scroll-margin-top: 140px;
+}
+
+.article-prose h2::after {
+  content: '';
+  display: block;
+  width: 56px;
+  height: 3px;
+  margin-top: 0.45em;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #f59e0b, #ea580c);
+}
+
+.article-prose blockquote {
+  position: relative;
+  margin: 2em 0;
+  padding: 1.1em 1.4em 1.1em 1.6em;
+  border-left: 4px solid #f59e0b;
+  border-radius: 0 18px 18px 0;
+  background: linear-gradient(90deg, rgba(254, 243, 199, 0.7), rgba(255, 251, 235, 0.3));
+  font-size: 1.12em;
+  font-style: italic;
+  color: #78350f;
+}
+
+.article-prose ul {
+  margin: 0 0 1.35em;
+  padding-left: 1.3em;
+  list-style: none;
+}
+
+.article-prose li {
+  position: relative;
+  margin: 0.4em 0;
+}
+
+.article-prose li::before {
+  content: '✦';
+  position: absolute;
+  left: -1.3em;
+  color: #d97706;
+  font-size: 0.8em;
+  top: 0.2em;
+}
+
+.article-prose a {
+  color: #b45309;
+  text-decoration: underline;
+  text-decoration-color: rgba(217, 119, 6, 0.4);
+  text-underline-offset: 3px;
+}
+
+.article-prose a:hover {
+  text-decoration-color: #b45309;
+}
+
+.article-prose strong {
+  color: #0f172a;
+  font-weight: 700;
+}
+
+/* Large first letter for English and Russian articles */
+.article-prose p.drop-cap::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: 'Cinzel', 'Literata', serif;
+  font-size: 3.4em;
+  line-height: 0.85;
+  font-weight: 700;
+  color: #b45309;
+  text-shadow: 1px 2px 0 rgba(252, 211, 77, 0.8);
+}
+
+.article-figure figcaption {
+  font-family: 'Literata', 'Noto Serif Devanagari', Georgia, serif;
+}

@@ -3,6 +3,9 @@ import { Language, Region, SoulStoryEpisode, Opportunity } from '../types';
 import { translations } from '../i18n/translations';
 import { HomeGlobe } from './HomeGlobe';
 import { initialArticlesData } from '../data/articlesData';
+import { readSyncCache } from '../utils/persistentStore';
+import { navigateToPath } from '../utils/routes';
+import type { ArticleItem } from '../types';
 import sarikaImg from '../assets/images/regenerated_image_1790026251186.jpg';
 import ritikImg from '../assets/images/regenerated_image_1790028450398.jpg';
 import {
@@ -133,10 +136,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   const indianCount = regions.filter((r) => r.country === 'India').length;
 
   const latestEpisode = soulStories[0];
-  const latestArticle = useMemo(
-    () => [...initialArticlesData].sort((a, b) => (a.date < b.date ? 1 : -1))[0],
-    []
-  );
+  const latestArticle = useMemo(() => {
+    const saved = readSyncCache<ArticleItem[]>('sri_custom_articles');
+    const list = Array.isArray(saved) && saved.length > 0 ? saved : initialArticlesData;
+    return [...list].sort((a, b) => (a.date < b.date ? 1 : -1))[0];
+  }, []);
   const nextOpportunity = useMemo(() => {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
@@ -514,7 +518,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
           {latestArticle && (
             <button
-              onClick={() => onNavigate('articles')}
+              onClick={() => navigateToPath(`/articles/${encodeURIComponent(latestArticle.id)}`)}
               className="card-3d group overflow-hidden rounded-3xl border border-white/90 bg-white/90 text-left shadow-[0_12px_40px_-20px_rgba(15,23,42,0.4)] cursor-pointer"
             >
               <div className="relative aspect-video w-full overflow-hidden bg-slate-200">

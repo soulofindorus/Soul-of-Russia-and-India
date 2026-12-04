@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { navigateToPath } from '../utils/routes';
 import { Search, X, MapPin, Film, BookOpen, GraduationCap, Sparkles, Feather, ArrowRight, Landmark } from 'lucide-react';
 import {
   Region,
@@ -431,14 +432,14 @@ export const GlobalSearchModal: React.FC<GlobalSearchModalProps> = ({
               {matchedArticles.length > 0 && (
                 <div className="space-y-2">
                   <h4 className="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
-                    <Newspaper className="h-3.5 w-3.5" /> Articles & Blogs ({matchedArticles.length})
+                    <Newspaper className="h-3.5 w-3.5" /> Articles & News ({matchedArticles.length})
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {matchedArticles.map((art) => (
                       <button
                         key={art.id}
                         onClick={() => {
-                          onNavigate('articles');
+                          navigateToPath(`/articles/${encodeURIComponent(art.id)}`);
                           onClose();
                         }}
                         className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-900/60 p-2.5 text-left hover:border-amber-500/40 hover:bg-slate-900 transition-colors"

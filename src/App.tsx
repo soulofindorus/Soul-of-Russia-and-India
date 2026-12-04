@@ -510,7 +510,9 @@ export default function App() {
 
           {activeSection === 'victory' && <VictoryView currentLang={currentLang} isAdmin={isAdmin} />}
 
-          {activeSection === 'articles' && <ArticlesView currentLang={currentLang} isAdmin={isAdmin} />}
+          {activeSection === 'articles' && (
+            <ArticlesView currentLang={currentLang} isAdmin={isAdmin} onLanguageChange={handleLanguageChange} />
+          )}
 
           {activeSection === 'language' && <LanguageView currentLang={currentLang} />}
 

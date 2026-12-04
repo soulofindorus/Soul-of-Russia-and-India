@@ -343,6 +343,21 @@ export interface VictoryQuote {
   significanceHi?: string;
 }
 
+export interface ArticleMediaCaption {
+  en?: string;
+  ru?: string;
+  hi?: string;
+}
+
+/** A photo or video placed in an article. Put [[media:ID]] in the text to show it at that spot. */
+export interface ArticleMedia {
+  id: string;
+  type: 'image' | 'video';
+  url: string;
+  caption?: ArticleMediaCaption;
+  credit?: string;
+}
+
 export interface ArticleItem {
   id: string;
   title: string;
@@ -350,8 +365,10 @@ export interface ArticleItem {
   titleHi?: string;
   heading?: string;
   headingRu?: string;
+  headingHi?: string;
   category: string;
   categoryRu?: string;
+  categoryHi?: string;
   author: string;
   date: string;
   readTime: string;
@@ -360,8 +377,11 @@ export interface ArticleItem {
   excerptHi?: string;
   content: string;
   contentRu?: string;
+  contentHi?: string;
   image: string;
   videoUrl?: string;
+  media?: ArticleMedia[];
+  kind?: 'article' | 'news';
   tags: string[];
   isFeatured?: boolean;
 }
