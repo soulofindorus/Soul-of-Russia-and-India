@@ -93,7 +93,7 @@ const CountUp: React.FC<{ to: number; suffix?: string }> = ({ to, suffix = '' })
 
   return (
     <span ref={ref}>
-      {value.toLocaleString('en-IN')}
+      {value.toLocaleString('en-US')}
       {suffix}
     </span>
   );
@@ -278,35 +278,35 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* Trust strip: award and reach */}
         <div data-reveal className="w-full max-w-4xl pt-4">
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-3xl border border-amber-400/40 bg-white/85 p-3 sm:p-4 shadow-[0_10px_40px_-20px_rgba(146,64,14,0.45)] backdrop-blur-md">
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 sm:gap-3 rounded-3xl border border-amber-400/40 bg-white/85 p-3 sm:p-4 shadow-[0_10px_40px_-20px_rgba(146,64,14,0.45)] backdrop-blur-md">
             <button
               onClick={() => onNavigate('achievements')}
-              className="col-span-2 sm:col-span-1 flex items-center gap-3 rounded-2xl bg-gradient-to-br from-amber-100 to-orange-50 px-4 py-3 text-left border border-amber-300/60 hover:border-amber-500 transition-colors cursor-pointer"
+              className="col-span-3 sm:col-span-1 flex items-center justify-center sm:justify-start gap-3 rounded-2xl bg-gradient-to-br from-amber-100 to-orange-50 px-4 py-3 text-left border border-amber-300/60 hover:border-amber-500 transition-colors cursor-pointer"
             >
               <Award className="h-8 w-8 shrink-0 text-amber-600" />
               <span>
                 <span className="block text-xs font-bold uppercase tracking-wider text-amber-800">
                   {L('International award', 'Международная премия', 'अंतरराष्ट्रीय पुरस्कार')}
                 </span>
-                <span className="block font-cinzel text-base font-bold text-gold-shimmer">
+                <span className="block font-cinzel text-base font-bold text-amber-900">
                   {L('Eurasia Prize 2026', 'Премия «Евразия» 2026', 'यूरेशिया पुरस्कार 2026')}
                 </span>
               </span>
             </button>
             <div className="flex flex-col items-center justify-center rounded-2xl px-2 py-2">
-              <span className="font-cinzel text-2xl sm:text-3xl font-bold text-slate-900">
+              <span className="font-cinzel text-xl sm:text-3xl font-bold text-slate-900">
                 <CountUp to={1500} suffix="+" />
               </span>
               <span className="text-xs font-semibold text-slate-600">{L('YouTube subscribers', 'подписчиков YouTube', 'YouTube सब्सक्राइबर')}</span>
             </div>
             <div className="flex flex-col items-center justify-center rounded-2xl px-2 py-2">
-              <span className="font-cinzel text-2xl sm:text-3xl font-bold text-slate-900">
+              <span className="font-cinzel text-xl sm:text-3xl font-bold text-slate-900">
                 <CountUp to={147300} suffix="+" />
               </span>
               <span className="text-xs font-semibold text-slate-600">{L('video views', 'просмотров', 'वीडियो व्यूज़')}</span>
             </div>
             <div className="flex flex-col items-center justify-center rounded-2xl px-2 py-2">
-              <span className="font-cinzel text-2xl sm:text-3xl font-bold text-slate-900">
+              <span className="font-cinzel text-xl sm:text-3xl font-bold text-slate-900">
                 <CountUp to={3} />
               </span>
               <span className="text-xs font-semibold text-slate-600">{L('languages: EN · RU · HI', 'языка: EN · RU · HI', 'भाषाएँ: EN · RU · HI')}</span>
