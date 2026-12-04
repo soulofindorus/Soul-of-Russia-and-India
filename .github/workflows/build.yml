@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,10 +26,12 @@ jobs:
           grep -o '<title>[^<]*</title>' dist/index.html dist/heritage/index.html dist/language/index.html
           grep -c '<loc>' dist/sitemap.xml
           test -f dist/.htaccess
-      - name: Keep the built site for preview
-        uses: actions/upload-artifact@v4
-        with:
-          name: site-dist
-          path: dist
-          include-hidden-files: true
-          retention-days: 7
+      - name: Publish the built site to a preview branch (pull requests only)
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        run: |
+          cd dist
+          git init -q
+          git checkout -q -b preview-build
+          git add -A
+          git -c user.name="ci" -c user.email="ci@users.noreply.github.com" commit -qm "Preview build of ${{ github.event.pull_request.head.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" preview-build
