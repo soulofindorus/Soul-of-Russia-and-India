@@ -89,7 +89,13 @@ export const Navbar: React.FC<NavbarProps> = ({
         item('language', L('Russian School', 'Школа русского языка', 'रूसी विद्यालय'), BookOpen, L('Lessons from the alphabet to B2', 'Уроки от алфавита до B2', 'वर्णमाला से B2 तक पाठ')),
         item('literature', t.nav.literature, BookOpen, L('Tolstoy, Pushkin, Tagore and more', 'Толстой, Пушкин, Тагор и другие', 'टॉलस्टॉय, पुश्किन, टैगोर और अन्य')),
         item('games', t.nav.games, Sparkles, L('Cultural quizzes and word games', 'Викторины и словесные игры', 'सांस्कृतिक प्रश्नोत्तरी और शब्द खेल')),
-        item('articles', L('Articles', 'Статьи', 'लेख'), Newspaper, L('Essays and blogs on Russia–India', 'Эссе и блоги о России и Индии', 'रूस–भारत पर लेख और ब्लॉग')),
+      ],
+    },
+    {
+      id: 'articles',
+      label: L('Articles & News', 'Статьи и новости', 'लेख और समाचार'),
+      items: [
+        item('articles', L('Articles & News', 'Статьи и новости', 'लेख और समाचार'), Newspaper, L('Stories, essays and news on Russia–India', 'Истории, эссе и новости о России и Индии', 'रूस–भारत पर कहानियाँ, लेख और समाचार')),
       ],
     },
     {
@@ -165,7 +171,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex items-center gap-1 rounded-full p-1 border border-amber-500/25 bg-amber-50/70 shadow-[inset_0_1px_2px_rgba(0,0,0,0.03)]">
             {navGroups.map((group) => {
               const active = groupIsActive(group);
-              const pillClass = `flex items-center gap-1 px-3 xl:px-4 py-1.5 text-sm font-semibold transition-all duration-200 rounded-full whitespace-nowrap cursor-pointer select-none ${
+              const pillClass = `flex items-center gap-1 px-2.5 xl:px-4 py-1.5 text-sm font-semibold transition-all duration-200 rounded-full whitespace-nowrap cursor-pointer select-none ${
                 active
                   ? 'bg-gradient-to-r from-amber-600 via-amber-500 to-orange-500 text-slate-950 font-bold shadow-md shadow-amber-500/25'
                   : 'text-slate-700 hover:text-amber-900 hover:bg-white/80'
