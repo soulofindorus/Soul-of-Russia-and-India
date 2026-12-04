@@ -527,7 +527,7 @@ export const SchoolHomeView: React.FC<SchoolHomeViewProps> = ({
               key={lesson.id}
               type="button"
               onClick={() => onNavigateTab('lesson', { lessonId: lesson.id })}
-              className={`text-left rounded-2xl border p-5 flex flex-col justify-between space-y-4 transition-all hover:shadow-md cursor-pointer ${theme.cardBg}`}
+              className={`card-3d text-left rounded-2xl border p-5 flex flex-col justify-between space-y-4 cursor-pointer ${theme.cardBg}`}
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between gap-2">
