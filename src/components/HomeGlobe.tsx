@@ -33,7 +33,7 @@ export const HomeGlobe: React.FC<HomeGlobeProps> = ({ regions, onSelectRegion, f
       const pins = regions
         .filter((r) => typeof r.lat === 'number' && typeof r.lng === 'number')
         .map((r) => ({ id: r.id, name: r.name, country: r.country, lat: r.lat as number, lng: r.lng as number }));
-      mountGlobe(mapRef.current, { pins, onSelectPin: (id) => selectRef.current(id) })
+      mountGlobe(mapRef.current, { pins, style: 'atlas', onSelectPin: (id) => selectRef.current(id) })
         .then((handle) => {
           if (cancelled) {
             handle.destroy();
@@ -83,7 +83,7 @@ export const HomeGlobe: React.FC<HomeGlobeProps> = ({ regions, onSelectRegion, f
       <div
         className="absolute inset-[6%] rounded-full pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(96,165,250,0.35) 0%, rgba(59,130,246,0.12) 55%, transparent 72%)',
+          background: 'radial-gradient(circle, rgba(180,140,80,0.30) 0%, rgba(180,140,80,0.10) 55%, transparent 72%)',
           filter: 'blur(18px)',
         }}
         aria-hidden="true"
@@ -97,9 +97,9 @@ export const HomeGlobe: React.FC<HomeGlobeProps> = ({ regions, onSelectRegion, f
       />
 
       {status !== 'ready' && (
-        <div className="absolute inset-[10%] flex flex-col items-center justify-center rounded-full border border-sky-400/30 bg-[radial-gradient(circle_at_35%_30%,#1e3a8a,#0b1d3a_55%,#020617)] text-center shadow-[0_0_60px_rgba(96,165,250,0.35)]">
-          <Globe2 className={`h-14 w-14 text-amber-300 ${status === 'loading' ? 'animate-spin [animation-duration:6s]' : ''}`} />
-          <p className="mt-3 px-8 text-sm font-semibold text-slate-200">{fallbackLabel}</p>
+        <div className="absolute inset-[10%] flex flex-col items-center justify-center rounded-full border border-[#7a5a2e]/40 bg-[radial-gradient(circle_at_35%_30%,#f6ead0,#e8d3a4_60%,#c9ae7a)] text-center shadow-[0_0_50px_rgba(122,90,46,0.25)]">
+          <Globe2 className={`h-14 w-14 text-[#7a5a2e] ${status === 'loading' ? 'animate-spin [animation-duration:6s]' : ''}`} />
+          <p className="mt-3 px-8 text-sm font-semibold text-[#5c4326]">{fallbackLabel}</p>
         </div>
       )}
     </div>
