@@ -77,11 +77,13 @@ export const ArticlesView: React.FC<ArticlesViewProps> = ({ currentLang, isAdmin
   const activeArticle = openId ? articles.find((a) => a.id === openId) || null : null;
 
   useEffect(() => {
-    if (activeArticle) {
-      document.title = `${pickArticleText(activeArticle, 'title', currentLang).text} | Soul of Russia and India`;
-    } else {
-      document.title = getSeoTitle('articles', currentLang);
-    }
+    // Runs after the app sets the section title, so the article's own title wins
+    const timer = window.setTimeout(() => {
+      document.title = activeArticle
+        ? `${pickArticleText(activeArticle, 'title', currentLang).text} | Soul of Russia and India`
+        : getSeoTitle('articles', currentLang);
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [activeArticle, currentLang]);
 
   // ---- Editor and delete ----

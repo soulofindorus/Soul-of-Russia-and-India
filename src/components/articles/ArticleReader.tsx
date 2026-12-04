@@ -348,9 +348,9 @@ export const ArticleReader: React.FC<ArticleReaderProps> = ({
 
       {/* ---------- Body ---------- */}
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_240px] lg:px-8">
-        <div ref={bodyRef} className="min-w-0">
+        <div ref={bodyRef} className="min-w-0 rounded-[2rem] bg-[#fffdf8] p-5 sm:p-10 shadow-[0_30px_80px_-45px_rgba(15,23,42,0.55)] ring-1 ring-amber-200/70">
           {/* Reading tools */}
-          <div className="sticky top-16 sm:top-24 z-20 mb-8 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white/95 px-3 py-2 shadow-sm backdrop-blur">
+          <div className="sticky top-16 sm:top-24 z-20 -mx-1 mb-8 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white/95 px-3 py-2 shadow-sm backdrop-blur">
             <div className="flex items-center rounded-full border border-slate-200">
               <button
                 onClick={() => setFontStep((s) => Math.max(0, s - 1))}
