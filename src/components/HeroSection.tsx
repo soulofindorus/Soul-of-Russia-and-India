@@ -63,7 +63,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* Central Emblem */}
         <div className="mx-auto flex justify-center">
-          <div className="group relative flex h-24 w-24 sm:h-36 sm:w-36 items-center justify-center rounded-full border-2 border-amber-500 p-1 shadow-[0_0_35px_rgba(212,175,55,0.25)] backdrop-blur-md transition-transform duration-500 hover:scale-105 bg-white/80">
+          <div className="emblem-float group relative flex h-24 w-24 sm:h-36 sm:w-36 items-center justify-center rounded-full border-2 border-amber-500 p-1 shadow-[0_0_35px_rgba(212,175,55,0.35)] backdrop-blur-md transition-transform duration-500 hover:scale-105 bg-white/80">
+            <span className="emblem-ring" aria-hidden="true" />
             <img
               src="/emblem.jpg"
               alt="Soul of Russia and India Emblem"
@@ -75,7 +76,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         {/* Trilingual Main Headings */}
         <div className="space-y-3 max-w-4xl mx-auto w-full">
-          <h1 className="font-cinzel text-2xl xs:text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-wide sm:tracking-wider text-slate-900 drop-shadow-[0_2px_12px_rgba(255,255,255,0.85)] break-words">
+          <h1 className="font-cinzel text-2xl xs:text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-wide sm:tracking-wider title-3d-hero break-words">
             {t.hero.title}
           </h1>
 
@@ -85,7 +86,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <span className="font-devanagari tracking-wide text-orange-800 font-bold">भारत और रूस की आत्मा</span>
           </div>
 
-          <p className="mx-auto max-w-2xl text-xs sm:text-base text-slate-800 leading-relaxed font-serif-culture pt-1 sm:pt-2 px-2 font-medium">
+          <p className="readable-pill mx-auto inline-block max-w-2xl text-sm sm:text-lg text-slate-900 leading-relaxed font-serif-culture italic mt-2 px-5 py-1.5 font-semibold">
             “{t.hero.subtitle}”
           </p>
         </div>
@@ -118,7 +119,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* 1. HERITAGE CARD */}
             <button
               onClick={() => onNavigate('heritage')}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/80 bg-white/60 hover:bg-white/85 p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md transition-all duration-300 hover:border-blue-400 hover:shadow-xl hover:-translate-y-1 focus:outline-none text-left"
+              className="group relative flex flex-col justify-between overflow-hidden card-3d rounded-2xl border border-white/90 bg-white/80 hover:bg-white/95 p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md transition-all duration-300 hover:border-blue-400 focus:outline-none text-left"
             >
               <div className="space-y-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50/90 text-blue-700 border border-blue-200">
@@ -127,7 +128,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <h3 className="font-cinzel text-lg font-bold text-slate-900 group-hover:text-blue-700 transition-colors">
                   {t.hero.heritageCardTitle}
                 </h3>
-                <p className="text-xs text-slate-700 leading-relaxed font-serif-culture">
+                <p className="text-sm text-slate-700 leading-relaxed">
                   {t.hero.heritageCardDesc}
                 </p>
               </div>
@@ -140,7 +141,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* 2. LANGUAGE CARD */}
             <button
               onClick={() => onNavigate('language')}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/80 bg-white/60 hover:bg-white/85 p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md transition-all duration-300 hover:border-amber-400 hover:shadow-xl hover:-translate-y-1 focus:outline-none text-left"
+              className="group relative flex flex-col justify-between overflow-hidden card-3d rounded-2xl border border-white/90 bg-white/80 hover:bg-white/95 p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md transition-all duration-300 hover:border-amber-400 focus:outline-none text-left"
             >
               <div className="space-y-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50/90 text-amber-700 border border-amber-200">
@@ -149,7 +150,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <h3 className="font-cinzel text-lg font-bold text-slate-900 group-hover:text-amber-700 transition-colors">
                   {t.hero.languageCardTitle}
                 </h3>
-                <p className="text-xs text-slate-700 leading-relaxed font-serif-culture">
+                <p className="text-sm text-slate-700 leading-relaxed">
                   {t.hero.languageCardDesc}
                 </p>
               </div>
@@ -162,7 +163,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* 3. OPPORTUNITIES CARD */}
             <button
               onClick={() => onNavigate('opportunities')}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/80 bg-white/60 hover:bg-white/85 p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md transition-all duration-300 hover:border-emerald-400 hover:shadow-xl hover:-translate-y-1 focus:outline-none text-left"
+              className="group relative flex flex-col justify-between overflow-hidden card-3d rounded-2xl border border-white/90 bg-white/80 hover:bg-white/95 p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md transition-all duration-300 hover:border-emerald-400 focus:outline-none text-left"
             >
               <div className="space-y-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50/90 text-emerald-700 border border-emerald-200">
@@ -171,7 +172,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <h3 className="font-cinzel text-lg font-bold text-slate-900 group-hover:text-emerald-700 transition-colors">
                   {t.hero.opportunitiesCardTitle}
                 </h3>
-                <p className="text-xs text-slate-700 leading-relaxed font-serif-culture">
+                <p className="text-sm text-slate-700 leading-relaxed">
                   {t.hero.opportunitiesCardDesc}
                 </p>
               </div>
@@ -184,7 +185,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             {/* 4. SOUL OF RUSSIA AND INDIA CARD */}
             <button
               onClick={() => onNavigate('about')}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/80 bg-white/60 hover:bg-white/85 p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md transition-all duration-300 hover:border-orange-400 hover:shadow-xl hover:-translate-y-1 focus:outline-none text-left"
+              className="group relative flex flex-col justify-between overflow-hidden card-3d rounded-2xl border border-white/90 bg-white/80 hover:bg-white/95 p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md transition-all duration-300 hover:border-orange-400 focus:outline-none text-left"
             >
               <div className="space-y-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-orange-50/90 text-orange-700 border border-orange-200">
@@ -193,7 +194,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <h3 className="font-cinzel text-lg font-bold text-slate-900 group-hover:text-orange-700 transition-colors">
                   {t.hero.storiesCardTitle}
                 </h3>
-                <p className="text-xs text-slate-700 leading-relaxed font-serif-culture">
+                <p className="text-sm text-slate-700 leading-relaxed">
                   {t.hero.storiesCardDesc}
                 </p>
               </div>
@@ -232,7 +233,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* Cultural Bridge of the Week */}
           <button
             onClick={() => onNavigate('connections')}
-            className="group rounded-2xl border border-white/80 bg-white/60 hover:bg-white/85 p-6 space-y-3 text-left hover:border-amber-400 transition-all shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md cursor-pointer"
+            className="group card-3d rounded-2xl border border-white/90 bg-white/80 hover:bg-white/95 p-6 space-y-3 text-left hover:border-amber-400 transition-all shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md cursor-pointer"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-700">
@@ -244,7 +245,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <h4 className="font-cinzel text-base font-bold text-slate-900 group-hover:text-amber-700">
               Maslenitsa × Holi
             </h4>
-            <p className="text-xs text-slate-700 leading-relaxed line-clamp-2">
+            <p className="text-sm text-slate-700 leading-relaxed line-clamp-2">
               Welcoming spring through solar round pancakes (Blini) and radiant color pigments (Gulal).
             </p>
           </button>
@@ -252,7 +253,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           {/* Word of the Day & Shared Cognate */}
           <button
             onClick={() => onNavigate('language')}
-            className="group rounded-2xl border border-white/80 bg-white/60 hover:bg-white/85 p-6 space-y-3 text-left hover:border-blue-400 transition-all shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md cursor-pointer"
+            className="group card-3d rounded-2xl border border-white/90 bg-white/80 hover:bg-white/95 p-6 space-y-3 text-left hover:border-blue-400 transition-all shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md cursor-pointer"
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-700">
@@ -266,7 +267,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <span className="text-slate-400">⇄</span>
               <span className="font-devanagari text-lg font-bold text-orange-800">अग्नि (Agni)</span>
             </div>
-            <p className="text-xs text-slate-700 leading-relaxed">
+            <p className="text-sm text-slate-700 leading-relaxed">
               Meaning: "Fire / Sacrificial Flame" — an ancient shared Indo-European root spanning thousands of years.
             </p>
           </button>

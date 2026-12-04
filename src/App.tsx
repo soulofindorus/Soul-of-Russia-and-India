@@ -44,6 +44,7 @@ import {
   ROUTE_CHANGED_EVENT,
 } from './utils/routes';
 import { getSeoTitle, getSeoDescription } from './data/seoData';
+import { initInteractiveEffects } from './utils/interactiveEffects';
 
 function mergeRegionsWithDefaults(parsed: Region[], defaultRegions: Region[]): Region[] {
   const savedMap = new Map<string, Region>();
@@ -181,6 +182,9 @@ export default function App() {
     });
     return () => unsubscribe();
   }, []);
+
+  // Card tilt, pointer light and fade-in-on-scroll effects
+  useEffect(() => initInteractiveEffects(), []);
 
   // Load the Google sign-in client only for the signed-in admin (Drive backup features).
   useEffect(() => {

@@ -27,6 +27,16 @@ export const AmbientCulturalBackground: React.FC = () => {
         />
       </picture>
 
+      {/* Reading veil: lightens the middle of the screen where text sits, so words stay
+          clear, while the domes, Taj Mahal and aurora stay visible at the edges */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(ellipse 62% 75% at 50% 50%, rgba(255,252,246,0.86) 0%, rgba(255,252,246,0.72) 45%, rgba(255,252,246,0.25) 78%, rgba(255,252,246,0.05) 100%)',
+        }}
+      />
+
       {/* Gentle Floating Celestial Starlight Particles */}
       <div className="absolute inset-0 pointer-events-none">
         <span

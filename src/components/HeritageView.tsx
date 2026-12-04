@@ -574,7 +574,7 @@ export const HeritageView: React.FC<HeritageViewProps> = ({
                   <div
                     key={region.id}
                     onClick={() => onSelectRegion(region)}
-                    className="group flex flex-col overflow-hidden rounded-xl border border-slate-800 bg-slate-900/70 hover:border-amber-400/60 transition-all cursor-pointer"
+                    className="card-3d group flex flex-col overflow-hidden rounded-xl border border-slate-800 bg-slate-900/80 hover:border-amber-400/60 cursor-pointer"
                   >
                     <div className="relative h-36 w-full overflow-hidden bg-slate-950">
                       <img

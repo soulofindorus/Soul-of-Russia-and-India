@@ -302,7 +302,7 @@ export const OpportunitiesView: React.FC<OpportunitiesViewProps> = ({
           return (
           <div
             key={opp.id}
-            className={`group flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#0c1424] p-6 transition-all duration-300 hover:border-amber-500/40 hover:shadow-2xl ${
+            className={`card-3d group flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#0c1424] p-6 hover:border-amber-500/40 ${
               deadlineInfo.closed ? 'opacity-60' : ''
             }`}
           >
