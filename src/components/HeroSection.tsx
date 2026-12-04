@@ -365,16 +365,16 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       {/* ================= 3. GLOBE ================= */}
       <section className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 items-center gap-10 rounded-[2rem] border border-white/80 bg-white/70 p-6 sm:p-10 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.4)] backdrop-blur-md">
-          <div data-reveal className="space-y-6 text-center lg:text-left">
-            <div className="readable-pill inline-flex items-center gap-2 px-4 py-1 text-xs font-bold uppercase tracking-widest text-amber-800">
+        <div className="night-sky relative grid grid-cols-1 lg:grid-cols-2 items-center gap-10 overflow-hidden rounded-[2rem] p-6 sm:p-10 shadow-[0_30px_80px_-35px_rgba(6,16,38,0.9)] ring-1 ring-amber-400/20">
+          <div data-reveal className="relative z-10 space-y-6 text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-white/5 px-4 py-1 text-xs font-bold uppercase tracking-widest text-amber-300">
               <Sparkles className="h-3.5 w-3.5" />
               {L('Two civilisations, one bridge', 'Две цивилизации, один мост', 'दो सभ्यताएँ, एक सेतु')}
             </div>
-            <h2 className="font-cinzel text-3xl sm:text-4xl font-bold text-slate-900">
+            <h2 className="globe-title font-cinzel text-3xl sm:text-4xl font-bold text-white">
               {L('From Moscow to New Delhi', 'От Москвы до Нью-Дели', 'मॉस्को से नई दिल्ली तक')}
             </h2>
-            <p className="text-base sm:text-lg text-slate-700 leading-relaxed">
+            <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
               {L(
                 'Spin the globe and tap any dot to open a region: its capital, heritage sites, traditions and photos.',
                 'Вращайте глобус и нажмите на точку, чтобы открыть регион: столицу, памятники, традиции и фотографии.',
@@ -382,40 +382,42 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               )}
             </p>
             <div className="grid grid-cols-3 gap-3">
-              <div className="rounded-2xl bg-blue-50 border border-blue-200 p-3 text-center">
-                <div className="font-cinzel text-2xl font-bold text-blue-900">{russianCount}</div>
-                <div className="text-xs font-semibold text-blue-800">{L('Russian regions', 'регионов России', 'रूसी क्षेत्र')}</div>
+              <div className="rounded-2xl bg-blue-400/10 border border-blue-400/30 p-3 text-center">
+                <div className="font-cinzel text-2xl font-bold text-blue-200">{russianCount}</div>
+                <div className="text-xs font-semibold text-blue-300">{L('Russian regions', 'регионов России', 'रूसी क्षेत्र')}</div>
               </div>
-              <div className="rounded-2xl bg-orange-50 border border-orange-200 p-3 text-center">
-                <div className="font-cinzel text-2xl font-bold text-orange-900">{indianCount}</div>
-                <div className="text-xs font-semibold text-orange-800">{L('Indian states & UTs', 'штатов Индии', 'भारतीय राज्य')}</div>
+              <div className="rounded-2xl bg-orange-400/10 border border-orange-400/30 p-3 text-center">
+                <div className="font-cinzel text-2xl font-bold text-orange-200">{indianCount}</div>
+                <div className="text-xs font-semibold text-orange-300">{L('Indian states & UTs', 'штатов Индии', 'भारतीय राज्य')}</div>
               </div>
-              <div className="rounded-2xl bg-amber-50 border border-amber-200 p-3 text-center">
-                <div className="font-cinzel text-2xl font-bold text-amber-900">4,343</div>
-                <div className="text-xs font-semibold text-amber-800">{L('km apart', 'км между столицами', 'किमी दूरी')}</div>
+              <div className="rounded-2xl bg-amber-400/10 border border-amber-400/30 p-3 text-center">
+                <div className="font-cinzel text-2xl font-bold text-amber-200">4,343</div>
+                <div className="text-xs font-semibold text-amber-300">{L('km apart', 'км между столицами', 'किमी दूरी')}</div>
               </div>
             </div>
             <div className="flex flex-wrap justify-center lg:justify-start gap-3">
               <button
                 onClick={() => onNavigate('heritage')}
-                className="flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-bold text-white hover:bg-slate-800 cursor-pointer"
+                className="flex items-center gap-2 rounded-full bg-amber-500 px-6 py-3 text-sm font-bold text-slate-950 hover:bg-amber-400 cursor-pointer"
               >
                 {L('Open the full atlas', 'Открыть полный атлас', 'पूरा एटलस खोलें')}
                 <ArrowRight className="h-4 w-4" />
               </button>
               <button
                 onClick={() => onNavigate('archaeology')}
-                className="flex items-center gap-2 rounded-full border border-slate-300 bg-white px-6 py-3 text-sm font-bold text-slate-800 hover:border-amber-500 hover:text-amber-700 cursor-pointer"
+                className="flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-bold text-white hover:border-amber-400 hover:text-amber-300 cursor-pointer"
               >
                 {L('Ancient sites', 'Древние памятники', 'प्राचीन स्थल')}
               </button>
             </div>
           </div>
+          <div className="relative z-10">
           <HomeGlobe
             regions={regions}
             onSelectRegion={onSelectRegion}
             fallbackLabel={L(`${regions.length} regions mapped`, `${regions.length} регионов на карте`, `${regions.length} क्षेत्र मानचित्र पर`)}
           />
+          </div>
         </div>
       </section>
 
