@@ -83,7 +83,7 @@ export const HomeGlobe: React.FC<HomeGlobeProps> = ({ regions, onSelectRegion, f
       <div
         className="absolute inset-[6%] rounded-full pointer-events-none"
         style={{
-          background: 'radial-gradient(circle, rgba(251,191,36,0.28) 0%, rgba(251,191,36,0.10) 55%, transparent 72%)',
+          background: 'radial-gradient(circle, rgba(96,165,250,0.35) 0%, rgba(59,130,246,0.12) 55%, transparent 72%)',
           filter: 'blur(18px)',
         }}
         aria-hidden="true"
@@ -97,9 +97,9 @@ export const HomeGlobe: React.FC<HomeGlobeProps> = ({ regions, onSelectRegion, f
       />
 
       {status !== 'ready' && (
-        <div className="absolute inset-[10%] flex flex-col items-center justify-center rounded-full border border-amber-400/40 bg-gradient-to-br from-sky-100 via-amber-50 to-orange-100 text-center shadow-inner">
-          <Globe2 className={`h-14 w-14 text-amber-600 ${status === 'loading' ? 'animate-spin [animation-duration:6s]' : ''}`} />
-          <p className="mt-3 px-8 text-sm font-semibold text-slate-700">{fallbackLabel}</p>
+        <div className="absolute inset-[10%] flex flex-col items-center justify-center rounded-full border border-sky-400/30 bg-[radial-gradient(circle_at_35%_30%,#1e3a8a,#0b1d3a_55%,#020617)] text-center shadow-[0_0_60px_rgba(96,165,250,0.35)]">
+          <Globe2 className={`h-14 w-14 text-amber-300 ${status === 'loading' ? 'animate-spin [animation-duration:6s]' : ''}`} />
+          <p className="mt-3 px-8 text-sm font-semibold text-slate-200">{fallbackLabel}</p>
         </div>
       )}
     </div>

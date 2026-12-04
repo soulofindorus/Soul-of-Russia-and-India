@@ -616,3 +616,32 @@ html.reveal-ready .card-3d.is-visible {
 .article-figure figcaption {
   font-family: 'Literata', 'Noto Serif Devanagari', Georgia, serif;
 }
+
+/* Night-sky panel behind the home page globe: deep navy with faint stars */
+.night-sky {
+  background:
+    radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 28% 72%, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 44% 34%, rgba(253, 230, 138, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 63% 12%, rgba(255, 255, 255, 0.6), transparent 60%),
+    radial-gradient(1px 1px at 78% 58%, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(1.5px 1.5px at 90% 26%, rgba(191, 219, 254, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 8% 88%, rgba(255, 255, 255, 0.5), transparent 60%),
+    radial-gradient(1px 1px at 55% 90%, rgba(255, 255, 255, 0.45), transparent 60%),
+    radial-gradient(ellipse 80% 70% at 75% 50%, #0f2550 0%, #061026 60%, #030712 100%);
+}
+
+/* The light section titles elsewhere get a gold edge; on the night panel use a soft glow instead */
+main h2.font-cinzel.globe-title {
+  text-shadow: 0 2px 18px rgba(96, 165, 250, 0.35), 0 1px 0 rgba(0, 0, 0, 0.4);
+}
+
+/* Map credits sit on the dark night panel */
+.night-sky .maplibregl-ctrl-attrib {
+  background: rgba(6, 16, 38, 0.6) !important;
+  color: #94a3b8 !important;
+}
+
+.night-sky .maplibregl-ctrl-attrib a {
+  color: #cbd5e1 !important;
+}

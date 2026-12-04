@@ -1,5 +1,6 @@
-// A slowly turning 3D globe for the home page, drawn with MapLibre GL JS and
-// OpenFreeMap's free vector map (no API key, no cookies). MapLibre is loaded from a
+// A slowly turning 3D "Earth at night" globe for the home page, drawn with MapLibre GL JS
+// and NASA's Black Marble night-lights imagery (NASA GIBS, free to use, no API key).
+// Labels use OpenFreeMap's free font service. MapLibre is loaded from a
 // CDN only when the globe scrolls into view, so it adds nothing to the first page load.
 // Country borders are hidden on purpose: the globe shows our region pins and the
 // Moscow–New Delhi bridge, not political boundaries.
@@ -9,7 +10,39 @@
 const MAPLIBRE_VERSION = '5';
 const MAPLIBRE_JS = `https://unpkg.com/maplibre-gl@${MAPLIBRE_VERSION}/dist/maplibre-gl.js`;
 const MAPLIBRE_CSS = `https://unpkg.com/maplibre-gl@${MAPLIBRE_VERSION}/dist/maplibre-gl.css`;
-const STYLE_URL = 'https://tiles.openfreemap.org/styles/positron';
+// NASA Black Marble 2016: the Earth's city lights at night (credit: NASA GIBS)
+const NIGHT_TILES = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png';
+const GLYPHS = 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf';
+
+const NIGHT_STYLE = {
+  version: 8,
+  glyphs: GLYPHS,
+  sky: {
+    'sky-color': '#0b1d3a',
+    'horizon-color': '#60a5fa',
+    'fog-color': '#0b1d3a',
+    'atmosphere-blend': ['interpolate', ['linear'], ['zoom'], 0, 1, 5, 1, 7, 0],
+  },
+  sources: {
+    night: {
+      type: 'raster',
+      tiles: [NIGHT_TILES],
+      tileSize: 256,
+      maxzoom: 8,
+      attribution:
+        'Imagery: <a href="https://www.earthdata.nasa.gov/gibs" target="_blank" rel="noopener">NASA GIBS</a> · Black Marble',
+    },
+  },
+  layers: [
+    { id: 'space', type: 'background', paint: { 'background-color': '#061026' } },
+    {
+      id: 'night',
+      type: 'raster',
+      source: 'night',
+      paint: { 'raster-saturation': 0.25, 'raster-contrast': 0.12, 'raster-brightness-max': 1, 'raster-fade-duration': 300 },
+    },
+  ],
+};
 
 const MOSCOW: [number, number] = [37.6173, 55.7558];
 const NEW_DELHI: [number, number] = [77.209, 28.6139];
@@ -85,34 +118,6 @@ function greatCircle(from: [number, number], to: [number, number], steps = 64): 
   return points;
 }
 
-/** Recolour the base map in the site's cream, sky-blue and gold palette. */
-function applySitePalette(map: any) {
-  const layers: any[] = map.getStyle()?.layers || [];
-  for (const layer of layers) {
-    const id: string = layer.id || '';
-    try {
-      if (id.includes('boundary') || id.includes('admin')) {
-        map.setLayoutProperty(id, 'visibility', 'none');
-        continue;
-      }
-      if (layer.type === 'background') {
-        map.setPaintProperty(id, 'background-color', '#f8f1df');
-      } else if (layer.type === 'fill' && id.includes('water')) {
-        map.setPaintProperty(id, 'fill-color', '#bcd9e6');
-      } else if (layer.type === 'fill' && (id.includes('landcover') || id.includes('landuse') || id.includes('park'))) {
-        map.setPaintProperty(id, 'fill-opacity', 0.35);
-      } else if (layer.type === 'line' && id.includes('road')) {
-        map.setLayoutProperty(id, 'visibility', 'none');
-      } else if (layer.type === 'symbol') {
-        // Hide the base map's own labels: the globe stays clean, with only our two capitals named
-        map.setLayoutProperty(id, 'visibility', 'none');
-      }
-    } catch {
-      // Some layers lack a property; leave them as they are.
-    }
-  }
-}
-
 /** Zoom at which the whole globe fills `fraction` of the box (globe diameter = 512 * 2^zoom / π px). */
 function fitZoom(container: HTMLElement, fraction = 0.86): number {
   const size = Math.max(160, Math.min(container.clientWidth, container.clientHeight || container.clientWidth));
@@ -126,7 +131,7 @@ export async function mountGlobe(container: HTMLElement, options: GlobeOptions):
 
   const map = new maplibregl.Map({
     container,
-    style: STYLE_URL,
+    style: NIGHT_STYLE,
     center: [60, 38],
     zoom: fitZoom(container),
     attributionControl: { compact: true },
@@ -178,14 +183,13 @@ export async function mountGlobe(container: HTMLElement, options: GlobeOptions):
     } catch {
       // Older MapLibre: stays flat, still works.
     }
-    applySitePalette(map);
 
     map.addSource('bridge', {
       type: 'geojson',
       data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: greatCircle(MOSCOW, NEW_DELHI) } },
     });
-    map.addLayer({ id: 'bridge-glow', type: 'line', source: 'bridge', paint: { 'line-color': '#fbbf24', 'line-width': 9, 'line-opacity': 0.35, 'line-blur': 4 } });
-    map.addLayer({ id: 'bridge-line', type: 'line', source: 'bridge', paint: { 'line-color': '#d97706', 'line-width': 2.5, 'line-dasharray': [2, 1.5] } });
+    map.addLayer({ id: 'bridge-glow', type: 'line', source: 'bridge', paint: { 'line-color': '#fbbf24', 'line-width': 12, 'line-opacity': 0.45, 'line-blur': 6 } });
+    map.addLayer({ id: 'bridge-line', type: 'line', source: 'bridge', paint: { 'line-color': '#fde68a', 'line-width': 2.5, 'line-dasharray': [2, 1.5] } });
 
     map.addSource('pins', {
       type: 'geojson',
@@ -206,8 +210,8 @@ export async function mountGlobe(container: HTMLElement, options: GlobeOptions):
       source: 'pins',
       paint: {
         'circle-radius': ['interpolate', ['linear'], ['zoom'], 0, 3, 4, 6],
-        'circle-color': ['match', ['get', 'country'], 'India', '#ea580c', '#1d4ed8'],
-        'circle-stroke-color': '#ffffff',
+        'circle-color': ['match', ['get', 'country'], 'India', '#fb923c', '#60a5fa'],
+        'circle-stroke-color': '#0b1d3a',
         'circle-stroke-width': 1.2,
         'circle-opacity': 0.92,
       },
@@ -227,7 +231,7 @@ export async function mountGlobe(container: HTMLElement, options: GlobeOptions):
       id: 'capitals',
       type: 'circle',
       source: 'capitals',
-      paint: { 'circle-radius': 7, 'circle-color': '#f59e0b', 'circle-stroke-color': '#fff7d6', 'circle-stroke-width': 3 },
+      paint: { 'circle-radius': 7, 'circle-color': '#fbbf24', 'circle-stroke-color': '#fff7d6', 'circle-stroke-width': 3, 'circle-blur': 0.15 },
     });
     map.addLayer({
       id: 'capital-labels',
@@ -240,7 +244,7 @@ export async function mountGlobe(container: HTMLElement, options: GlobeOptions):
         'text-offset': [0, 1.3],
         'text-anchor': 'top',
       },
-      paint: { 'text-color': '#7c2d12', 'text-halo-color': '#fffaf0', 'text-halo-width': 2 },
+      paint: { 'text-color': '#fef3c7', 'text-halo-color': '#061026', 'text-halo-width': 2 },
     });
 
     const popup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 10 });
