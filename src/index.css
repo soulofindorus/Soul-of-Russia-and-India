@@ -362,6 +362,25 @@ p.font-serif-culture,
     6px 10px 18px rgba(15, 23, 42, 0.35);
 }
 
+/* Thinner gold edge on phones, where the title is smaller */
+@media (max-width: 640px) {
+  .title-3d-hero {
+    text-shadow:
+      0 1px 0 #fff7d6,
+      1px 1px 0 #fcd34d,
+      2px 2px 0 #d97706,
+      3px 5px 10px rgba(15, 23, 42, 0.3);
+  }
+
+  main h1.font-cinzel:not(.title-3d-hero),
+  main h2.font-cinzel {
+    text-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.9),
+      1px 1px 0 rgba(252, 211, 77, 0.9),
+      2px 4px 8px rgba(15, 23, 42, 0.18);
+  }
+}
+
 /* Section titles: a softer version of the same gold edge */
 main h1.font-cinzel:not(.title-3d-hero),
 main h2.font-cinzel {

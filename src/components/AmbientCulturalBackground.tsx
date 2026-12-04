@@ -33,7 +33,7 @@ export const AmbientCulturalBackground: React.FC = () => {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            'radial-gradient(ellipse 62% 75% at 50% 50%, rgba(255,252,246,0.86) 0%, rgba(255,252,246,0.72) 45%, rgba(255,252,246,0.25) 78%, rgba(255,252,246,0.05) 100%)',
+            'radial-gradient(ellipse 74% 80% at 50% 50%, rgba(255,252,246,0.88) 0%, rgba(255,252,246,0.76) 50%, rgba(255,252,246,0.3) 82%, rgba(255,252,246,0.08) 100%)',
         }}
       />
 
