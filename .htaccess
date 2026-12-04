@@ -1,0 +1,11 @@
+# Single-page app fallback for Apache/LiteSpeed hosting (e.g. Hostinger):
+# real files and folders are served as-is; any other address (such as
+# /language/lesson/lesson-a1-3) loads index.html so the app can open that page.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+  RewriteRule ^ /index.html [L]
+</IfModule>
